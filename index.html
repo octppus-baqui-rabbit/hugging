@@ -120,6 +120,39 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .gb-list p{margin:0;font-size:15px;line-height:1.7;color:#232322;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .gb-empty{text-align:center;padding:18px;font-size:14px;color:#2c2c2a}
 
+
+/* 7. 사진 갤러리: 바랜 바다 위 사진 격자, 누르면 크게 넘겨보기 */
+.chair{position:absolute;left:79%;top:57%;width:11cqw;transform:translate(-50%,-100%)}
+.chair img{display:block;width:100%;height:auto}
+.chair::after{content:"";position:absolute;inset:-25%}
+.chair:hover img{transform:rotate(-6deg)}
+.photos{background:#d9d9d7 url(img/beach2.jpg) center/cover no-repeat}
+.photos::before{content:"";position:absolute;inset:0;background:rgba(244,244,242,.86)}
+.photos .back{z-index:3}
+.ph-wrap{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:64px 14px 72px}
+.ph-head{text-align:center;margin-bottom:22px}
+.ph-head img{width:34px;height:auto}
+.ph-grid{list-style:none;margin:0 auto;padding:0;max-width:1100px;columns:2 150px;column-gap:8px}
+.ph-grid li{break-inside:avoid;margin-bottom:8px}
+.ph-grid button{display:block;width:100%}
+.ph-grid img{display:block;width:100%;height:auto;background:#cfcfcc}
+.ph-grid figcaption{font:13px/1.5 "Pretendard","Noto Sans KR",sans-serif;color:#555;padding:4px 2px 0;text-align:left;letter-spacing:-.02em}
+.ph-empty{column-span:all;text-align:center;font:14px/1.7 "Pretendard","Noto Sans KR",sans-serif;color:#6b6b69;padding:40px 0}
+@media(min-width:760px){.ph-grid{columns:3 200px}}
+.lb{position:fixed;inset:0;z-index:20;background:#111}
+.lb[hidden]{display:none}
+.lb-open .copy{display:none}
+.lb-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:12px;padding:56px 12px 64px}
+.lb-slide img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain}
+.lb-slide p{margin:0;color:#cfcfcd;font:14px/1.5 "Pretendard","Noto Sans KR",sans-serif;text-align:center}
+.lb-x{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;display:grid;place-items:center}
+.lb-x svg,.lb-nav svg{width:26px;height:26px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;display:grid;place-items:center;opacity:.75}
+.lb-prev{left:4px}.lb-next{right:4px}
+@media(hover:none){.lb-nav{display:none}}
+
 /* 동물 자리 (준비 중) */
 .pet{place-items:center;align-content:center;gap:18px;padding:16px;background:radial-gradient(ellipse 70% 55% at 50% 42%,#f6f6f5 0%,#e8e8e6 55%,#d2d2cf 100%)}
 .pet .big{width:min(62vw,300px)}
@@ -156,6 +189,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
       <p class="who">박해원 시인</p>
       <p>2014 고양예술고등학교 졸업<br>2019 동국대학교 문예창작학과 졸업<br>2022 헤럴드경제 입사</p>
     </div>
+    <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
     <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img src="img/heart1.png" alt=""></button>
     <button class="heart" style="left:40%;top:87%" data-go="octopus-2" aria-label="작품: 평생대교"><img src="img/heart2.png" alt=""></button>
   </div>
@@ -287,11 +321,25 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   </div>
 </section>
 
+<section class="view photos" id="v-octopus-photos">
+  <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="ph-wrap">
+    <header class="ph-head"><img src="img/chair.png" alt=""></header>
+    <ul class="ph-grid" id="phGrid"></ul>
+  </div>
+  <div class="lb" id="lb" hidden>
+    <div class="lb-track" id="lbTrack"></div>
+    <button class="lb-x" id="lbClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
 <p class="copy"><span>©2026 박해원</span></p>
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
@@ -299,6 +347,7 @@ const show=()=>{
   document.body.dataset.view=v;
   if(v==='star')drawStar();
   if(v==='guestbook')gbLoad();
+  if(v!=='octopus-photos'&&!lb.hidden)lbClose();
 };
 
 /* 별: 핑크 별 + 3mm 띄운 민트 테두리 (틈은 배경이 비쳐 보이게) */
@@ -347,6 +396,31 @@ gbForm.addEventListener('submit',async e=>{
   catch(err){gbStatus.textContent='남기지 못했어요. 다시 시도해 주세요.'}
   gbSend.disabled=false;
 });
+
+/* ================= 사진 갤러리 ================= */
+/* 사진을 추가하려면 img/photos/ 폴더에 넣고 아래 목록에 한 줄씩: {src:'img/photos/파일이름.jpg', cap:'설명(없어도 됨)'} */
+const PHOTOS=[];
+const phGrid=document.getElementById('phGrid'),lb=document.getElementById('lb'),lbTrack=document.getElementById('lbTrack');
+(function(){
+  if(!PHOTOS.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';phGrid.append(li);return}
+  PHOTOS.forEach((ph,i)=>{
+    const li=document.createElement('li'),f=document.createElement('figure'),b=document.createElement('button'),im=document.createElement('img');
+    f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';im.loading='lazy';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
+    if(ph.cap){const c=document.createElement('figcaption');c.textContent=ph.cap;f.append(c)}
+    b.addEventListener('click',()=>lbOpen(i));li.append(f);phGrid.append(li);
+    const sl=document.createElement('div'),bi=document.createElement('img');sl.className='lb-slide';bi.src=ph.src;bi.alt=ph.cap||'';bi.loading='lazy';sl.append(bi);
+    if(ph.cap){const c=document.createElement('p');c.textContent=ph.cap;sl.append(c)}
+    lbTrack.append(sl);
+  });
+})();
+function lbOpen(i){lb.hidden=false;document.body.classList.add('lb-open');requestAnimationFrame(()=>lbTrack.children[i]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'}))}
+const lbIdx=()=>Math.round(lbTrack.scrollLeft/lbTrack.clientWidth);
+const lbGo=d=>{const n=Math.max(0,Math.min(PHOTOS.length-1,lbIdx()+d));lbTrack.scrollTo({left:n*lbTrack.clientWidth,behavior:'smooth'})};
+const lbClose=()=>{lb.hidden=true;document.body.classList.remove('lb-open')};
+document.getElementById('lbClose').onclick=lbClose;
+document.getElementById('lbPrev').onclick=()=>lbGo(-1);
+document.getElementById('lbNext').onclick=()=>lbGo(1);
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
