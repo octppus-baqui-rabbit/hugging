@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우는동식물한번더안기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;900&family=Song+Myung&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  시크하고 건조한 초현실. 설명 없이 눌러서 찾아가는 사이트
+   IDEA   흐릿한 흑백 사진첩 위에 붙은 네온 스티커들
+   PICTURE 직접 찍은 흑백 사진 두 장. 나무에 인형처럼 매달린 네온 연두 동물
+   COLOUR 안개 낀 회백색 #e4e4e2 바탕, 네온 핑크 #ff2d95, 네온 민트 #12efc0
+   TYPE   궁서체 세로쓰기(없으면 Song Myung) + Noto Sans KR
+   LAYOUT 세로 화면 기준. 넓은 화면에선 사진이 가운데 걸리고 양옆은 같은 사진을 흐리게 */
+:root{color-scheme:light;--pink:#ff2d95;--mint:#12efc0;--fog:#e4e4e2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--fog);color:#2b2b2b;font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.view{position:fixed;inset:0;display:none;overflow:hidden}
+.view.on{display:grid;animation:fade .7s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
+.copy{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;letter-spacing:.02em;color:#5f5f5d;pointer-events:none;z-index:10}
+
+/* 1. 별: 사진들과 같은 안개빛 회색 */
+#v-star{place-items:center;background:radial-gradient(ellipse 70% 55% at 50% 42%,#e9e9e7 0%,#d9d9d6 55%,#c2c2bf 100%)}
+.star-btn{width:min(78vmin,440px);aspect-ratio:1;transition:transform .25s ease}
+.star-btn:hover,.star-btn:active{transform:scale(1.04)}
+.star-btn svg{width:100%;height:100%;overflow:visible;display:block}
+.s-mint{fill:var(--mint);filter:drop-shadow(0 0 5px rgba(18,239,192,.75))}
+.s-pink{fill:var(--pink);filter:drop-shadow(0 0 4px rgba(255,45,149,.55))}
+
+/* 2. 이름: 안개 사진 위 궁서체 세로 글씨 (기울기·번짐 없음). 궁서가 없는 기기는 붓글씨 느낌의 Song Myung */
+#v-title{place-items:center;padding:24px 16px 72px;background:#d9d9d7 url(img/fog.jpg) center/cover no-repeat}
+.name{writing-mode:vertical-rl;text-orientation:upright;font-family:Gungsuh,GungSeo,"궁서","궁서체","Song Myung",serif;font-weight:400;font-size:min(6.6vh,14vw);line-height:1;letter-spacing:.02em;color:var(--pink);transition:opacity .2s}
+.name:hover,.name:active{opacity:.82}
+
+/* 3. 나무: 사진 비율 그대로, 좁으면 양옆이 살짝 잘림 */
+#v-tree{background:#cfcfcd}
+#v-tree::before{content:"";position:absolute;inset:-60px;background:url(img/tree.jpg) center/cover;filter:blur(28px) brightness(1.18) contrast(.75)}
+#v-tree::after{content:"";position:absolute;inset:0;background:rgba(236,236,234,.35);z-index:0}
+#v-tree .stage{z-index:1}
+.stage{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1452/2576;transform:translateX(-50%);background:url(img/tree.jpg) center/100% 100% no-repeat;container-type:size}
+.doll{position:absolute;width:5.4cqw;transform-origin:50% 0;animation:swing 3.6s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
+.doll::after{content:"";position:absolute;inset:-2.2cqw -2.6cqw}
+.doll i{display:block;width:1px;height:3.4cqh;background:rgba(70,70,68,.75)}
+.doll img{display:block;width:100%;height:auto;margin-top:-.4cqw;pointer-events:none}
+.doll:hover img,.doll:focus-visible img{transform:scale(1.12)}
+#d-octopus{left:calc(26% - 2.7cqw);top:17.6%}
+#d-koala{left:calc(73% - 2.7cqw);top:23.4%;animation-duration:4.3s;animation-delay:-1.4s}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+
+/* 4. 사람 페이지: 바다 사진 위 동물과 약력, 작품마다 하트 하나. 글씨는 Pretendard (SIL OFL) */
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+.person .bio,.person .note{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.045em}
+.person,.work{background:#cfd3d2}
+.person::before,.work::before{content:"";position:absolute;inset:-60px;background:url(img/beach.jpg) center/cover;filter:blur(28px) brightness(1.1) contrast(.8)}
+.sheet{position:absolute;top:0;left:50%;height:100%;width:min(100vw,75svh);transform:translateX(-50%);background:url(img/beach.jpg) center bottom/cover no-repeat;container-type:size}
+.sheet .back{z-index:3}
+.doodle{position:absolute;left:5%;top:8%;width:23cqw;height:auto;pointer-events:none}
+.bio{position:absolute;right:5%;top:7.5%;text-align:right;color:#2c2c2b;font-size:min(2.9cqw,15px);line-height:1.45;letter-spacing:-.01em}
+.bio.long{max-width:none}
+.bio.long p{margin-bottom:.12em}
+.bio.long .who{margin-bottom:1em}
+.bio a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.note{position:absolute;left:7%;right:7%;top:33%;margin:0;color:#111;font-size:clamp(12px,3.1cqw,16px);line-height:1.65;word-break:keep-all}
+.copy{color:#111}
+.copy span,.note span{background:linear-gradient(176deg,transparent 14%,rgba(255,255,255,.88) 16%,rgba(255,255,255,.92) 86%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.08em .3em}
+.bio p{margin:0;white-space:nowrap}
+.bio .who{margin-bottom:.8em;font-weight:700;font-size:1.3em;letter-spacing:-.03em}
+.heart{position:absolute;width:10cqw;transform:translate(-50%,-50%);animation:beat 2.8s ease-in-out infinite}
+.heart img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(157,241,7,.85)) drop-shadow(0 0 14px rgba(157,241,7,.45))}
+.heart::after{content:"";position:absolute;inset:-25%}
+.heart:hover{animation-duration:1s}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+
+/* 5. 작품 읽기: 같은 바다 위 깔끔한 종이 한 장 */
+.sheet.dim::after{content:"";position:absolute;inset:0;background:rgba(240,242,241,.55)}
+.read{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-52%);width:min(88cqw,560px);max-height:calc(100% - 140px);overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.95);border-radius:6px;box-shadow:0 18px 50px rgba(40,44,44,.18);padding:30px clamp(20px,6cqw,40px) 40px}
+.read header{text-align:center;margin-bottom:28px}
+.read header img{width:22px;height:auto;filter:drop-shadow(0 0 4px rgba(157,241,7,.8))}
+.read h1{margin:8px 0 4px;font:600 19px/1.3 "Noto Serif KR",serif;letter-spacing:-.01em;color:#222}
+.read header p{margin:0;font-size:13px;color:#8a8a88}
+.poem{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
+
+/* 동물 자리 (준비 중) */
+.pet{place-items:center;align-content:center;gap:18px;padding:16px;background:radial-gradient(ellipse 70% 55% at 50% 42%,#f6f6f5 0%,#e8e8e6 55%,#d2d2cf 100%)}
+.pet .big{width:min(62vw,300px)}
+.pet .big img{display:block;width:100%;height:auto}
+.pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
+.back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
+.back svg{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="view" id="v-star">
+  <button class="star-btn" id="starBtn" aria-label="별"><svg id="star"></svg></button>
+</section>
+
+<section class="view" id="v-title">
+  <button class="name" id="nameBtn">우는동식물한번더안기</button>
+</section>
+
+<section class="view" id="v-tree">
+  <div class="stage" role="img" aria-label="나무 아래 조각상이 있는 흑백 사진">
+    <button class="doll" id="d-octopus" data-go="octopus" aria-label="문어"><i></i><img src="img/octopus.png" alt=""></button>
+    <button class="doll" id="d-koala" data-go="koala" aria-label="코알라"><i></i><img src="img/koala.png" alt=""></button>
+  </div>
+</section>
+
+<section class="view person" id="v-octopus">
+  <div class="sheet">
+    <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img class="doodle" src="img/octopus.png" alt="문어">
+    <div class="bio">
+      <p class="who">박해원 시인</p>
+      <p>2014 고양예술고등학교 졸업<br>2019 동국대학교 문예창작학과 졸업<br>2022 헤럴드경제 입사</p>
+    </div>
+    <button class="heart" style="left:58%;top:39%" data-go="octopus-1" aria-label="작품: 용서"><img src="img/heart1.png" alt=""></button>
+    <button class="heart" style="left:30%;top:50%" data-go="octopus-2" aria-label="작품: 평생대교"><img src="img/heart2.png" alt=""></button>
+  </div>
+</section>
+
+<section class="view work" id="v-octopus-1">
+  <div class="sheet dim">
+    <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img src="img/heart1.png" alt=""><h1>용서</h1></header>
+      <div class="poem">한동안 나는 내면을 멀리 했다
+예를 들어 눈이 부시면 선글라스를 쓰는 상식을 발휘했다
+이제 다 잊자, 친구들과 다짐했다
+질 좋은 빛이 쏟아지기를 기다렸다가 대로에 나가 온전히 날을 누렸다
+
+우리 마치 전쟁통에 명상하는 사람 같다,
+죽어라 명상을 하는데 역설적으로 내면이 고갈돼 간다, 딱 “요즘 사람” 같아, 자조하면서도 내심 만족했다
+
+예년과 같은 환절기에 나는 어떤 초등학생을 길에서 구했다
+정확히는 고양이를 구한 것인데,
+그러려던 건 아닌데 그게 곧 정의 구현, 미래 세대를 구하는 일이었던 것 같다
+하지만 어쩔 수 없었다
+초등학생이 아기 고양이 목 조르는 영상을 단톡방에 공유하기 직전이었기 때문이다
+핸드폰을 빼앗아 차도에 던지고 뺨을 때렸다
+
+네 엄마는 네가 그러게 두니?
+물론 요즘 아이를 낳은 요즘 엄마겠지 ...
+
+다음에 할 행동을 찾지 못하는 사이 목숨을 구한 고양이는 달아나고 초등학생은 머리를 굴려 말한다, “누나!”
+요즘 호인은 어떻게 하나,
+
+호인이라면 일단 말을 아껴야 한다
+뺨을 더 때려준다,
+잘 살아야 해, 생각만 한다
+사람들이 모여들어 웅성거리길래 내친김에 목도 졸랐다, 니가 고양이에게 한 짓처럼, 그때 그 사람들이 나에게 했던 것처럼, 아니 이제 다 잊기로 했지, 초등학생은 전략을 바꿔 “미친년 아니야” 바락바락 세상에 제보하고 경찰이 멀찍이 서서 말한다. “저 사람은 내면도 없나 봐”
+
+맞아 나는 내면 없는 호인이야,
+교통이 정체되기 전에 나는 자리를 피했다
+
+급히 스타벅스를 찾아 들어가 종이컵에 식수를 받아 잠 오는 약을 먹는다
+
+꿈으로 가는 길에서 동영상 녹화 종료하는 소리를 들었다
+나머지는 떠올리지 ‘않는다’
+반추, 복기, 언제부터 찍었을까, 기억, 내 마음을 알아줄까, 그 상황에선 누구라도 그렇게 했을 거야, 망상, 꿈에 진입하기 직전이었나, 이미 꿈이었나, 분석, 그때 우리한테 왜 그랬어... 다 모른다, 나는 이제 내면이 없으니
+
+너도 참 불쌍하다, 여기까진 생각해도 되겠지, 가을 끝.</div>
+    </article>
+  </div>
+</section>
+
+<section class="view person" id="v-koala">
+  <div class="sheet">
+    <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img class="doodle" src="img/koala.png" alt="코알라">
+    <div class="bio long">
+      <p class="who">이지 소설가</p>
+      <p>2015 한국일보 신춘문예 <a href="https://www.hankookilbo.com/news/article/201412231435357174" target="_blank" rel="noopener">&lt;얼룩, 주머니, 수염&gt;</a> 당선</p>
+      <p>2015 중앙장편문학상 &lt;담배를 든 루스&gt; 수상</p>
+      <p>2022 소설집 &lt;나이트 러닝&gt; 출간</p>
+      <p>2024 앤솔러지 &lt;녹을 때까지 기다려&gt; 출간</p>
+      <p>2024 장편소설 &lt;노란 밤의 달리기&gt; 출간</p>
+    </div>
+    <p class="note"><span>의도치 않게 연작 같은 느낌의 책들을 출간했으며 아껴둔 이야기가 많다. 캥거루 배에 새끼 넣듯 이야기 장착 중. 개인적으로 캥거루는 무섭지만 아무튼 그래요.</span></p>
+  </div>
+</section>
+
+<section class="view work" id="v-octopus-2">
+  <div class="sheet dim">
+    <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img src="img/heart2.png" alt=""><h1>평생대교</h1></header>
+      <div class="poem">지하철 창문으로 머리가 빨려들어갈 것 같은 느낌이 뭔지 아세요?
+모르죠...
+정민이가 죽은 뒤로는 그렇더군요... 아무래도 흔한 경험이 아니니 이해하기 어렵죠
+
+지하철 창문에 이마를 기댄 이마1은 같은 포즈로 나란히 서 있는 이마2에게 말을 걸고 있다
+
+둘은 지하철 인파에 휩쓸리다 우연히 만났다
+이마1의 손은 핸드폰을 쥔 채로 팔이 약간 뒤로 꺾여 있다
+이마2의 등엔 뒷사람의 배가 닿아 불쾌하다
+불편하고 조용하고 심심하다, 마지못해 대화하기에 가장 좋다
+
+마곡대교를 지나간다. 마침 더 좋다. 이마 두 개가 강을 건너간다
+
+친구의 죽음이라는 게 그렇더군요. 이상하게도 지하철이 한강이 건널 때마다, 잘 모르시겠지만 마치 누가 목을 뽑아갈 것 같은... 아니요
+저는 그보다는 창문 표면이 뱀비늘처럼 일어나서 호흡기로 빨려들어올 것 같다고 상상하는 편이에요. 은숙이 실종 이후로. 차라리 죽은 거면 좋겠어요.
+제 꿈이 뭔지 아세요? 유가족입니... 죽음에 대해서 함부로 그렇게 말하는 거 아닙니다
+그쪽도 으스댈 건 아닌 것 같습니다
+
+둘은 조금씩 기분이 상했다. 하지만 다음 역은 아직 멀어서... 계속 중얼거린다
+
+이마2가 이마1의 목소리로 추정하건대 그는 디지털미디어시티에 있는 한 중소기업 과장이며 후배들로부터 신임을 받는 스타일은 아닐 것이다. 특히 실종이라는 우주에 대해선 아무것도 모르는 사람일 것이다. 그 나이엔 사람이 나타나고 사라지는 게 발에 채이듯 흔한 일이기 때문이다.
+
+죽음이 소멸이라면 실종은 팽창이다. 은숙이가 사라진 후로 이마2는 뉴스도 친목도 산책도 끊었다. 습관적으로 은숙의 흔적을 찾는 일에 완전히 질려버렸기 때문이다. 하지만 어쩔 수 없이 보이고 들리는 것들이 있어서... 모든 정보들이 몸속에 유리 비늘처럼 박혀서 혈관을 도는 느낌이 든다. 숨을 쉴 때마다 말이다, 숨을 쉴 때마다... 저도 뭔지 압니다 그거
+
+이마2는 언제부터 생각을 말하고 있었는지 몰라서 놀랐다
+동시에 이마1은 언제부터 남의 생각을 읽고 있었는지 몰라서 놀랐다
+
+실종이 팽창이라면 죽음은 만연이랄까요. ‘없다’는 문장이 어둠처럼 만연하다 태연하게 해가 뜨는데 정신 차리면 또 밤. 매일이 이렇게 새삼스럽네요. 밤이 멱살을 잡고 똑같은 생각으로 나를 끌여들여요, 아... 마지막으로 만난 그 날 좀 더 차려입고 나갈 걸.
+
+이마2가 고개를 주억거리고 있는지 어쩌는지 볼 수가 없다. 그러면서도 이마1은 내심 이마2의 앳된 목소리로 추정하건대 아직 빈소 한번 제대로 가본 적 없는 어린이일 거라 생각한다.
+
+덜컹덜컹...
+그러면서도 둘은 창문을 베개 삼아 잠깐 눈을 붙인다
+그러고보니 푸념을 하고 나면 눈치를 보게 되기 마련인데 지금은 그렇지 않다
+우리가 나란하기 때문이다
+이건 옆의 힘, 인파의 힘, 창문의 힘, 한강의 힘...
+평화.
+
+덜컹,
+하는 게 내 심장이 뛰는 소리 같다
+우정이 발생한 것 같다
+
+평화는 길지 않다 우정도 마찬가지다 그래도 한국만큼 도심에 커다란 강이 있는 나라도 없대... 이 대교가 평생 이어지면 좋겠네요, 나는 말한다.</div>
+    </article>
+  </div>
+</section>
+
+<p class="copy"><span>©2026 박해원</span></p>
+
+<script>
+{
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala'];
+const go=v=>{location.hash=v};
+const show=()=>{
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
+  for(const n of VIEWS)document.getElementById('v-'+n).classList.toggle('on',n===v);
+  document.body.dataset.view=v;
+  if(v==='star')drawStar();
+};
+
+/* 별: 핑크 별 + 3mm 띄운 민트 테두리 (틈은 배경이 비쳐 보이게) */
+const star=document.getElementById('star');
+function drawStar(){
+  const S=star.clientWidth||300,mm=96/25.4,gap=3*mm,bw=4,pad=16;
+  const R=S/2-pad-gap-bw,r=R*.36,pts=[];
+  for(let i=0;i<10;i++){const a=(-90+i*36)*Math.PI/180,q=i%2?r:R;pts.push((q*Math.cos(a)).toFixed(1)+','+(q*Math.sin(a)+R*.08).toFixed(1))}
+  const d='M'+pts.join('L')+'Z';
+  star.setAttribute('viewBox',`${-S/2} ${-S/2} ${S} ${S}`);
+  star.innerHTML=`<defs><mask id="ring" maskUnits="userSpaceOnUse" x="${-S}" y="${-S}" width="${2*S}" height="${2*S}">`+
+    `<path d="${d}" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="${2*(gap+bw)}"/>`+
+    `<path d="${d}" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="${2*gap}"/></mask></defs>`+
+    `<g class="s-mint"><rect x="${-S}" y="${-S}" width="${2*S}" height="${2*S}" mask="url(#ring)"/></g><path class="s-pink" d="${d}"/>`;
+}
+const sro=new ResizeObserver(()=>{if(!location.hash||location.hash==='#star')drawStar()});
+sro.observe(star);
+
+document.getElementById('starBtn').onclick=()=>go('title');
+document.getElementById('nameBtn').onclick=()=>go('tree');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+addEventListener('hashchange',show);
+/* 링크로 들어오면 언제나 첫 화면(별)부터 */
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+show();
+}
+</script>
+</body>
+</html>
