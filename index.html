@@ -88,6 +88,36 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .read header p{margin:0;font-size:13px;color:#8a8a88}
 .poem{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
 
+
+/* 6. 방명록: 흑백 벽 사진 위 유리 카드 */
+.door{position:absolute;right:13%;bottom:8%;width:16cqw;animation:knock 4s ease-in-out infinite}
+.door img{display:block;width:100%;height:auto}
+.door::after{content:"";position:absolute;inset:-20%}
+.door:hover img{transform:scale(1.08)}
+@keyframes knock{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-4deg)}93%{transform:rotate(3deg)}}
+.guest{background:url(img/wall.jpg) center top min(560px - 45vw,100svh - 44px - 108vw)/100% auto no-repeat,#9a9a98 url(img/wall-fill.jpg) center top/cover no-repeat}
+@media (min-aspect-ratio:3/4){.guest{background:#777 url(img/wall.jpg) center 58%/cover no-repeat}}
+.guest .back{z-index:3}
+.gb{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:72px 16px 72px;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.gb>*{max-width:520px;margin-inline:auto}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.gb-form{padding:20px;display:grid;gap:12px}
+.gb-form input,.gb-form textarea{width:100%;font:inherit;font-size:16px;color:#1e1e1e;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:13px 16px;outline:none;resize:vertical}
+.gb-form input::placeholder,.gb-form textarea::placeholder{color:#6d6d6b}
+.gb-form input:focus,.gb-form textarea:focus{background:rgba(255,255,255,.78)}
+.gb-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.gb-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gb-status{margin:0;font-size:13px;color:#3a3a38}
+.gb-row button{flex:none;min-width:104px;min-height:46px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(230,230,228,.85));border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.15);font-weight:700;font-size:16px;color:#2a2a28}
+.gb-row button:disabled{opacity:.55;cursor:default}
+.gb-list{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}
+.gb-list li{padding:18px 20px}
+.gb-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.gb-head b{font-size:16px;color:#1b1b1a}
+.gb-head time{flex:none;font-size:12.5px;color:#555553}
+.gb-list p{margin:0;font-size:15px;line-height:1.7;color:#232322;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.gb-empty{text-align:center;padding:18px;font-size:14px;color:#2c2c2a}
+
 /* 동물 자리 (준비 중) */
 .pet{place-items:center;align-content:center;gap:18px;padding:16px;background:radial-gradient(ellipse 70% 55% at 50% 42%,#f6f6f5 0%,#e8e8e6 55%,#d2d2cf 100%)}
 .pet .big{width:min(62vw,300px)}
@@ -95,7 +125,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart{animation:none}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door{animation:none}}
 </style>
 </head>
 <body>
@@ -112,6 +142,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="stage" role="img" aria-label="나무 아래 조각상이 있는 흑백 사진">
     <button class="doll" id="d-octopus" data-go="octopus" aria-label="문어"><i></i><img src="img/octopus.png" alt=""></button>
     <button class="doll" id="d-koala" data-go="koala" aria-label="코알라"><i></i><img src="img/koala.png" alt=""></button>
+    <button class="door" data-go="guestbook" aria-label="방명록"><img src="img/door.png" alt=""></button>
   </div>
 </section>
 
@@ -207,7 +238,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 마곡대교를 지나간다. 마침 더 좋다. 이마 두 개가 강을 건너간다
 
-친구의 죽음이라는 게 그렇더군요. 이상하게도 지하철이 한강이 건널 때마다, 잘 모르시겠지만 마치 누가 목을 뽑아갈 것 같은... 아니요
+친구의 죽음이라는 게 그렇더군요. 이상하게도 지하철이 한강을 건널 때마다, 잘 모르시겠지만 마치 누가 목을 뽑아갈 것 같은... 아니요
 저는 그보다는 창문 표면이 뱀비늘처럼 일어나서 호흡기로 빨려들어올 것 같다고 상상하는 편이에요. 은숙이 실종 이후로. 차라리 죽은 거면 좋겠어요.
 제 꿈이 뭔지 아세요? 유가족입니... 죽음에 대해서 함부로 그렇게 말하는 거 아닙니다
 그쪽도 으스댈 건 아닌 것 같습니다
@@ -241,17 +272,31 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   </div>
 </section>
 
+<section class="view guest" id="v-guestbook">
+  <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="gb">
+    <form class="glass gb-form" id="gbForm" autocomplete="off">
+      <input id="gbName" maxlength="30" placeholder="이름" aria-label="이름">
+      <textarea id="gbMsg" maxlength="1000" rows="5" placeholder="방명록을 남겨주세요..." aria-label="방명록 내용"></textarea>
+      <input id="gbHp" class="hp" tabindex="-1" aria-hidden="true">
+      <div class="gb-row"><p class="gb-status" id="gbStatus" role="status"></p><button type="submit" id="gbSend">등록</button></div>
+    </form>
+    <ul class="gb-list" id="gbList"></ul>
+  </div>
+</section>
+
 <p class="copy"><span>©2026 박해원</span></p>
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
   for(const n of VIEWS)document.getElementById('v-'+n).classList.toggle('on',n===v);
   document.body.dataset.view=v;
   if(v==='star')drawStar();
+  if(v==='guestbook')gbLoad();
 };
 
 /* 별: 핑크 별 + 3mm 띄운 민트 테두리 (틈은 배경이 비쳐 보이게) */
@@ -270,6 +315,36 @@ function drawStar(){
 const sro=new ResizeObserver(()=>{if(!location.hash||location.hash==='#star')drawStar()});
 sro.observe(star);
 
+
+/* ================= 방명록 (구글 시트에 저장) ================= */
+const GB_URL='';  /* 구글 Apps Script 웹 앱 주소를 여기에 넣으면 방명록이 열림 */
+const gbList=document.getElementById('gbList'),gbForm=document.getElementById('gbForm'),gbStatus=document.getElementById('gbStatus'),gbSend=document.getElementById('gbSend');
+const fmt=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit'})};
+function gbRender(items){
+  gbList.textContent='';
+  if(!items.length){const li=document.createElement('li');li.className='glass gb-empty';li.textContent='아직 남겨진 글이 없어요. 첫 글을 남겨주세요.';gbList.append(li);return}
+  for(const it of items){const li=document.createElement('li');li.className='glass';
+    const h=document.createElement('div');h.className='gb-head';const b=document.createElement('b');b.textContent=it.name||'';const tm=document.createElement('time');tm.textContent=fmt(it.at);h.append(b,tm);
+    const p=document.createElement('p');p.textContent=it.msg||'';li.append(h,p);gbList.append(li)}
+}
+function gbClosed(msg){gbSend.disabled=true;gbStatus.textContent=msg;gbList.textContent='';const li=document.createElement('li');li.className='glass gb-empty';li.textContent=msg;gbList.append(li)}
+let gbLoaded=false;
+async function gbLoad(){
+  if(!GB_URL){gbClosed('방명록은 곧 열려요.');return}
+  gbStatus.textContent='불러오는 중...';
+  try{const r=await fetch(GB_URL,{cache:'no-store'});const j=await r.json();gbRender(Array.isArray(j)?j:[]);gbStatus.textContent='';gbLoaded=true}
+  catch(e){gbClosed('방명록을 불러오지 못했어요. 잠시 뒤 다시 와주세요.')}
+}
+gbForm.addEventListener('submit',async e=>{
+  e.preventDefault();if(!GB_URL)return;
+  const name=document.getElementById('gbName').value.trim(),msg=document.getElementById('gbMsg').value.trim(),hp=document.getElementById('gbHp').value;
+  if(!name||!msg){gbStatus.textContent='이름과 내용을 모두 적어주세요.';return}
+  gbSend.disabled=true;gbStatus.textContent='남기는 중...';
+  try{const r=await fetch(GB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,msg,hp})});const j=await r.json();
+    if(!j.ok)throw 0;document.getElementById('gbMsg').value='';gbStatus.textContent='남겼어요.';await gbLoad();gbStatus.textContent='남겼어요.'}
+  catch(err){gbStatus.textContent='남기지 못했어요. 다시 시도해 주세요.'}
+  gbSend.disabled=false;
+});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
