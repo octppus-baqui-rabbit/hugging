@@ -781,7 +781,7 @@ document.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()
 /* ================= 오늘 방문자 수 (GoatCounter) ================= */
 /* GoatCounter 가입 후 받은 코드(예: hugging)를 GC_CODE 에 넣고, 사이트 설정에서
    'Allow adding visitor counts on your website' 를 켜면 나무 화면 문 아래에 today 숫자가 뜸 */
-const GC_CODE='';
+const GC_CODE='hugging';
 if(GC_CODE&&location.hostname.endsWith('github.io')){
   const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';document.head.append(gs);
   const d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
