@@ -658,7 +658,7 @@ gbForm.addEventListener('submit',async e=>{
 const PHOTOS=[
   {src:'img/photos/euljiro-2026-12.jpg',cap:'2026년 12월 서울 을지로'},
   {src:'img/photos/newyork-2025-12.jpg',cap:'2025년 12월 뉴욕'},
-  {src:'img/photos/germany-2023.jpg',wide:1,cap:"2023년 10월 독일 출장 숙소 앞 공원묘지"},
+  {src:'img/photos/germany-2023.jpg',cap:"2023년 10월 독일 출장 숙소 앞 공원묘지"},
   {src:'img/photos/ohlsdorf-2024.jpg',cap:"2026년 4월 독일 여행. 유럽에서 가장 큰 공원묘지 올스도르프. 여기에 보민이네 엄마, (임)혜원이네 아빠, 우리 아빠가 이 세상에 다시 태어나지 않게 해 달라는 소원을 쓴 쪽지를 묻고 왔다. 임혜원네가 환생 제사 지냈다는 건 그 후에 알았다. 아무튼 내 소원은 그렇다."},
   {src:'img/photos/newyork-2025-12-b.jpg',cap:"2025년 12월 뉴욕"},
   {src:'img/photos/walk-2026-08.jpg',cap:'2026년 8월 이지와 산책'},
@@ -682,9 +682,9 @@ function gallery(gridId,list){
   if(!list.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';grid.append(li);return}
   list.forEach((ph,i)=>{
     const li=document.createElement('li'),f=document.createElement('figure');if(ph.wide)li.className='wide';const b=document.createElement('button'),im=document.createElement('img');
-    f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';im.loading='lazy';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
+    f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
     if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
-    b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
+    im.addEventListener('load',()=>{if(im.naturalWidth>im.naturalHeight)li.classList.add('wide')},{once:true});b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
   });
 }
 gallery('phGrid',PHOTOS);gallery('phGridK',PHOTOS_K);
