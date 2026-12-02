@@ -682,7 +682,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
 
 /* ================= 에세이방 (비밀번호로 잠긴 글) ================= */
 /* 글은 비밀번호로 암호화해 ESSAYS_ENC 에 넣는다. 비밀번호 없이는 페이지 소스에서도 읽을 수 없음 */
-const ESSAYS_ENC={"salt": "4oacelmCDj4AXLqUEu615w==", "iv": "KHJU95DQ4PSQIh0g", "iter": 250000, "data": "7+z/nW0QDWIPZSBzapAGIRMo1w=="};
+const ESSAYS_ENC={"salt": "/LGHan0233rwKwuvfkWpZQ==", "iv": "5GALi1n0HUq3tlPd", "iter": 250000, "data": "+SM2D04oTy0zmnEMhyPrVrAuZamiIiPF9UHlDB3HNlDMitMPX4Sf45lrfccR1ka9UNOV55d+jAJLuXB3M/q2qMwUgW9erMD80fmRa9jqQjJiyWq3aQcO2+BB190mgfh7Ti1s4Kp/P8CwXr0SRFnLoEpsjw0uRu+NrxjL866C+vAIh+6jd/pNLxLjUCvr/BM9cejuST+sB80cq9WzpjnzcFcvYFyliXUs8ePOqOxwjkSNX1RVUOemx/ZvnezQ7Cti2ZSR1Z1sNW//v0iMOCb3HOcuDJcALqDfYvyvE60GQhLocyKw8gM="};
 const cell=document.getElementById('cell'),lockMsg=document.getElementById('lockMsg'),esWrap=document.getElementById('esWrap');
 let essays=null;
 document.getElementById('barsBtn').addEventListener('click',()=>{cell.classList.add('open');setTimeout(()=>document.getElementById('lockPw').focus({preventScroll:true}),1100)});
@@ -696,7 +696,7 @@ async function unlock(pw){
 function renderEssays(){
   esWrap.textContent='';
   if(!essays||!essays.length){const p=document.createElement('p');p.className='es-empty';p.textContent='아직 걸린 글이 없어요.';esWrap.append(p);return}
-  for(const e of essays){const a=document.createElement('article'),h=document.createElement('h2'),d=document.createElement('div');h.textContent=e.title||'';d.className='poem';d.textContent=e.body||'';a.append(h,d);esWrap.append(a)}
+  for(const e of essays){const a=document.createElement('article'),h=document.createElement('h2'),d=document.createElement('div');h.textContent=e.title||'';d.className='poem';d.textContent=e.body||'';if(e.title)a.append(h);a.append(d);esWrap.append(a)}
 }
 document.getElementById('lockForm').addEventListener('submit',async ev=>{
   ev.preventDefault();
