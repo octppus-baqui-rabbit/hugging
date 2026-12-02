@@ -170,6 +170,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .lb-slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:12px;padding:56px 12px 64px}
 .lb-slide img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain}
 .lb-slide p{margin:0;color:#cfcfcd;font:14px/1.5 "Pretendard","Noto Sans KR",sans-serif;text-align:center}
+.lb-count{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:0;right:0;height:44px;margin:0;display:flex;align-items:center;justify-content:center;font:13px "Pretendard","Noto Sans KR",sans-serif;color:#cfcfcd;letter-spacing:.04em;pointer-events:none}
 .lb-x{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;display:grid;place-items:center}
 .lb-x svg,.lb-nav svg{width:26px;height:26px}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;display:grid;place-items:center;opacity:.75}
@@ -578,6 +579,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 <div class="lb" id="lb" hidden>
     <div class="lb-track" id="lbTrack"></div>
+  <p class="lb-count" id="lbCount" aria-live="polite"></p>
     <button class="lb-x" id="lbClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -686,10 +688,14 @@ function lbOpen(list,i){
   for(const ph of list){const sl=document.createElement('div'),bi=document.createElement('img');sl.className='lb-slide';bi.src=ph.src;bi.alt=ph.cap||'';sl.append(bi);
     if(ph.cap){const c=document.createElement('p');fillCap(c,ph);sl.append(c)}lbTrack.append(sl)}
   lb.hidden=false;document.body.classList.add('lb-open');
-  requestAnimationFrame(()=>lbTrack.children[i]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'}));
+  requestAnimationFrame(()=>{lbTrack.children[i]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'});lbUpd()});
 }
 const lbIdx=()=>Math.round(lbTrack.scrollLeft/lbTrack.clientWidth);
 const lbGo=d=>{const n=Math.max(0,Math.min(lbList.length-1,lbIdx()+d));lbTrack.scrollTo({left:n*lbTrack.clientWidth,behavior:'smooth'})};
+
+const lbCount=document.getElementById('lbCount');
+const lbUpd=()=>{if(lbList.length)lbCount.textContent=(Math.min(lbList.length,lbIdx()+1))+' / '+lbList.length};
+lbTrack.addEventListener('scroll',lbUpd,{passive:true});
 const lbClose=()=>{lb.hidden=true;document.body.classList.remove('lb-open')};
 document.getElementById('lbClose').onclick=lbClose;
 document.getElementById('lbPrev').onclick=()=>lbGo(-1);
