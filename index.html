@@ -149,6 +149,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .ph-grid li{break-inside:avoid;margin-bottom:8px}
 .ph-grid button{display:block;width:100%}
 .ph-grid img{display:block;width:100%;height:auto;background:#cfcfcc}
+.ph-grid figcaption b,.lb-slide p b{font-weight:700;color:#1e1e1d}
+.lb-slide p b{color:#fff}
 .ph-grid figcaption,.lb-slide p{white-space:pre-line;word-break:keep-all}
 .ph-grid figcaption{font:13px/1.5 "Pretendard","Noto Sans KR",sans-serif;color:#555;padding:4px 2px 0;text-align:left;letter-spacing:-.02em}
 .ph-empty{column-span:all;text-align:center;font:14px/1.7 "Pretendard","Noto Sans KR",sans-serif;color:#6b6b69;padding:40px 0}
@@ -585,18 +587,24 @@ const PHOTOS=[
 ];
 /* 코알라 나폴리 후기 사진: img/photos/ 에 넣고 같은 형식으로 한 줄씩 */
 const PHOTOS_K=[
-  {src:'img/photos/napoli-04.jpg',cap:"4월.\n나폴리 구시가지 4층은 실제로 5층이었고\n'엘리베이터 없음'은 묵시록의 서막이었지.\n왜 단테 광장이 있는지 3일 만에 알았지만\n매일 행복했다고? 한다. (생수나르기 생각금지)"},
-  {src:'img/photos/napoli-06.jpg',cap:"6월\n어느 곳에나 있는 기도\n베수비오에도"},
+  {src:'img/photos/napoli-04.jpg',bold:1,cap:"4월.\n나폴리 구시가지 4층은 실제로 5층이었고\n'엘리베이터 없음'은 묵시록의 서막이었지.\n왜 단테 광장이 있는지 3일 만에 알았지만\n매일 행복했다고? 한다. (생수나르기 생각금지)"},
+  {src:'img/photos/napoli-06.jpg',bold:1,cap:"6월\n어느 곳에나 있는 기도\n베수비오에도"},
 ];
 const lb=document.getElementById('lb'),lbTrack=document.getElementById('lbTrack');
 let lbList=[];
+/* bold:1 이면 설명 첫 줄을 굵게 */
+function fillCap(el,ph){
+  if(!ph.bold){el.textContent=ph.cap;return}
+  const k=ph.cap.indexOf('\n'),b=document.createElement('b');
+  b.textContent=k<0?ph.cap:ph.cap.slice(0,k);el.append(b);if(k>=0)el.append(ph.cap.slice(k))
+}
 function gallery(gridId,list){
   const grid=document.getElementById(gridId);
   if(!list.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';grid.append(li);return}
   list.forEach((ph,i)=>{
     const li=document.createElement('li'),f=document.createElement('figure'),b=document.createElement('button'),im=document.createElement('img');
     f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';im.loading='lazy';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
-    if(ph.cap){const c=document.createElement('figcaption');c.textContent=ph.cap;f.append(c)}
+    if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
     b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
   });
 }
@@ -604,7 +612,7 @@ gallery('phGrid',PHOTOS);gallery('phGridK',PHOTOS_K);
 function lbOpen(list,i){
   lbList=list;lbTrack.textContent='';
   for(const ph of list){const sl=document.createElement('div'),bi=document.createElement('img');sl.className='lb-slide';bi.src=ph.src;bi.alt=ph.cap||'';sl.append(bi);
-    if(ph.cap){const c=document.createElement('p');c.textContent=ph.cap;sl.append(c)}lbTrack.append(sl)}
+    if(ph.cap){const c=document.createElement('p');fillCap(c,ph);sl.append(c)}lbTrack.append(sl)}
   lb.hidden=false;document.body.classList.add('lb-open');
   requestAnimationFrame(()=>lbTrack.children[i]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'}));
 }
