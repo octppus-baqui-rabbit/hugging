@@ -82,6 +82,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .bio p{margin:0;white-space:nowrap}
 .bio .who{margin-bottom:.8em;font-weight:700;font-size:1.3em;letter-spacing:-.03em}
 .heart{position:absolute;width:8cqw;transform:translate(-50%,-50%);animation:beat 2.8s ease-in-out infinite}
+.heart .ring{position:absolute;left:50%;top:50%;width:190%;height:190%;transform:translate(-50%,-50%) rotate(-8deg);overflow:visible;fill:none;stroke:#b8ff1f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(184,255,31,.9));pointer-events:none}
+.latest-note{position:absolute;left:5%;top:calc(8% + 25cqw);width:40cqw;margin:0;font:max(11px,min(2.8cqw,13px))/1.4 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.04em;color:#2c2c2b;word-break:keep-all}
 .heart img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(157,241,7,.85)) drop-shadow(0 0 14px rgba(157,241,7,.45))}
 .heart::after{content:"";position:absolute;inset:-25%}
 .heart:hover{animation-duration:1s}
@@ -245,11 +247,13 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img class="doodle" src="img/octopus.png" alt="문어">
+    <p class="latest-note">가장 최신 글에는 테두리가 쳐져 있음</p>
     <div class="bio">
       <p class="who">박해원 시인</p>
       <p>고양예고 문예창작학과 졸업<br>동국대 문예창작학과 졸업<br>2022 헤럴드경제 입사</p>
     </div>
     <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
+    <button class="heart latest" style="left:16%;top:89%" data-go="octopus-4" aria-label="최신 작품: 사우나 천사"><img src="img/heart4.png" alt=""><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6C26 4 7 22 8 49c1 27 22 45 46 44 25-1 41-21 40-46C93 22 74 7 47 8c-7 0-13 3-17 6"/></svg></button>
     <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img src="img/heart1.png" alt=""></button>
     <button class="heart" style="left:44%;top:72%" data-go="octopus-3" aria-label="작품: 이름이라는 이름의, 쇼파"><img src="img/heart3.png" alt=""></button>
     <button class="heart" style="left:40%;top:87%" data-go="octopus-2" aria-label="작품: 평생대교"><img src="img/heart2.png" alt=""></button>
@@ -416,6 +420,26 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
     </div>
     <button class="heart" style="left:20%;top:76%" data-go="elephant-1" aria-label="작품: 플로리스트의 뜰"><img src="img/heart2.png" alt=""></button>
     <button class="heart" style="left:40%;top:87%" data-go="elephant-2" aria-label="작품: 1인칭의 뜰"><img src="img/heart4.png" alt=""></button>
+  </div>
+</section>
+
+<section class="view work" id="v-octopus-4">
+  <div class="sheet dim">
+    <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img src="img/heart4.png" alt=""><h1>사우나 천사</h1></header>
+      <div class="poem">지난주 금요일에 이지 언니랑 강남 사우나를 갔는데 모르는 할머니가 말을 걸었다. 이불은 어디에서 빌릴 수 있냐고 했다. 이불 빌리는 곳으로 데려다 드렸는다.
+가격이 2.0 이라고 써있었다.
+이지 언니가 어머머 2만원이네요, 하길래 참나 2천원이야 하고 다시 내가 말씀 드려서 할머니가 무사히 이불을 빌렸다.
+할머니는 아이 같이 웃었다. 내일 아침 일찍 병원에 가야 해서 여기서 잔다고.
+근데 할머니는 우리가 식당에서 돼지 파티를 하고 한증막을 들락날락하다가 책을 읽다 또 땀을 빼고 올 때까지도 잠에 들지 못하고 있었다.
+수면 시간이 돼서 불이 까지고 온통 꿀꿀 뿡뿡 소리로 가득 찼을 때에도.
+나는 이런 생각을 했다 "밤새 뒤척이는 천사야 약을 먹으렴"
+"잠들지 못해서 너가 고통스러워 보이고 마음이 아파"
+시를 쓸까 생각했지만 천사를 다른 단어로 대체할 수 없어서 말았다.
+천사라는 시어를 쓰긴 좀.. 마침 "천국은 외국이다 어쨌든 모국은 아니다"라고 시작하는 차도하 시집을 읽은 뒤여서 더욱.
+내가 떠올린 천사는 나 자신을 투명한 걸까 조상신이었을까 이지였을까 다른 친구들이었을까 아빠였을까 아마 아빠 과반에 타자들이 섞인 모든 것들이었을 것이다, 라고 결론.</div>
+    </article>
   </div>
 </section>
 
@@ -597,7 +621,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','koala-1','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','koala-1','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
