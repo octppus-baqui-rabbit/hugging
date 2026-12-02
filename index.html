@@ -149,6 +149,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .ph-grid li{break-inside:avoid;margin-bottom:8px}
 .ph-grid button{display:block;width:100%}
 .ph-grid img{display:block;width:100%;height:auto;background:#cfcfcc}
+.ph-grid figcaption,.lb-slide p{white-space:pre-line;word-break:keep-all}
 .ph-grid figcaption{font:13px/1.5 "Pretendard","Noto Sans KR",sans-serif;color:#555;padding:4px 2px 0;text-align:left;letter-spacing:-.02em}
 .ph-empty{column-span:all;text-align:center;font:14px/1.7 "Pretendard","Noto Sans KR",sans-serif;color:#6b6b69;padding:40px 0}
 @media(min-width:760px){.ph-grid{columns:3 200px}}
@@ -583,7 +584,10 @@ const PHOTOS=[
   {src:'img/photos/newyork-2025-12.jpg',cap:'2025년 12월 뉴욕'},
 ];
 /* 코알라 나폴리 후기 사진: img/photos/ 에 넣고 같은 형식으로 한 줄씩 */
-const PHOTOS_K=[];
+const PHOTOS_K=[
+  {src:'img/photos/napoli-04.jpg',cap:"4월. 나폴리 구시가지 4층은 실제로 5층이었고\n'엘리베이터 없음'은 묵시록의 서막이었지.\n왜 단테 광장이 있는지 3일 만에 알았지만\n매일 행복했다고? 한다. (생수나르기 생각금지)"},
+  {src:'img/photos/napoli-06.jpg',cap:"6월\n어느 곳에나 있는 기도\n베수비오에도"},
+];
 const lb=document.getElementById('lb'),lbTrack=document.getElementById('lbTrack');
 let lbList=[];
 function gallery(gridId,list){
