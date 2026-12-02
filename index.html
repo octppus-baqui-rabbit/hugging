@@ -562,7 +562,10 @@ gbForm.addEventListener('submit',async e=>{
 
 /* ================= 사진 갤러리 ================= */
 /* 사진을 추가하려면 img/photos/ 폴더에 넣고 아래 목록에 한 줄씩: {src:'img/photos/파일이름.jpg', cap:'설명(없어도 됨)'} */
-const PHOTOS=[];
+const PHOTOS=[
+  {src:'img/photos/euljiro-2026-12.jpg',cap:'2026년 12월 서울 을지로'},
+  {src:'img/photos/newyork-2025-12.jpg',cap:'2025년 12월 뉴욕'},
+];
 const phGrid=document.getElementById('phGrid'),lb=document.getElementById('lb'),lbTrack=document.getElementById('lbTrack');
 (function(){
   if(!PHOTOS.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';phGrid.append(li);return}
