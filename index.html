@@ -153,6 +153,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .ph-head img{width:34px;height:auto}
 .ph-grid{list-style:none;margin:0 auto;padding:0;max-width:1100px;columns:2 150px;column-gap:8px}
 .ph-grid li{break-inside:avoid;margin-bottom:8px}
+.ph-grid li.wide{column-span:all;margin:14px 0 22px}
 .ph-grid button{display:block;width:100%}
 .ph-grid img{display:block;width:100%;height:auto;background:#cfcfcc}
 .ph-grid figcaption b,.lb-slide p b{font-weight:700;color:#1e1e1d}
@@ -652,7 +653,7 @@ gbForm.addEventListener('submit',async e=>{
 const PHOTOS=[
   {src:'img/photos/euljiro-2026-12.jpg',cap:'2026년 12월 서울 을지로'},
   {src:'img/photos/newyork-2025-12.jpg',cap:'2025년 12월 뉴욕'},
-  {src:'img/photos/germany-2023.jpg',cap:"2023년 독일 출장 숙소 앞 공원묘지"},
+  {src:'img/photos/germany-2023.jpg',wide:1,cap:"2025년 4월 독일 여행 숙소 앞 공원묘지"},
   {src:'img/photos/ohlsdorf-2024.jpg',cap:"2024년 독일 여행. 유럽에서 가장 큰 공원묘지 올스도르프. 여기에 보민이네 엄마, (임)혜원이네 아빠, 우리 아빠가 이 세상에 다시 태어나지 않게 해 달라는 소원을 쓴 쪽지를 묻고 왔다. 임혜원네가 환생 제사 지냈다는 건 그 후에 알았다. 아무튼 내 소원은 그렇다."},
   {src:'img/photos/newyork-2025-12-b.jpg',cap:"2025년 12월 뉴욕"},
 ];
@@ -673,7 +674,7 @@ function gallery(gridId,list){
   const grid=document.getElementById(gridId);
   if(!list.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';grid.append(li);return}
   list.forEach((ph,i)=>{
-    const li=document.createElement('li'),f=document.createElement('figure'),b=document.createElement('button'),im=document.createElement('img');
+    const li=document.createElement('li'),f=document.createElement('figure');if(ph.wide)li.className='wide';const b=document.createElement('button'),im=document.createElement('img');
     f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';im.loading='lazy';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
     if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
     b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
