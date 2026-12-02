@@ -653,7 +653,7 @@ sro.observe(star);
 
 
 /* ================= 방명록 (구글 시트에 저장) ================= */
-const GB_URL='';  /* 구글 Apps Script 웹 앱 주소를 여기에 넣으면 방명록이 열림 */
+const GB_URL='https://script.google.com/macros/s/AKfycbwroYWD3abDCvrptKJVSll5pAU30Pp6Q76OSg_gofhpSsyvja3z6vXEH-RwX0ow2ejY/exec';  /* 구글 Apps Script 웹 앱 주소를 여기에 넣으면 방명록이 열림 */
 const gbList=document.getElementById('gbList'),gbForm=document.getElementById('gbForm'),gbStatus=document.getElementById('gbStatus'),gbSend=document.getElementById('gbSend');
 const fmt=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit'})};
 function gbRender(items){
