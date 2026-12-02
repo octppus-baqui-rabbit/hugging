@@ -73,6 +73,9 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .bio.long p{margin-bottom:.12em}
 .bio.long .who{margin-bottom:1em}
 .bio a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.stack{position:absolute;top:7.5%;left:7%;right:5%;display:flex;flex-direction:column;align-items:flex-end}
+.stack .bio{position:static}
+.stack .note{position:static;align-self:stretch;margin-top:max(6cqw,20px)}
 .note{position:absolute;left:7%;right:7%;top:27%;margin:0;color:#111;font-size:clamp(12px,3.1cqw,16px);line-height:1.65;word-break:keep-all}
 .copy{color:#111}
 .copy span,.note span{background:linear-gradient(176deg,transparent 14%,rgba(255,255,255,.88) 16%,rgba(255,255,255,.92) 86%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.08em .3em}
@@ -302,13 +305,16 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img class="doodle" src="img/koala.png" alt="코알라">
-    <div class="bio long">
-      <p class="who">이지 소설가</p>
-      <p>2015 한국일보 신춘문예 <a href="https://www.hankookilbo.com/news/article/201412231435357174" target="_blank" rel="noopener">&lt;얼룩, 주머니, 수염&gt;</a> 당선</p>
-      <p>2015 중앙장편문학상 &lt;담배를 든 루스&gt; 수상</p>
-      <p>2022 소설집 &lt;나이트 러닝&gt; 출간</p>
-      <p>2024 앤솔러지 &lt;녹을 때까지 기다려&gt; 출간</p>
-      <p>2024 장편소설 &lt;노란 밤의 달리기&gt; 출간</p>
+    <div class="stack">
+      <div class="bio long">
+        <p class="who">이지 소설가</p>
+        <p>2015 한국일보 신춘문예 <a href="https://www.hankookilbo.com/news/article/201412231435357174" target="_blank" rel="noopener">&lt;얼룩, 주머니, 수염&gt;</a> 당선</p>
+        <p>2015 중앙장편문학상 &lt;담배를 든 루스&gt; 수상</p>
+        <p>2022 소설집 &lt;나이트 러닝&gt; 출간</p>
+        <p>2024 앤솔러지 &lt;녹을 때까지 기다려&gt; 출간</p>
+        <p>2024 장편소설 &lt;노란 밤의 달리기&gt; 출간</p>
+      </div>
+      <p class="note"><span>의도치 않게 연작 같은 느낌의 책들을 출간했으며 아껴둔 이야기가 많다. 캥거루 배에 새끼 넣듯 이야기 장착 중. 개인적으로 캥거루는 무섭지만 아무튼 그래요.</span></p>
     </div>
     <button class="turbine" data-go="koala-jail" aria-label="풍력발전기">
       <svg viewBox="0 0 100 200" aria-hidden="true"><defs><linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#d9ff6a"/><stop offset=".55" stop-color="#b8ff1f"/><stop offset="1" stop-color="#7fc400"/></linearGradient></defs>
@@ -319,7 +325,6 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
     </button>
     <button class="pizza" data-go="koala-photos" aria-label="나폴리 후기"><img src="img/pizza.png" alt=""></button>
     <button class="heart" style="left:24%;top:80%" data-go="koala-1" aria-label="작품: 스몰토크"><img src="img/heart1.png" alt=""></button>
-    <p class="note"><span>의도치 않게 연작 같은 느낌의 책들을 출간했으며 아껴둔 이야기가 많다. 캥거루 배에 새끼 넣듯 이야기 장착 중. 개인적으로 캥거루는 무섭지만 아무튼 그래요.</span></p>
   </div>
 </section>
 
