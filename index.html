@@ -13,7 +13,7 @@
    PICTURE 직접 찍은 흑백 사진 두 장. 나무에 인형처럼 매달린 네온 연두 동물
    COLOUR 안개 낀 회백색 #e4e4e2 바탕, 네온 핑크 #ff2d95, 네온 민트 #12efc0
    TYPE   궁서체 세로쓰기(없으면 Song Myung) + Noto Sans KR
-   LAYOUT 세로 화면 기준. 넓은 화면에선 사진이 가운데 걸리고 양옆은 같은 사진을 타일처럼 이어 붙임 */
+   LAYOUT 세로 화면 기준. 넓은 화면에선 사진이 가운데 걸리고 양옆은 같은 사진을 거울처럼 뒤집어 옅게 이어 붙임 */
 :root{color-scheme:light;--pink:#ff2d95;--mint:#12efc0;--fog:#e4e4e2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -226,17 +226,26 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .back svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades{animation:none}.cell.open .neon{animation:none;opacity:1}}
 
-/* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 타일처럼 이어 붙임 */
-#v-title{background:#d9d9d7 url(img/fog.jpg) center top/auto 100% repeat-x}
-#v-tree::before{inset:0;background:url(img/tree.jpg) center top/auto 100% repeat-x;filter:none}
+/* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
+   img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
+#v-title{background:url(img/fog.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/fog-mirror.jpg) left calc(50vw - 84.55vh) top/auto 100% repeat-x,#d9d9d7}
+#v-tree::before{inset:0;filter:none;background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/tree-mirror.jpg) left calc(50vw - 84.55vh) top/auto 100% repeat-x}
 #v-tree::after{display:none}
-.person::before,.work::before{inset:0;filter:none;background:url(img/beach2.jpg) center top/auto 100% repeat-x}
-.work::before{background:linear-gradient(rgba(240,242,241,.55),rgba(240,242,241,.55)) 0 0/100% 100% no-repeat,url(img/beach2.jpg) center top/auto 100% repeat-x}
-.photos{background:#d9d9d7 url(img/beach2.jpg) center top/auto 100% repeat-x}
+.person::before,.work::before{inset:0;filter:none;background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/beach2-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x}
+.photos{background:url(img/beach2-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x,#d9d9d7}
+@supports (height:1dvh){
+  #v-title{background:url(img/fog.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/fog-mirror.jpg) left calc(50vw - 84.55dvh) top/auto 100% repeat-x,#d9d9d7}
+  #v-tree::before{background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/tree-mirror.jpg) left calc(50vw - 84.55dvh) top/auto 100% repeat-x}
+  .person::before,.work::before{background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/beach2-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x}
+  .photos{background:url(img/beach2-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x,#d9d9d7}
+}
 @media (min-aspect-ratio:3/4){
   .sheet{width:auto;aspect-ratio:3/4}
-  .guest{background:#777 url(img/wall.jpg) center top/auto 100% repeat-x}
+  .guest{background:url(img/wall.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/wall-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x,#777}
 }
+@media (min-aspect-ratio:3/4){@supports (height:1dvh){
+  .guest{background:url(img/wall.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/wall-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x,#777}
+}}
 /* 가로 화면의 작품 읽기: 종이를 사진 폭에 가두지 않고 넓게 */
 @media (orientation:landscape){
   .read{width:min(640px,calc(100vw - 48px));max-height:calc(100% - 150px);transform:translate(-50%,-50%)}
