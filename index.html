@@ -192,6 +192,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .lb-slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:12px;padding:56px 12px 64px}
 .lb-slide img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain}
 .lb-slide p{margin:0;color:#cfcfcd;font:14px/1.5 "Pretendard","Noto Sans KR",sans-serif;text-align:center}
+.lb-more{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .lb-count{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:0;right:0;height:44px;margin:0;display:flex;align-items:center;justify-content:center;font:13px "Pretendard","Noto Sans KR",sans-serif;color:#cfcfcd;letter-spacing:.04em;pointer-events:none}
 .lb-x{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;display:grid;place-items:center}
 .lb-x svg,.lb-nav svg{width:26px;height:26px}
@@ -836,7 +837,9 @@ gallery('phGrid',PHOTOS);gallery('phGridK',PHOTOS_K);
 function lbOpen(list,i){
   lbList=list;lbTrack.textContent='';
   for(const ph of list){const sl=document.createElement('div'),bi=document.createElement('img');sl.className='lb-slide';bi.src=ph.src;bi.alt=ph.cap||'';sl.append(bi);
-    if(ph.cap){const c=document.createElement('p');fillCap(c,ph);sl.append(c)}lbTrack.append(sl)}
+    if(ph.cap){const c=document.createElement('p');fillCap(c,ph);
+      if(ph.more){const m=document.createElement('button');m.className='lb-more';m.textContent='더 보기';m.addEventListener('click',()=>essayOpen(ph));c.append(' ',m)} /* 확대 화면에도 더 보기: 본문과 같은 글씨에 밑줄만 */
+      sl.append(c)}lbTrack.append(sl)}
   lb.hidden=false;document.body.classList.add('lb-open');
   requestAnimationFrame(()=>{lbTrack.children[i]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'});lbUpd()});
 }
@@ -850,7 +853,7 @@ const lbClose=()=>{lb.hidden=true;document.body.classList.remove('lb-open')};
 document.getElementById('lbClose').onclick=lbClose;
 document.getElementById('lbPrev').onclick=()=>lbGo(-1);
 document.getElementById('lbNext').onclick=()=>lbGo(1);
-addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
+addEventListener('keydown',e=>{if(lb.hidden||!pop.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 
 /* ================= 에세이방 (비밀번호로 잠긴 글) ================= */
 /* 글은 비밀번호로 암호화해 ESSAYS_ENC 에 넣는다. 비밀번호 없이는 페이지 소스에서도 읽을 수 없음 */
