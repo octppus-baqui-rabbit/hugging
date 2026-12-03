@@ -859,7 +859,7 @@ addEventListener('keydown',e=>{if(lb.hidden||!pop.hidden)return;if(e.key==='Esca
 
 /* ================= 에세이방 (비밀번호로 잠긴 글) ================= */
 /* 글은 비밀번호로 암호화해 ESSAYS_ENC 에 넣는다. 비밀번호 없이는 페이지 소스에서도 읽을 수 없음 */
-const ESSAYS_ENC={"salt": "/LGHan0233rwKwuvfkWpZQ==", "iv": "5GALi1n0HUq3tlPd", "iter": 250000, "data": "+SM2D04oTy0zmnEMhyPrVrAuZamiIiPF9UHlDB3HNlDMitMPX4Sf45lrfccR1ka9UNOV55d+jAJLuXB3M/q2qMwUgW9erMD80fmRa9jqQjJiyWq3aQcO2+BB190mgfh7Ti1s4Kp/P8CwXr0SRFnLoEpsjw0uRu+NrxjL866C+vAIh+6jd/pNLxLjUCvr/BM9cejuST+sB80cq9WzpjnzcFcvYFyliXUs8ePOqOxwjkSNX1RVUOemx/ZvnezQ7Cti2ZSR1Z1sNW//v0iMOCb3HOcuDJcALqDfYvyvE60GQhLocyKw8gM="};
+const ESSAYS_ENC={"salt": "58A0Q5xz7jL0od+Tj0JzWg==", "iv": "VSOs8VbrL7Nq0HJ+", "iter": 250000, "data": "i8k8dpgf70LzB+cJU/3wtzL+Wa5qRsyoHxa9cm9IPewhX6zyFk6kvMIs7w9e4+7ME/O+qP54tIPS9JNhxQY8zAmXBonZkrCCHXz+HsFfwEN9x14KdPxCNxe8NHUtH0esNvqA4wZdrxvldhBq/TgrOSGlvK3zGlf+C1NXbGvLP4j/rl0WJgZ5QE0Hx8oV2zaV9zeiYruBBXRoQ/PfZWvnPwN8QgdLQASq6Y/n4FbOz82zIHDsO/A3NspuvNSn0giCqKk+JRta6O0hFQ9lrHMlqTY1g0cDfJCqHfzG6mxgY2S5QuZTySuQ2lZA/WrttVECPlvOP9U5C1o+vcZgm4Wwe0InFJGkGfx2zgx1xf1HkNR1wQO4KZvSbK1N+ygQBPbaJDdUpj8czr1FSIVkPNRZ3BpphHB9g//WyalIwDb7zt0GgDZVPidywr66kUWtiFCYRbwqRDkbmm6PtZGWZqmUkDlR3Ohv35iJ6/a5Iv/ajjgfWdJpQQnASGPQVgmxfK3tJcBkxIyQeXLaBGtUPYYTw38ME++Nzbg9q1cOua2dT3Mw0I5m2iDTD/QlMjAGb6z69kvwW3fHjR6kUbeWAlCUVgG2dpoODV2C4TKRvl1SBeSfdcilXMRkUajSlVmiDUN16iz/KwrkmMb6m9tk6RGxgA5QcXxBo/Mvc6KUajR5Mgho4xtEGrnFa9OcjNiibEfo1X0d1XPVtOdU"};
 const cell=document.getElementById('cell'),lockMsg=document.getElementById('lockMsg'),esWrap=document.getElementById('esWrap');
 let essays=null;
 document.getElementById('barsBtn').addEventListener('click',()=>{cell.classList.add('open')}); /* 키보드는 방문자가 비밀번호 칸을 누를 때만 */
