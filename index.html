@@ -148,7 +148,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ph-intro b{font-weight:700}
 .ph-intro{max-width:340px;margin:12px auto 0;font:14px/1.6 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.03em;color:#2b2b2a;word-break:keep-all}
-.snd-label.one{left:58px;white-space:nowrap;font-size:min(12.5px,calc((100vw - 124px) / 20.5));letter-spacing:-.035em}
+.snd-label.one{left:58px;font-size:max(11px,min(12.5px,calc((100vw - 124px) / 27.5)));letter-spacing:-.035em;flex-wrap:wrap;column-gap:.3em;align-content:center;row-gap:1px}
+.snd-label.one span{white-space:nowrap}
 .snd-label{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top,0px));right:58px;left:64px;min-height:44px;margin:0;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:12.5px/1.35 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#4a4a48;word-break:keep-all;pointer-events:none}
 .snd{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;display:grid;place-items:center}
 .snd svg{width:24px;height:24px}
@@ -408,7 +409,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
     <header class="ph-head"><img src="img/chair.png" alt=""></header>
     <ul class="ph-grid" id="phGrid"></ul>
   </div>
-  <p class="snd-label one">ARB 밴드, Carpenters 'Close to you' 편곡 실황 녹음</p>
+  <p class="snd-label one"><span>ARB 밴드 이영찬 피아니스트,</span> <span>Carpenters 'Close to you' 편곡 실황 녹음</span></p>
   <button class="snd" data-snd="bgm" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <audio id="bgm" src="audio/gallery.mp3" loop preload="none"></audio>
 </section>
