@@ -827,7 +827,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
 const ESSAYS_ENC={"salt": "/LGHan0233rwKwuvfkWpZQ==", "iv": "5GALi1n0HUq3tlPd", "iter": 250000, "data": "+SM2D04oTy0zmnEMhyPrVrAuZamiIiPF9UHlDB3HNlDMitMPX4Sf45lrfccR1ka9UNOV55d+jAJLuXB3M/q2qMwUgW9erMD80fmRa9jqQjJiyWq3aQcO2+BB190mgfh7Ti1s4Kp/P8CwXr0SRFnLoEpsjw0uRu+NrxjL866C+vAIh+6jd/pNLxLjUCvr/BM9cejuST+sB80cq9WzpjnzcFcvYFyliXUs8ePOqOxwjkSNX1RVUOemx/ZvnezQ7Cti2ZSR1Z1sNW//v0iMOCb3HOcuDJcALqDfYvyvE60GQhLocyKw8gM="};
 const cell=document.getElementById('cell'),lockMsg=document.getElementById('lockMsg'),esWrap=document.getElementById('esWrap');
 let essays=null;
-document.getElementById('barsBtn').addEventListener('click',()=>{cell.classList.add('open');setTimeout(()=>document.getElementById('lockPw').focus({preventScroll:true}),1100)});
+document.getElementById('barsBtn').addEventListener('click',()=>{cell.classList.add('open')}); /* 키보드는 방문자가 비밀번호 칸을 누를 때만 */
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function unlock(pw){
   if(!ESSAYS_ENC||!crypto.subtle)return null;
