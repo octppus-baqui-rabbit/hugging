@@ -100,6 +100,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .read .src a{color:#7a7a78;text-decoration:underline;text-underline-offset:3px}
 .poem.prose{text-indent:1em}
 .poem sup{font-size:.65em;line-height:0}
+.in-book b{font-weight:700;color:#4a4a48}
 .in-book{margin:30px 0 0;text-align:right;font:12.5px/1.6 "Noto Serif KR",serif;color:#7a7a78}
 .notes{margin:28px 0 0;padding:14px 0 0 1.4em;border-top:1px solid #e2e2e0;font:12.5px/1.7 "Noto Serif KR",serif;color:#6b6b69}
 .poem{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
@@ -331,6 +332,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
       </svg>
     </button>
     <button class="pizza" data-go="koala-photos" aria-label="나폴리 후기"><img src="img/pizza.png" alt=""></button>
+    <button class="heart" style="left:42%;top:87%" data-go="koala-2" aria-label="작품: 담배를 든 루스"><img src="img/heart3.png" alt=""></button>
     <button class="heart" style="left:24%;top:80%" data-go="koala-1" aria-label="작품: 스몰토크"><img src="img/heart1.png" alt=""></button>
   </div>
 </section>
@@ -481,6 +483,35 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   </div>
 </section>
 
+<section class="view work" id="v-koala-2">
+  <div class="sheet dim">
+    <button class="back" data-go="koala" aria-label="코알라 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img src="img/heart3.png" alt=""><h1>담배를 든 루스</h1></header>
+      <div class="poem">날씨연구소에서 일하게 되리라는 걸 직감했다. 사물이 사람보다 쓸모 있다는 것에 적극 동의했고, 그런 생각을 하는 사람들은 어느 정도 통하기 마련이었다.
+면접은 뉴스룸 안쪽에 있는 작은 서재 같은 방에서 이뤄졌다. 그 웨더맨, 소화기 사장이 들어왔는데, 본인을 방송국 국장쯤으로 생각하는 것 같았다. 명함에도 ‘웨더맨’이라는 직함이 적혀 있었다.
+
+집은 어디입니까.
+여기서 가깝지 않지만 가깝습니다.
+당신이 내세울 수 있는 재능은 무엇입니까.
+요리, 서빙, 설거지 무엇이든 할 수 있습니다, 만, 가장 큰 재능은 화가 날 때도 웃는 것입니다.
+오, 정말 우리가 찾던 인재군요.
+윙크를 했다. 나는 인재.
+
+언제나 인터뷰는 비슷했다. 다르게 말하면 이렇다.
+당신은 어디입니까.
+나에게서 가깝지만 가깝지 않습니다.
+당신은 무엇을 가장 잘합니까.
+무엇이든 할 수 있습니다, 만, 가장 잘하는 것은 살갗을 뜨는 일입니다.
+오, 정말 내가 찾던 사람이군요.
+침을 뱉었다. 모두 거짓말(이란 말야).
+
+“말은 통하지만 입이 없는 사람. 그게 내가 찾는 인재지.”</div>
+      <p class="in-book">2015 &lt;담배를 든 루스&gt; 발췌, <b>2027 재출간 예정</b></p>
+    </article>
+  </div>
+</section>
+
 <section class="view work" id="v-koala-1">
   <div class="sheet dim">
     <button class="back" data-go="koala" aria-label="코알라 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -625,7 +656,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','koala-1','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','koala-1','koala-2','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
