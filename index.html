@@ -156,10 +156,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .snd .x{display:none}
 .snd.off .w{display:none}
 .snd.off .x{display:block}
-.ph-title{margin:6px 2px 0;font:700 14px/1.4 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#1e1e1d}
-.ph-more{display:inline-block;margin:6px 2px 4px;padding:6px 12px;min-height:32px;border-radius:999px;border:1px solid #9a9a98;font:600 12.5px "Pretendard","Noto Sans KR",sans-serif;color:#2b2b2a;background:rgba(255,255,255,.6)}
+.ph-title{margin:6px 2px 0;font:600 13.5px/1.4 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#2b2b2a}
+.ph-more{display:inline-block;margin:2px 0 4px;padding:6px 2px;min-height:32px;border:0;background:none;font:400 12.5px/1.4 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#6b6b69;text-decoration:underline;text-decoration-color:#b3b3b0;text-underline-offset:3px}
 .ph-grid .ph-more{display:inline-block;width:auto}
-.ph-more:hover{background:#fff}
+.ph-more:hover{color:#2b2b2a}
 .pop{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:56px 14px;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .pop[hidden]{display:none}
 .pop-card{position:relative;width:min(100%,600px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#f7f6f3;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:34px clamp(20px,6vw,40px) 40px}
@@ -798,7 +798,7 @@ function gallery(gridId,list){
     f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
     if(ph.title){const t=document.createElement('p');t.className='ph-title';t.textContent=ph.title;f.append(t)}
     if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
-    if(ph.more){const m=document.createElement('button');m.className='ph-more';m.textContent='더 보기';m.addEventListener('click',()=>essayOpen(ph));f.append(m)}
+    if(ph.more){const m=document.createElement('button');m.className='ph-more';m.textContent='더 보기 →';m.addEventListener('click',()=>essayOpen(ph));f.append(m)}
     im.addEventListener('load',()=>{if(im.naturalWidth>im.naturalHeight)li.classList.add('wide')},{once:true});b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
   });
 }
