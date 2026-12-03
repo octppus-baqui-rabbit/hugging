@@ -13,7 +13,7 @@
    PICTURE 직접 찍은 흑백 사진 두 장. 나무에 인형처럼 매달린 네온 연두 동물
    COLOUR 안개 낀 회백색 #e4e4e2 바탕, 네온 핑크 #ff2d95, 네온 민트 #12efc0
    TYPE   궁서체 세로쓰기(없으면 Song Myung) + Noto Sans KR
-   LAYOUT 세로 화면 기준. 넓은 화면에선 사진이 가운데 걸리고 양옆은 같은 사진을 거울처럼 뒤집어 옅게 이어 붙임 */
+   LAYOUT 세로 화면 기준. 넓은 화면에선 사진이 가운데 걸리고 양옆은 같은 사진을 흐리게 */
 :root{color-scheme:light;--pink:#ff2d95;--mint:#12efc0;--fog:#e4e4e2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -156,6 +156,18 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .snd .x{display:none}
 .snd.off .w{display:none}
 .snd.off .x{display:block}
+.ph-title{margin:6px 2px 0;font:700 14px/1.4 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#1e1e1d}
+.ph-more{display:inline-block;margin:6px 2px 4px;padding:6px 12px;min-height:32px;border-radius:999px;border:1px solid #9a9a98;font:600 12.5px "Pretendard","Noto Sans KR",sans-serif;color:#2b2b2a;background:rgba(255,255,255,.6)}
+.ph-grid .ph-more{display:inline-block;width:auto}
+.ph-more:hover{background:#fff}
+.pop{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:56px 14px;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pop[hidden]{display:none}
+.pop-card{position:relative;width:min(100%,600px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#f7f6f3;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:34px clamp(20px,6vw,40px) 40px}
+.pop-card h2{margin:0 0 22px;text-align:center;font:600 19px/1.3 "Noto Serif KR",serif;color:#222}
+.pop-body{white-space:pre-wrap;word-break:keep-all;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
+.pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center}
+.pop-x svg{width:22px;height:22px}
+.pop-open .copy{display:none}
 .photos{background:#d9d9d7 url(img/beach2.jpg) center/cover no-repeat}
 .photos::before{content:"";position:absolute;inset:0;background:rgba(244,244,242,.86)}
 .photos .back{z-index:3}
@@ -225,31 +237,6 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades{animation:none}.cell.open .neon{animation:none;opacity:1}}
-
-/* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
-   img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
-#v-title{background:url(img/fog.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/fog-mirror.jpg) left calc(50vw - 84.55vh) top/auto 100% repeat-x,#d9d9d7}
-#v-tree::before{inset:0;filter:none;background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/tree-mirror.jpg) left calc(50vw - 84.55vh) top/auto 100% repeat-x}
-#v-tree::after{display:none}
-.person::before,.work::before{inset:0;filter:none;background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/beach2-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x}
-.photos{background:url(img/beach2-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x,#d9d9d7}
-@supports (height:1dvh){
-  #v-title{background:url(img/fog.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/fog-mirror.jpg) left calc(50vw - 84.55dvh) top/auto 100% repeat-x,#d9d9d7}
-  #v-tree::before{background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/tree-mirror.jpg) left calc(50vw - 84.55dvh) top/auto 100% repeat-x}
-  .person::before,.work::before{background:linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/beach2-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x}
-  .photos{background:url(img/beach2-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x,#d9d9d7}
-}
-@media (min-aspect-ratio:3/4){
-  .sheet{width:auto;aspect-ratio:3/4}
-  .guest{background:url(img/wall.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/wall-mirror.jpg) left calc(50vw - 112.5vh) top/auto 100% repeat-x,#777}
-}
-@media (min-aspect-ratio:3/4){@supports (height:1dvh){
-  .guest{background:url(img/wall.jpg) center top/auto 100% no-repeat,linear-gradient(rgba(232,232,230,.6),rgba(232,232,230,.6)) 0 0/100% 100% no-repeat,url(img/wall-mirror.jpg) left calc(50vw - 112.5dvh) top/auto 100% repeat-x,#777}
-}}
-/* 가로 화면의 작품 읽기: 종이를 사진 폭에 가두지 않고 넓게 */
-@media (orientation:landscape){
-  .read{width:min(640px,calc(100vw - 48px));max-height:calc(100% - 150px);transform:translate(-50%,-50%)}
-}
 </style>
 </head>
 <body>
@@ -670,6 +657,14 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="es-wrap" id="esWrap"></div>
 </section>
 
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <div class="pop-card">
+    <button class="pop-x" id="popClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="popTitle"></h2>
+    <div class="pop-body" id="popBody"></div>
+  </div>
+</div>
+
 <div class="lb" id="lb" hidden>
     <div class="lb-track" id="lbTrack"></div>
   <p class="lb-count" id="lbCount" aria-live="polite"></p>
@@ -691,6 +686,7 @@ const show=()=>{
   if(v==='star')drawStar();
   if(v==='guestbook')gbLoad();
   if(!lb.hidden)lbClose();
+  if(!pop.hidden)popClose();
   for(const k in BGM){if(k===v){if(BGM[k].paused)bgmPlay(k)}else if(!BGM[k].paused)BGM[k].pause()}
   if(v==='koala-essays'&&!essays){go('koala-jail');return}
   if(v!=='koala-jail'&&v!=='koala-essays'){cell.classList.remove('open');document.getElementById('lockPw').value='';lockMsg.textContent=''}
@@ -759,6 +755,7 @@ const PHOTOS_K=[
   {src:'img/photos/napoli-04.jpg',cap:"4월. 나폴리 구시가지 4층은 실제로 5층이었고\n'엘리베이터 없음'은 묵시록의 서막이었지.\n왜 단테 광장이 있는지 3일 만에 알았지만\n매일 행복했다고? 한다. (생수나르기 생각금지)"},
   {src:'img/photos/napoli-06.jpg',cap:"6월. 어느 곳에나 있는 기도\n베수비오에도"},
   {src:'img/photos/vesuvio.jpg',cap:"나폴리에 가기 전부터 나는 베수비오가 제일 궁금하고 가고 싶었다. 우리에게도 백두산이 있지만, 국적을 바꾸지 않고는 못 가니까.\n하지만 정작 내내 다른 일정에 시달리다가 귀국 며칠 전에 <투어> 일정에 합류해 등반했다. 등반이랄 것도 없는 산이었지만, 화산재가 날리는 분화구를 바라보며 걷는 건 확실히 특별했다.\n투어를 신청한 이유는 베수비오에 가려면 지하철을 타고 가리발디역에 내려서 다시 폼페이 가는 기차를 타고 역에 내려서 베수비오 중반까지 올라가는 셔틀을 신청해서 타야 했기 때문이다. 현지인이라면 그 정도는 아무것도 아닐 수 있는데 돌아오기 얼마 전이라 실패를 줄이고자, 가성비도 나쁘지 않아 선택했다. 당일 마구 뛰어가는데 어우 \"그렇게 뛰지 마 너 지금 일하는 거 아니고 우리 여행하는 거야\"라고 말해 준 가이드 아저씨가 새삼 생각난다.\n투어였기 때문에 중간에 한 번은 기념품 숍에 들러서 아말피 레몬과 초콜릿 숍에 갔는데 역시 이런 게 인간의 맛."},
+  {src:'img/photos/sedia.jpg',title:'자리 Sedia',cap:"'세디아'는 의자라는 뜻의 이탈리아어다. 처음 나폴리에 당도해 며칠간 가장 많이 마주친 사물도(노천카페를 가득 메운 그 어마무시한 행렬을 제외하더라도) 단연코 의자였다. 골목마다, 길바닥마다 비어 있거나 혹은 누군가 앉은 다종다양한 의자들.",more:"'세디아'는 의자라는 뜻의 이탈리아어다. 처음 나폴리에 당도해 며칠간 가장 많이 마주친 사물도(노천카페를 가득 메운 그 어마무시한 행렬을 제외하더라도) 단연코 의자였다. 골목마다, 길바닥마다 비어 있거나 혹은 누군가 앉은 다종다양한 의자들.\n\n머물렀던 빌라만 해도 층계참마다 낡은 의자가 한두 개씩 덩그러니 놓여 있었다. 엘리베이터 없는 4층, 그러나 체감상 6층은 족히 되는 계단을 식료품 봉지를 낑낑대며 매일 오르내리다 보면 비로소 깨닫는다. 저 의자들은 감상용 오브제가 아니라 생존을 위한 눈물겨운 쉼터라는 것을.\n울퉁불퉁한 돌길에 발이 아픈 이들을 위해 이 도시는 왜 이토록 관대한 의자들을 뿌려 두었을까, 의아해하던 차에 알게 된 비밀이 있다. 나폴리의 악명 높은 주거 형태, '바시(Bassi)'다.\n\n낮다는 뜻의 '바쏘(Basso)'에서 유래한 바시는 길바닥과 높이가 같거나 오히려 도로보다 한두 계단 아래로 꺼진 한 칸짜리 지상층 주거 공간을 말한다. 16~17세기 스페인 지배 시절, 밀려드는 이주민들이 팔라초 1층의 어두운 창고를 집으로 개조해 살기 시작한 것이 그 기원이다. 빛도, 공기도, 영토도 턱없이 부족한 이 바시의 주민들은 환기와 채광을 위해 문을 활짝 열어젖힐 수밖에 없다. 자연히 사생활의 경계는 길바닥 위로 무참히 밀려 나온다.\n\n바시에 사는 이들에게 의자는 거실의 확장이다. 그들은 의자를 끌고 골목으로 나와 커피를 마시고, 빨래를 널다 쉬고, 가로세로 낱말 퍼즐을 푼다. 이웃이 오늘 저녁으로 어떤 파스타를 먹는지, 몇 시에 침대에 눕는지 서로의 위장과 수면 상태까지 실시간으로 공유하는 연극적인 문화가 여기서 태어난다.\n\n의자는 그 거리 생활의 엄연한 권력이다. 주민들은 좁은 골목에 의자를 박아 두고 앉아 오가는 이방인을 구경하고, 그 위에서 먹고, 기도하고, 싸우고, 사랑하다가 헤어진다. 바시의 존재를 몰랐을 때는 그저 '인심 좋게 놓아둔 가구'인 줄 알았으나, 속사정을 알고 나니 길 위의 의자들이야말로 이 무질서한 골목들의 진짜 주인처럼 보였다.\n\n그리하여 어느 날, 포추올리의 어느 호젓한 언덕길에서 낡은 의자 하나를 발견했을 때 나는 반가운 마음으로 주저앉았다. 터질 것 같은 종아리를 문지르며 비로소 나폴리의 리듬에 동화되었다고 생각한 순간, 아뿔싸.\n\n\"본조르노(Buongiorno)?\"\n\n단정한 앞치마를 두른 웨이터가 쟁반을 든 채 눈앞에 서 있었다. 이크, \"스쿠지(Scusi)!\"를 연발하며 스프링처럼 튀어 일어났다.\n\n나폴리에서는 조심해야 한다. 길가에 무심히 놓인 빈 의자가 지친 이들을 품어 주는 주민들의 공짜 영토인지, 아니면 엉덩이를 붙이는 순간 자비 없는 자릿세(Coperto)와 에스프레소 값이 세트로 청구되는 카페의 유료 영토인지, 일단 앉기 전에 주위를 기민하게 살필 것."},
 ];
 const lb=document.getElementById('lb'),lbTrack=document.getElementById('lbTrack');
 let lbList=[];
@@ -774,7 +771,9 @@ function gallery(gridId,list){
   list.forEach((ph,i)=>{
     const li=document.createElement('li'),f=document.createElement('figure');if(ph.wide)li.className='wide';const b=document.createElement('button'),im=document.createElement('img');
     f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
+    if(ph.title){const t=document.createElement('p');t.className='ph-title';t.textContent=ph.title;f.append(t)}
     if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
+    if(ph.more){const m=document.createElement('button');m.className='ph-more';m.textContent='더 보기';m.addEventListener('click',()=>essayOpen(ph));f.append(m)}
     im.addEventListener('load',()=>{if(im.naturalWidth>im.naturalHeight)li.classList.add('wide')},{once:true});b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
   });
 }
@@ -851,6 +850,14 @@ if(GC_CODE&&location.hostname.endsWith('github.io')){
     document.getElementById('todayN').textContent=n.padStart(2,'0');document.getElementById('today').hidden=false;
   }).catch(()=>{});
 }
+
+/* ================= 긴 글 팝업 ================= */
+const pop=document.getElementById('pop');
+function essayOpen(ph){document.getElementById('popTitle').textContent=ph.title||'';document.getElementById('popBody').textContent=ph.more||'';pop.hidden=false;document.body.classList.add('pop-open');pop.querySelector('.pop-card').scrollTop=0;document.getElementById('popClose').focus({preventScroll:true})}
+const popClose=()=>{pop.hidden=true;document.body.classList.remove('pop-open')};
+document.getElementById('popClose').onclick=popClose;
+pop.addEventListener('click',e=>{if(e.target===pop)popClose()});
+addEventListener('keydown',e=>{if(!pop.hidden&&e.key==='Escape')popClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
