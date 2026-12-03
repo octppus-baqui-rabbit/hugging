@@ -229,6 +229,26 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .es-wrap .poem{white-space:pre-wrap;word-break:keep-all;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
 .es-empty{text-align:center;color:#9a9a98;font:14px "Pretendard","Noto Sans KR",sans-serif;padding-top:30vh}
 
+
+/* 9. 코다마 알림장 */
+.kodama{position:absolute;left:calc(24% - 5.5cqw);top:calc(65.4% - 14.1cqw);width:11cqw;aspect-ratio:265/488;z-index:2}
+.kodama img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kodama .leg{transform-origin:52.8% 75.8%;animation:dangle 1.6s ease-in-out infinite}
+.kodama .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.8s}
+.kodama::after{content:"";position:absolute;inset:-15% -30%}
+@keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+.note-pop{z-index:26}
+.note-card{position:relative;width:min(100%,420px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;padding:30px 26px 30px;
+  background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(125,190,20,.22) 31px 32px) 0 74px/100% calc(100% - 74px) no-repeat,#f3ffdc;
+  box-shadow:0 0 0 1px rgba(150,220,40,.55),0 0 22px rgba(184,255,31,.35),0 18px 50px rgba(0,0,0,.28)}
+.note-card h2{margin:0 0 18px;font:400 24px/1 Gungsuh,GungSeo,"궁서","궁서체","Song Myung",serif;letter-spacing:.08em;color:#4a7a00}
+.note-list{font:14.5px/32px "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#263512}
+.note-day{margin:0;font-weight:700;color:#3d5a0f}
+.note-list ul{list-style:none;margin:0 0 0;padding:0}
+.note-list li{padding-left:1.1em;text-indent:-1.1em}
+.note-list li::before{content:"·";display:inline-block;width:1.1em;text-indent:0;color:#6fa30f;font-weight:700}
+.note-open .copy{display:none}
+
 /* 동물 자리 (준비 중) */
 .pet{place-items:center;align-content:center;gap:18px;padding:16px;background:radial-gradient(ellipse 70% 55% at 50% 42%,#f6f6f5 0%,#e8e8e6 55%,#d2d2cf 100%)}
 .pet .big{width:min(62vw,300px)}
@@ -236,7 +256,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades{animation:none}.cell.open .neon{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg{animation:none}.cell.open .neon{animation:none;opacity:1}}
 
 /* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
    img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
@@ -280,6 +300,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
     <button class="doll" id="d-octopus" data-go="octopus" aria-label="문어"><i></i><img src="img/octopus.png" alt=""></button>
     <button class="doll" id="d-elephant" data-go="elephant" aria-label="코끼리"><i></i><img src="img/elephant.png" alt=""></button>
     <button class="doll" id="d-koala" data-go="koala" aria-label="코알라"><i></i><img src="img/koala.png" alt=""></button>
+    <button class="kodama" id="kodamaBtn" aria-label="알림장"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img src="img/kodama-body.png" alt=""></button>
     <button class="door" data-go="guestbook" aria-label="방명록"><img src="img/door.png" alt=""></button>
     <p class="today" id="today" hidden>today <span id="todayN">00</span></p>
   </div>
@@ -682,6 +703,14 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="es-wrap" id="esWrap"></div>
 </section>
 
+<div class="pop note-pop" id="notePop" hidden role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <div class="note-card">
+    <button class="pop-x" id="noteClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#3d5a0f" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="noteTitle">알림장</h2>
+    <div class="note-list" id="noteList"></div>
+  </div>
+</div>
+
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
   <div class="pop-card">
     <button class="pop-x" id="popClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -712,6 +741,7 @@ const show=()=>{
   if(v==='guestbook')gbLoad();
   if(!lb.hidden)lbClose();
   if(!pop.hidden)popClose();
+  if(!notePop.hidden)noteClose();
   for(const k in BGM){if(k===v){if(BGM[k].paused)bgmPlay(k)}else if(!BGM[k].paused)BGM[k].pause()}
   if(v==='koala-essays'&&!essays){go('koala-jail');return}
   if(v!=='koala-jail'&&v!=='koala-essays'){cell.classList.remove('open');document.getElementById('lockPw').value='';lockMsg.textContent=''}
@@ -883,6 +913,20 @@ const popClose=()=>{pop.hidden=true;document.body.classList.remove('pop-open')};
 document.getElementById('popClose').onclick=popClose;
 pop.addEventListener('click',e=>{if(e.target===pop)popClose()});
 addEventListener('keydown',e=>{if(!pop.hidden&&e.key==='Escape')popClose()});
+
+/* ================= 코다마 알림장 (새 소식은 맨 위에 추가) ================= */
+const NOTICES=[
+  {date:'12월 3일',items:['코다마 알림장 등장','코알라 나폴리 회고록 4편 업데이트']},
+  {date:'12월 2일',items:['코알라 구치소 가는 길 등장','문어 사우나 천사 업데이트','문어 용서 업데이트']},
+];
+const notePop=document.getElementById('notePop'),noteList=document.getElementById('noteList');
+for(const n of NOTICES){const d=document.createElement('p');d.className='note-day';d.textContent=n.date;const ul=document.createElement('ul');
+  for(const t of n.items){const li=document.createElement('li');li.textContent=t;ul.append(li)}noteList.append(d,ul)}
+const noteClose=()=>{notePop.hidden=true;document.body.classList.remove('note-open')};
+document.getElementById('kodamaBtn').addEventListener('click',()=>{notePop.hidden=false;document.body.classList.add('note-open');notePop.querySelector('.note-card').scrollTop=0});
+document.getElementById('noteClose').onclick=noteClose;
+notePop.addEventListener('click',e=>{if(e.target===notePop)noteClose()});
+addEventListener('keydown',e=>{if(!notePop.hidden&&e.key==='Escape')noteClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
