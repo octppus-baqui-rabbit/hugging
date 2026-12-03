@@ -237,16 +237,14 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .kodama .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.8s}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
-.note-pop{z-index:26}
-.note-card{position:relative;width:min(100%,420px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;padding:30px 26px 30px;
-  background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(125,190,20,.22) 31px 32px) 0 74px/100% calc(100% - 74px) no-repeat,#f3ffdc;
-  box-shadow:0 0 0 1px rgba(150,220,40,.55),0 0 22px rgba(184,255,31,.35),0 18px 50px rgba(0,0,0,.28)}
-.note-card h2{margin:0 0 18px;font:400 24px/1 Gungsuh,GungSeo,"궁서","궁서체","Song Myung",serif;letter-spacing:.08em;color:#4a7a00}
-.note-list{font:14.5px/32px "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#263512}
-.note-day{margin:0;font-weight:700;color:#3d5a0f}
-.note-list ul{list-style:none;margin:0 0 0;padding:0}
-.note-list li{padding-left:1.1em;text-indent:-1.1em}
-.note-list li::before{content:"·";display:inline-block;width:1.1em;text-indent:0;color:#6fa30f;font-weight:700}
+.note-pop{z-index:26;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.note-card{position:relative;width:min(100%,420px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:30px 26px;
+  background:rgba(184,255,31,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.note-card h2{margin:0 0 18px;font:400 24px/1 Gungsuh,GungSeo,"궁서","궁서체","Song Myung",serif;letter-spacing:.08em;color:#1f3300}
+.note-list{font:14.5px/30px "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#1f3300}
+.note-day{margin:0;font-weight:700}
+.note-list ul{list-style:none;margin:0 0 10px;padding:0}
+.note-list ul:last-child{margin-bottom:0}
 .note-open .copy{display:none}
 
 /* 동물 자리 (준비 중) */
@@ -705,7 +703,6 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 <div class="pop note-pop" id="notePop" hidden role="dialog" aria-modal="true" aria-labelledby="noteTitle">
   <div class="note-card">
-    <button class="pop-x" id="noteClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#3d5a0f" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2 id="noteTitle">알림장</h2>
     <div class="note-list" id="noteList"></div>
   </div>
@@ -924,8 +921,7 @@ for(const n of NOTICES){const d=document.createElement('p');d.className='note-da
   for(const t of n.items){const li=document.createElement('li');li.textContent=t;ul.append(li)}noteList.append(d,ul)}
 const noteClose=()=>{notePop.hidden=true;document.body.classList.remove('note-open')};
 document.getElementById('kodamaBtn').addEventListener('click',()=>{notePop.hidden=false;document.body.classList.add('note-open');notePop.querySelector('.note-card').scrollTop=0});
-document.getElementById('noteClose').onclick=noteClose;
-notePop.addEventListener('click',e=>{if(e.target===notePop)noteClose()});
+notePop.addEventListener('click',noteClose); /* X 버튼 없이 어디를 눌러도 닫힘 */
 addEventListener('keydown',e=>{if(!notePop.hidden&&e.key==='Escape')noteClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
