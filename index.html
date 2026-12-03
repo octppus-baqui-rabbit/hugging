@@ -107,7 +107,6 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 
 
 /* 6. 방명록: 흑백 벽 사진 위 유리 카드 */
-.today{position:absolute;right:13%;width:16cqw;bottom:calc(8% - 5.2cqw);margin:0;text-align:center;font:3.4cqw/1 Gungsuh,GungSeo,"궁서","궁서체","Song Myung",serif;letter-spacing:.02em;color:#c9ff45;text-shadow:0 0 3px rgba(184,255,31,.85),0 0 9px rgba(184,255,31,.45),0 1px 2px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}
 .door{position:absolute;right:13%;bottom:8%;width:16cqw;animation:knock 4s ease-in-out infinite}
 .door img{display:block;width:100%;height:auto}
 .door::after{content:"";position:absolute;inset:-20%}
@@ -235,6 +234,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .kodama img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .kodama .leg{transform-origin:52.8% 75.8%;animation:dangle 1.6s ease-in-out infinite}
 .kodama .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.8s}
+.kodama .head{height:47.54%;transform-origin:48.7% 95.7%;animation:rattle 2.6s ease-in-out infinite} /* 원령공주 코다마처럼 고개 달각달각 */
+@keyframes rattle{0%,40%,100%{transform:rotate(0)}6%{transform:rotate(-10deg)}12%{transform:rotate(9deg)}18%{transform:rotate(-8deg)}24%{transform:rotate(7deg)}30%{transform:rotate(-4deg)}35%{transform:rotate(2deg)}}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
 .note-pop{z-index:26;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -257,7 +258,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg{animation:none}.cell.open .neon{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head{animation:none}.cell.open .neon{animation:none;opacity:1}}
 
 /* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
    img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
@@ -301,9 +302,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
     <button class="doll" id="d-octopus" data-go="octopus" aria-label="문어"><i></i><img src="img/octopus.png" alt=""></button>
     <button class="doll" id="d-elephant" data-go="elephant" aria-label="코끼리"><i></i><img src="img/elephant.png" alt=""></button>
     <button class="doll" id="d-koala" data-go="koala" aria-label="코알라"><i></i><img src="img/koala.png" alt=""></button>
-    <button class="kodama" id="kodamaBtn" aria-label="알림장"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img src="img/kodama-body.png" alt=""></button>
+    <button class="kodama" id="kodamaBtn" aria-label="알림장"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img src="img/kodama-torso.png" alt=""><img class="head" src="img/kodama-head.png" alt=""></button>
     <button class="door" data-go="guestbook" aria-label="방명록"><img src="img/door.png" alt=""></button>
-    <p class="today" id="today" hidden>today <span id="todayN">00</span></p>
   </div>
 </section>
 
@@ -892,18 +892,10 @@ document.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()
   if(!a.paused){a.pause();bgmOn[a.id]=false;sndUI(a.id,false)}else{bgmOn[a.id]=true;a.play().then(()=>sndUI(a.id,true)).catch(()=>{})}
 }));
 
-/* ================= 오늘 방문자 수 (GoatCounter) ================= */
-/* GoatCounter 가입 후 받은 코드(예: hugging)를 GC_CODE 에 넣고, 사이트 설정에서
-   'Allow adding visitor counts on your website' 를 켜면 나무 화면 문 아래에 today 숫자가 뜸 */
+/* ================= 방문자 수 집계 (GoatCounter, 화면 표시 없음) ================= */
 const GC_CODE='hugging';
 if(GC_CODE&&location.hostname.endsWith('github.io')){
   const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';document.head.append(gs);
-  const d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
-  fetch('https://'+GC_CODE+'.goatcounter.com/counter/TOTAL.json?start='+d,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-    const n=String(j.count||'0').replace(/[^0-9]/g,'')||'0';
-    if(+n<10)return; /* 오늘 방문자가 10명 이상일 때만 표시 */
-    document.getElementById('todayN').textContent=n.padStart(2,'0');document.getElementById('today').hidden=false;
-  }).catch(()=>{});
 }
 
 /* ================= 긴 글 팝업 ================= */
