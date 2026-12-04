@@ -771,8 +771,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   </div>
 </div>
 
-<div class="pop note-pop text-pop" id="textPop" hidden role="dialog" aria-modal="true" aria-label="텍스트 코다마">
-  <div class="note-card"><div id="tkList"></div></div>
+<div class="pop note-pop text-pop" id="textPop" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <div class="note-card"><h2 id="tkTitle">텍스트 일기장</h2><div id="tkList"></div></div>
 </div>
 
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
@@ -976,6 +976,7 @@ addEventListener('keydown',e=>{if(!pop.hidden&&e.key==='Escape')popClose()});
 
 /* ================= 코다마 알림장 (새 소식은 맨 위에 추가) ================= */
 const NOTICES=[
+  {date:'12월 4일',items:['문어 (떨어지는) 텍스트 코다마 등장']},
   {date:'12월 3일',items:['코다마 알림장 등장','코알라 나폴리 회고록 4편 업데이트']},
   {date:'12월 2일',items:['코알라 구치소 가는 길 등장','문어 사우나 천사 업데이트','문어 용서 업데이트']},
   {date:'12월 1일',items:['문어 사진 갤러리 의자 등장']},
