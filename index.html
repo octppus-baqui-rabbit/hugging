@@ -241,23 +241,24 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
 /* ===== 텍스트 코다마(문어 페이지, 감상 기록) — 원래 코다마 그림(흰빛)이 머리부터 거꾸로 떨어져 작가 소개 글 뒤를 지나 바다에 '퐁당' ===== */
-.tk-fall{position:absolute;left:calc(78% - 6cqw);top:0;width:12cqw;height:52.6%;overflow:hidden;pointer-events:none;z-index:0} /* 아래 끝 = 바다 수면, 그 아래로 가라앉으면 안 보임 */
+.tk-fall{position:absolute;left:calc(78% - 16cqw);top:0;width:32cqw;height:52.6%;overflow:hidden;pointer-events:none;z-index:0} /* 아래 끝 = 바다 수면, 그 아래로 가라앉으면 안 보임 */
 .tk-k{position:absolute;left:50%;top:-14cqw;width:7cqw;margin-left:-3.5cqw;aspect-ratio:265/488;pointer-events:auto;animation:tkfall 9s linear infinite}
 .tk-k::after{content:"";position:absolute;inset:-25% -45%} /* 누르기 쉽게 터치 영역 넓힘 */
 @keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}62%{top:calc(100% - 12.9cqw);animation-timing-function:ease-in}74%,100%{top:100%}} /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
-.tk-body{position:absolute;inset:0;opacity:.68;animation:tksway 2.2s ease-in-out infinite alternate} /* 반투명 */
-@keyframes tksway{from{transform:translateX(-1.6cqw)}to{transform:translateX(1.6cqw)}}
-.tk-spin{position:absolute;inset:0;animation:tkspin 2.8s linear infinite} /* 빙글빙글 돌면서 떨어짐 */
-@keyframes tkspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.tk-spin img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.5) brightness(1.28)}
-.tk-spin .head{height:47.54%}
-.tk-spin .leg{transform-origin:52.8% 75.8%;animation:tkflutter .42s ease-in-out infinite alternate}
-.tk-spin .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.21s}
-@keyframes tkflutter{from{transform:rotate(-26deg)}to{transform:rotate(22deg)}} /* 다리 버둥버둥 */
-.tk-spin .arm.l{transform-origin:30.9% 46.7%;animation:tkarmL .5s ease-in-out infinite alternate}
-.tk-spin .arm.r{transform-origin:67.9% 46.7%;animation:tkarmR .5s ease-in-out infinite alternate;animation-delay:-.25s}
-@keyframes tkarmL{from{transform:rotate(38deg)}to{transform:rotate(66deg)}} /* 팔을 몸에서 떼고 허우적 */
-@keyframes tkarmR{from{transform:rotate(-38deg)}to{transform:rotate(-66deg)}}
+.tk-body{position:absolute;inset:0;opacity:.68;animation:tksway 2.2s ease-in-out infinite alternate} /* 반투명, 머리가 아래 */
+@keyframes tksway{from{transform:translateX(-1.6cqw) rotate(174deg)}to{transform:translateX(1.6cqw) rotate(186deg)}}
+.tk-spin{position:absolute;inset:0;animation:tkspin 2.6s infinite} /* 몸 전체가 세로축을 중심으로 빙글빙글(가로 폭이 줄었다 뒤집히며 회전) */
+@keyframes tkspin{0%{transform:scaleX(1);animation-timing-function:cubic-bezier(.37,0,.63,.5)}25%{transform:scaleX(.03);animation-timing-function:cubic-bezier(.37,.5,.63,1)}50%{transform:scaleX(-1);animation-timing-function:cubic-bezier(.37,0,.63,.5)}75%{transform:scaleX(-.03);animation-timing-function:cubic-bezier(.37,.5,.63,1)}100%{transform:scaleX(1)}}
+.tk-face{position:absolute;inset:0;animation:tkfront 2.6s step-end infinite}
+.tk-face.rear{animation-name:tkback} /* 뒤로 돌았을 때는 얼굴 없는 뒤통수 */
+@keyframes tkfront{0%{visibility:visible}25%{visibility:hidden}75%{visibility:visible}}
+@keyframes tkback{0%{visibility:hidden}25%{visibility:visible}75%{visibility:hidden}}
+.tk-face img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.5) brightness(1.28)}
+.tk-face .head{height:47.54%}
+.tk-face .arm.l{transform-origin:30.9% 46.7%;animation:tkarmL .7s ease-in-out infinite alternate}
+.tk-face .arm.r{transform-origin:67.9% 46.7%;animation:tkarmR .7s ease-in-out infinite alternate;animation-delay:-.35s}
+@keyframes tkarmL{from{transform:rotate(24deg)}to{transform:rotate(36deg)}} /* 팔은 몸에서 떼고 살짝 흔들림 */
+@keyframes tkarmR{from{transform:rotate(-24deg)}to{transform:rotate(-36deg)}}
 .tk-splash{position:absolute;left:78%;top:52.6%;width:0;height:0;pointer-events:none;z-index:1}
 .tk-splash i{position:absolute;left:0;top:0;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);border-radius:50%;opacity:0;
   background:radial-gradient(circle,#fff 0 32%,#c4ccd6 66%,#8a94a1 100%);box-shadow:0 0 0 .5px rgba(95,105,120,.5),0 0 3px #fff,0 0 8px rgba(230,236,245,1),0 0 14px rgba(200,210,225,.8);animation:tkdrop 9s linear infinite}
@@ -306,7 +307,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head,.tk-k,.tk-body,.tk-spin,.tk-spin img,.tk-splash i,.tk-splash i::before{animation:none}.tk-k{top:20%}.cell.open .neon{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head,.tk-k,.tk-body,.tk-spin,.tk-face,.tk-face img,.tk-splash i,.tk-splash i::before{animation:none}.tk-face.rear{visibility:hidden}.tk-k{top:20%}.cell.open .neon{animation:none;opacity:1}}
 
 /* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
    img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
@@ -358,7 +359,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 <section class="view person" id="v-octopus">
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><span class="tk-spin"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""><img src="img/kodama-torso-noarm.png" alt=""><img class="head" src="img/kodama-head.png" alt=""></span></span></button></div>
+    <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><span class="tk-spin"><span class="tk-face front"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""><img src="img/kodama-torso-noarm.png" alt=""><img class="head" src="img/kodama-head.png" alt=""></span><span class="tk-face rear"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""><img src="img/kodama-torso-noarm.png" alt=""><img class="head" src="img/kodama-head-back.png" alt=""></span></span></span></button></div>
     <span class="tk-splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <img class="doodle" src="img/octopus.png" alt="문어">
     <p class="latest-note">두 겹 하트는 가장 최신 글</p>
