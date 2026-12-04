@@ -245,28 +245,40 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-k{position:absolute;left:50%;top:-14cqw;width:7cqw;margin-left:-3.5cqw;aspect-ratio:265/488;pointer-events:auto;animation:tkfall 9s linear infinite}
 .tk-k::after{content:"";position:absolute;inset:-25% -45%} /* 누르기 쉽게 터치 영역 넓힘 */
 @keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}62%{top:calc(100% - 12.9cqw);animation-timing-function:ease-in}74%,100%{top:100%}} /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
-.tk-body{position:absolute;inset:0;animation:tktumble 1.7s ease-in-out infinite alternate}
-@keyframes tktumble{from{transform:translateX(-1.4cqw) rotate(170deg)}to{transform:translateX(1.4cqw) rotate(191deg)}} /* 머리가 아래, 살랑 흔들리며 */
-.tk-body img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.5) brightness(1.28)}
-.tk-body .head{height:47.54%}
-.tk-body .leg{transform-origin:52.8% 75.8%;animation:tkflutter .38s ease-in-out infinite alternate}
-.tk-body .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.19s}
-@keyframes tkflutter{from{transform:rotate(-24deg)}to{transform:rotate(20deg)}} /* 떨어지며 다리를 버둥버둥 */
+.tk-body{position:absolute;inset:0;opacity:.68;animation:tksway 2.2s ease-in-out infinite alternate} /* 반투명 */
+@keyframes tksway{from{transform:translateX(-1.6cqw)}to{transform:translateX(1.6cqw)}}
+.tk-spin{position:absolute;inset:0;animation:tkspin 2.8s linear infinite} /* 빙글빙글 돌면서 떨어짐 */
+@keyframes tkspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.tk-spin img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.5) brightness(1.28)}
+.tk-spin .head{height:47.54%}
+.tk-spin .leg{transform-origin:52.8% 75.8%;animation:tkflutter .42s ease-in-out infinite alternate}
+.tk-spin .leg.r{transform-origin:78.1% 75.8%;animation-delay:-.21s}
+@keyframes tkflutter{from{transform:rotate(-26deg)}to{transform:rotate(22deg)}} /* 다리 버둥버둥 */
+.tk-spin .arm.l{transform-origin:30.9% 46.7%;animation:tkarmL .5s ease-in-out infinite alternate}
+.tk-spin .arm.r{transform-origin:67.9% 46.7%;animation:tkarmR .5s ease-in-out infinite alternate;animation-delay:-.25s}
+@keyframes tkarmL{from{transform:rotate(38deg)}to{transform:rotate(66deg)}} /* 팔을 몸에서 떼고 허우적 */
+@keyframes tkarmR{from{transform:rotate(-38deg)}to{transform:rotate(-66deg)}}
 .tk-splash{position:absolute;left:78%;top:52.6%;width:0;height:0;pointer-events:none;z-index:1}
-.tk-splash .drops{position:absolute;left:0;top:0}
-.tk-splash .drops i{position:absolute;left:0;top:0;width:max(3px,.75cqw);aspect-ratio:1;margin:-1.5px;border-radius:50%;opacity:0;
-  background:radial-gradient(circle,#fff 0 30%,#b9c1cb 68%,#7f8996 100%);box-shadow:0 0 0 .6px rgba(95,105,120,.55),0 0 3px #fff,0 0 7px rgba(225,232,242,.95),0 0 12px rgba(190,200,215,.75);animation:tkdrop 9s linear infinite}
-/* 수면에 닿는 순간 은빛 물방울 6개가 반짝이며 넓게 천천히 흩어졌다 사라짐 */
-@keyframes tkdrop{0%,61%{opacity:0;transform:translate(0,0) scale(.4)}62.5%{opacity:1;transform:translate(0,0) scale(1.25)}
-  65%{opacity:.7;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.6)) scale(.8)}
-  68%{opacity:1;transform:translate(calc(var(--dx)*.55),var(--dy)) scale(1.2)}
-  71%{opacity:.65;transform:translate(calc(var(--dx)*.75),calc(var(--dy)*.85)) scale(.8)}
-  74%{opacity:.95;transform:translate(calc(var(--dx)*.9),calc(var(--dy)*.55)) scale(1.05)}
-  78.5%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.3)) scale(.5)}}
-.tk-splash .drops i:nth-child(1){--dx:-8.5cqw;--dy:-3.6cqw}.tk-splash .drops i:nth-child(2){--dx:-5.2cqw;--dy:-6.6cqw}.tk-splash .drops i:nth-child(3){--dx:-1.8cqw;--dy:-8cqw}
-.tk-splash .drops i:nth-child(4){--dx:2.2cqw;--dy:-7.6cqw}.tk-splash .drops i:nth-child(5){--dx:5.6cqw;--dy:-6cqw}.tk-splash .drops i:nth-child(6){--dx:8.8cqw;--dy:-3.2cqw}
-.tk-splash .ripple{position:absolute;left:0;top:0;width:7cqw;height:1.5cqw;margin:-.75cqw 0 0 -3.5cqw;border:1px solid rgba(235,240,245,.85);border-radius:50%;opacity:0;animation:tkripple 9s ease-out infinite}
-@keyframes tkripple{0%,62%{opacity:0;transform:scale(.3)}64%{opacity:.95;transform:scale(.55)}80%,100%{opacity:0;transform:scale(1.7)}}
+.tk-splash i{position:absolute;left:0;top:0;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0 32%,#c4ccd6 66%,#8a94a1 100%);box-shadow:0 0 0 .5px rgba(95,105,120,.5),0 0 3px #fff,0 0 8px rgba(230,236,245,1),0 0 14px rgba(200,210,225,.8);animation:tkdrop 9s linear infinite}
+.tk-splash i::before{content:"";position:absolute;inset:-130%;opacity:0;animation:tkglint 9s linear infinite;animation-delay:inherit;
+  background:linear-gradient(transparent 47%,#fff 50%,transparent 53%),linear-gradient(90deg,transparent 47%,#fff 50%,transparent 53%)} /* 반짝이는 십자 빛 */
+/* 수면에 닿는 순간 은빛 물방울 6개가 크기·방향 제각각으로 튀어 반짝이며 넓게 천천히 흩어졌다 사라짐 */
+@keyframes tkdrop{0%,61%{opacity:0;transform:translate(0,0) scale(.3)}62.4%{opacity:1;transform:translate(0,0) scale(1.4)}
+  64.5%{opacity:.45;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.6)) scale(.7)}
+  66.5%{opacity:1;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.92)) scale(1.5)}
+  68.5%{opacity:.4;transform:translate(calc(var(--dx)*.65),var(--dy)) scale(.75)}
+  70.5%{opacity:1;transform:translate(calc(var(--dx)*.78),calc(var(--dy)*.9)) scale(1.35)}
+  72.5%{opacity:.5;transform:translate(calc(var(--dx)*.88),calc(var(--dy)*.7)) scale(.8)}
+  74.5%{opacity:.95;transform:translate(calc(var(--dx)*.95),calc(var(--dy)*.45)) scale(1.15)}
+  79%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.15)) scale(.4)}}
+@keyframes tkglint{0%,62%{opacity:0;transform:scale(.4) rotate(0)}63%{opacity:1;transform:scale(1) rotate(10deg)}64.5%{opacity:0}66.5%{opacity:.9;transform:scale(1.1) rotate(25deg)}68%{opacity:0}70.5%{opacity:.8;transform:scale(.9) rotate(40deg)}72%,100%{opacity:0}}
+.tk-splash i:nth-child(1){--s:max(3.4px,1cqw);--dx:-9.5cqw;--dy:-4.4cqw;animation-delay:0s}
+.tk-splash i:nth-child(2){--s:max(2px,.5cqw);--dx:-4.3cqw;--dy:-9.2cqw;animation-delay:.12s}
+.tk-splash i:nth-child(3){--s:max(2.8px,.8cqw);--dx:-.8cqw;--dy:-5.7cqw;animation-delay:.05s}
+.tk-splash i:nth-child(4){--s:max(1.8px,.42cqw);--dx:3.1cqw;--dy:-10.4cqw;animation-delay:.2s}
+.tk-splash i:nth-child(5){--s:max(3.1px,.9cqw);--dx:7.4cqw;--dy:-5.3cqw;animation-delay:.08s}
+.tk-splash i:nth-child(6){--s:max(2.2px,.6cqw);--dx:11cqw;--dy:-2.4cqw;animation-delay:.16s}
 .text-pop .note-card{transform:none;width:min(100%,440px);max-width:none;max-height:100%;padding:22px} /* 화면 가운데 */
 .tk-box{background:#fff;padding:20px 22px;margin:0 0 12px;color:#262626}
 .tk-box:last-child{margin-bottom:0}
@@ -294,7 +306,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head,.tk-k,.tk-body,.tk-body .leg,.tk-splash i,.tk-splash .ripple{animation:none}.tk-k{top:20%}.cell.open .neon{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head,.tk-k,.tk-body,.tk-spin,.tk-spin img,.tk-splash i,.tk-splash i::before{animation:none}.tk-k{top:20%}.cell.open .neon{animation:none;opacity:1}}
 
 /* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
    img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
@@ -346,8 +358,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 <section class="view person" id="v-octopus">
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img src="img/kodama-torso.png" alt=""><img class="head" src="img/kodama-head.png" alt=""></span></button></div>
-    <span class="tk-splash" aria-hidden="true"><span class="ripple"></span><span class="drops"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><span class="tk-spin"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""><img src="img/kodama-torso-noarm.png" alt=""><img class="head" src="img/kodama-head.png" alt=""></span></span></button></div>
+    <span class="tk-splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <img class="doodle" src="img/octopus.png" alt="문어">
     <p class="latest-note">두 겹 하트는 가장 최신 글</p>
     <div class="bio">
