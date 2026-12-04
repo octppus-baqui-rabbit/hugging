@@ -241,10 +241,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
 /* ===== 텍스트 코다마(문어 페이지, 감상 기록) — 원래 코다마 그림(흰빛)이 머리부터 거꾸로 떨어져 작가 소개 글 뒤를 지나 바다에 '퐁당' ===== */
-.tk-fall{position:absolute;left:calc(78% - 16cqw);top:0;width:32cqw;height:52.6%;overflow:hidden;pointer-events:none;z-index:0} /* 아래 끝 = 바다 수면, 그 아래로 가라앉으면 안 보임 */
-.tk-k{position:absolute;left:50%;top:-14cqw;width:7cqw;margin-left:-3.5cqw;aspect-ratio:265/488;pointer-events:auto;animation:tkfall 9s linear infinite}
+.tk-fall{position:absolute;left:calc(78% - 16cqw);top:0;width:32cqw;height:calc(52.6% + 3cqw);overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 3.6cqw),rgba(0,0,0,.45) calc(100% - 2.4cqw),rgba(0,0,0,.12) calc(100% - 1.2cqw),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 3.6cqw),rgba(0,0,0,.45) calc(100% - 2.4cqw),rgba(0,0,0,.12) calc(100% - 1.2cqw),transparent)} /* 수면 아래로 들어가면 물속으로 흐려지며 사라짐 */
+.tk-k{position:absolute;left:50%;top:-14cqw;width:7cqw;margin-left:-3.5cqw;aspect-ratio:265/488;pointer-events:auto;animation:tkfall 7s linear infinite}
 .tk-k::after{content:"";position:absolute;inset:-25% -45%} /* 누르기 쉽게 터치 영역 넓힘 */
-@keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}62%{top:calc(100% - 12.9cqw);animation-timing-function:ease-in}74%,100%{top:100%}} /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
+@keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}79.7%{top:calc(100% - 3cqw - 12.1cqw);animation-timing-function:ease-in}95%,100%{top:100%}} /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
 .tk-body{position:absolute;inset:0;opacity:.68;animation:tksway 2.2s ease-in-out infinite alternate} /* 반투명, 머리가 아래 */
 @keyframes tksway{from{transform:translateX(-1.6cqw) rotate(174deg)}to{transform:translateX(1.6cqw) rotate(186deg)}}
 /* 몸 전체가 세로축(머리~발)을 중심으로 빙글빙글: 머리는 공처럼 늘 둥글고, 얼굴이 옆으로 돌아 사라졌다 반대편에서 나타남.
@@ -263,26 +263,26 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-trunk .leg.l{transform-origin:44.5% 65%;animation:tkkick .42s ease-in-out infinite alternate}
 .tk-trunk .leg.r{transform-origin:64% 65%;animation:tkkick .42s ease-in-out infinite alternate;animation-delay:-.21s}
 @keyframes tkkick{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}} /* 곧게 편 다리로 버둥버둥 */
-.tk-headw{position:absolute;left:0;top:0;width:100%;height:47.54%}
+.tk-headw{position:absolute;left:0;top:0;width:100%;height:47.54%;transform:scale(.86);transform-origin:50% 96%} /* 머리 조금 작게 */
 .tk-headw img{height:100%}
 .tk-facewin{position:absolute;left:9%;top:5.5%;width:82%;height:89%;border-radius:50%;overflow:hidden} /* 얼굴은 둥근 머리 안에서만 보임 */
 .tk-facewin img{left:-11%;top:-6.2%;width:122%;height:112.4%;animation:tkfaceY 2.6s linear infinite}
 @keyframes tkfaceY{0%,100%{transform:translateX(0) scaleX(1);opacity:1}12.5%{transform:translateX(26%) scaleX(.72);opacity:1}21%{transform:translateX(38%) scaleX(.36);opacity:.75}25%,75%{transform:translateX(46%) scaleX(.08);opacity:0}75.01%{transform:translateX(-46%) scaleX(.08);opacity:0}79%{transform:translateX(-38%) scaleX(.36);opacity:.75}87.5%{transform:translateX(-26%) scaleX(.72);opacity:1}}
 .tk-splash{position:absolute;left:78%;top:52.6%;width:0;height:0;pointer-events:none;z-index:1}
 .tk-splash i{position:absolute;left:0;top:0;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);border-radius:50%;opacity:0;
-  background:radial-gradient(circle,#fff 0 32%,#c4ccd6 66%,#8a94a1 100%);box-shadow:0 0 0 .5px rgba(95,105,120,.5),0 0 3px #fff,0 0 8px rgba(230,236,245,1),0 0 14px rgba(200,210,225,.8);animation:tkdrop 9s linear infinite}
-.tk-splash i::before{content:"";position:absolute;inset:-130%;opacity:0;animation:tkglint 9s linear infinite;animation-delay:inherit;
+  background:radial-gradient(circle,#fff 0 32%,#c4ccd6 66%,#8a94a1 100%);box-shadow:0 0 0 .5px rgba(95,105,120,.5),0 0 3px #fff,0 0 8px rgba(230,236,245,1),0 0 14px rgba(200,210,225,.8);animation:tkdrop 7s linear infinite}
+.tk-splash i::before{content:"";position:absolute;inset:-130%;opacity:0;animation:tkglint 7s linear infinite;animation-delay:inherit;
   background:linear-gradient(transparent 47%,#fff 50%,transparent 53%),linear-gradient(90deg,transparent 47%,#fff 50%,transparent 53%)} /* 반짝이는 십자 빛 */
 /* 수면에 닿는 순간 은빛 물방울 6개가 크기·방향 제각각으로 튀어 반짝이며 넓게 천천히 흩어졌다 사라짐 */
-@keyframes tkdrop{0%,61%{opacity:0;transform:translate(0,0) scale(.3)}62.4%{opacity:1;transform:translate(0,0) scale(1.4)}
-  64.5%{opacity:.45;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.6)) scale(.7)}
-  66.5%{opacity:1;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.92)) scale(1.5)}
-  68.5%{opacity:.4;transform:translate(calc(var(--dx)*.65),var(--dy)) scale(.75)}
-  70.5%{opacity:1;transform:translate(calc(var(--dx)*.78),calc(var(--dy)*.9)) scale(1.35)}
-  72.5%{opacity:.5;transform:translate(calc(var(--dx)*.88),calc(var(--dy)*.7)) scale(.8)}
-  74.5%{opacity:.95;transform:translate(calc(var(--dx)*.95),calc(var(--dy)*.45)) scale(1.15)}
-  79%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.15)) scale(.4)}}
-@keyframes tkglint{0%,62%{opacity:0;transform:scale(.4) rotate(0)}63%{opacity:1;transform:scale(1) rotate(10deg)}64.5%{opacity:0}66.5%{opacity:.9;transform:scale(1.1) rotate(25deg)}68%{opacity:0}70.5%{opacity:.8;transform:scale(.9) rotate(40deg)}72%,100%{opacity:0}}
+@keyframes tkdrop{0%,78.5%{opacity:0;transform:translate(0,0) scale(.3)}80%{opacity:1;transform:translate(0,0) scale(1.4)}
+  82.5%{opacity:.45;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.6)) scale(.7)}
+  85%{opacity:1;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.92)) scale(1.5)}
+  87.5%{opacity:.4;transform:translate(calc(var(--dx)*.65),var(--dy)) scale(.75)}
+  90%{opacity:1;transform:translate(calc(var(--dx)*.78),calc(var(--dy)*.9)) scale(1.35)}
+  92.5%{opacity:.5;transform:translate(calc(var(--dx)*.88),calc(var(--dy)*.7)) scale(.8)}
+  95%{opacity:.95;transform:translate(calc(var(--dx)*.95),calc(var(--dy)*.45)) scale(1.15)}
+  98.5%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.15)) scale(.4)}}
+@keyframes tkglint{0%,79.5%{opacity:0;transform:scale(.4) rotate(0)}80.5%{opacity:1;transform:scale(1) rotate(10deg)}82.5%{opacity:0}85%{opacity:.9;transform:scale(1.1) rotate(25deg)}87%{opacity:0}90%{opacity:.8;transform:scale(.9) rotate(40deg)}92%,100%{opacity:0}}
 .tk-splash i:nth-child(1){--s:max(3.4px,1cqw);--dx:-9.5cqw;--dy:-4.4cqw;animation-delay:0s}
 .tk-splash i:nth-child(2){--s:max(2px,.5cqw);--dx:-4.3cqw;--dy:-9.2cqw;animation-delay:.12s}
 .tk-splash i:nth-child(3){--s:max(2.8px,.8cqw);--dx:-.8cqw;--dy:-5.7cqw;animation-delay:.05s}
