@@ -240,24 +240,28 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 @keyframes rattle{0%,40%,100%{transform:rotate(0)}6%{transform:rotate(-10deg)}12%{transform:rotate(9deg)}18%{transform:rotate(-8deg)}24%{transform:rotate(7deg)}30%{transform:rotate(-4deg)}35%{transform:rotate(2deg)}}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
-/* ===== 텍스트 코다마(문어 페이지 오른쪽 위 물가, 감상 기록) ===== */
+/* ===== 텍스트 코다마(문어 페이지 물가, 감상 기록) — 정면 대칭 그림(img/kodama-f-*.png), 흰빛에 가까운 색 ===== */
 .kodama.tk{left:calc(59% - 3.5cqw);top:calc(64.7% - 8.97cqw);width:7cqw} /* 모래톱 끝에 걸터앉아 아래 물웅덩이에 발을 담금 */
-.tk .wet{position:absolute;left:0;top:0;width:100%;height:88%;overflow:hidden;pointer-events:none} /* 88% 아래(발)는 물속 */
-.kodama.tk .wet .leg{height:113.64%;animation:kick 1.3s ease-in-out infinite}
-.kodama.tk .wet .leg.r{animation-delay:-.65s}
-@keyframes kick{0%,28%,62%,100%{transform:scaleY(1) rotate(0)}44%{transform:scaleY(.4) rotate(-7deg)}} /* 무릎을 펴며 발을 물 밖으로 */
-.tk .drops{position:absolute;top:88%;width:0;height:0;pointer-events:none}
-.tk .drops.l{left:54.7%}.tk .drops.r{left:77.4%}
-.tk .drops i{position:absolute;left:0;top:0;width:max(2px,.45cqw);aspect-ratio:1;margin:-1px;border-radius:50%;background:#f6ffe0;opacity:0;
-  box-shadow:0 0 3px #fff,0 0 6px rgba(184,255,31,.95);animation:drop 1.3s linear infinite}
-.tk .drops.r i{animation-delay:-.65s}
-@keyframes drop{0%,36%{opacity:0;transform:translate(0,0) scale(.6)}40%{opacity:1;transform:translate(0,0) scale(1)}
-  56%{opacity:1;transform:translate(calc(var(--dx)*.6),var(--dy)) scale(1)}78%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.3)) scale(.5)}100%{opacity:0}}
-.tk .drops i:nth-child(1){--dx:-2.2cqw;--dy:-2.6cqw}.tk .drops i:nth-child(2){--dx:-1.2cqw;--dy:-3.6cqw}.tk .drops i:nth-child(3){--dx:-.3cqw;--dy:-4.2cqw}
-.tk .drops i:nth-child(4){--dx:.7cqw;--dy:-3.9cqw}.tk .drops i:nth-child(5){--dx:1.6cqw;--dy:-3.1cqw}.tk .drops i:nth-child(6){--dx:2.5cqw;--dy:-2.2cqw}
-.tk .ripple{position:absolute;top:88%;width:3.2cqw;height:.8cqw;margin:-.4cqw 0 0 -1.6cqw;border:1px solid rgba(255,255,255,.75);border-radius:50%;opacity:0;pointer-events:none;animation:ripple 1.3s ease-out infinite}
-.tk .ripple.l{left:54.7%}.tk .ripple.r{left:77.4%;animation-delay:-.65s}
-@keyframes ripple{0%,58%{opacity:0;transform:scale(.4)}64%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.kodama.tk img{filter:saturate(.5) brightness(1.28)}
+.tk .wet{position:absolute;left:0;top:0;width:100%;height:93%;overflow:hidden;pointer-events:none} /* 93% 아래(발)는 물속 */
+.kodama.tk .wet .leg{height:107.53%;transform-origin:50% 74%;animation:kick 2.8s infinite}
+.kodama.tk .wet .leg.r{animation-delay:0s}
+/* 두 발을 잠시 담그고 있다가 동시에 '팡' 차올림 */
+@keyframes kick{0%,52%{transform:scaleY(1);animation-timing-function:cubic-bezier(.2,.9,.3,1)}59%{transform:translateY(-4.5%) scaleY(.5)}68%{transform:translateY(-3.5%) scaleY(.55);animation-timing-function:ease-in-out}84%,100%{transform:scaleY(1)}}
+.tk .drops{position:absolute;top:90%;left:50%;width:0;height:0;pointer-events:none}
+.tk .drops i{position:absolute;left:0;top:0;width:max(3px,.75cqw);aspect-ratio:1;margin:-1.5px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0 30%,#b9c1cb 68%,#7f8996 100%);box-shadow:0 0 0 .6px rgba(95,105,120,.55),0 0 3px #fff,0 0 7px rgba(225,232,242,.95),0 0 12px rgba(190,200,215,.75);animation:drop 2.8s linear infinite}
+/* 은빛 물방울 6개: 발이 나올 때 튀어 올라 반짝이며 넓게 천천히 흩어졌다 사라짐 */
+@keyframes drop{0%,56%{opacity:0;transform:translate(0,0) scale(.4)}59%{opacity:1;transform:translate(0,0) scale(1.25)}
+  64%{opacity:.7;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.6)) scale(.8)}
+  70%{opacity:1;transform:translate(calc(var(--dx)*.55),var(--dy)) scale(1.2)}
+  77%{opacity:.65;transform:translate(calc(var(--dx)*.75),calc(var(--dy)*.85)) scale(.8)}
+  84%{opacity:.95;transform:translate(calc(var(--dx)*.9),calc(var(--dy)*.55)) scale(1.05)}
+  94%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.3)) scale(.5)}}
+.tk .drops i:nth-child(1){--dx:-8.5cqw;--dy:-3.6cqw}.tk .drops i:nth-child(2){--dx:-5.2cqw;--dy:-6.6cqw}.tk .drops i:nth-child(3){--dx:-1.8cqw;--dy:-8cqw}
+.tk .drops i:nth-child(4){--dx:2.2cqw;--dy:-7.6cqw}.tk .drops i:nth-child(5){--dx:5.6cqw;--dy:-6cqw}.tk .drops i:nth-child(6){--dx:8.8cqw;--dy:-3.2cqw}
+.tk .ripple{position:absolute;top:93%;left:50%;width:5cqw;height:1.1cqw;margin:-.55cqw 0 0 -2.5cqw;border:1px solid rgba(235,240,245,.8);border-radius:50%;opacity:0;pointer-events:none;animation:ripple 2.8s ease-out infinite}
+@keyframes ripple{0%,82%{opacity:0;transform:scale(.4)}87%{opacity:.9;transform:scale(.65)}100%{opacity:0;transform:scale(1.6)}}
 .text-pop .note-card{transform:none;width:min(100%,440px);max-width:none;max-height:100%;padding:22px} /* 화면 가운데 */
 .tk-box{background:#fff;padding:20px 22px;margin:0 0 12px;color:#262626}
 .tk-box:last-child{margin-bottom:0}
@@ -343,7 +347,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
       <p class="who">박해원 시인</p>
       <p>고양예고 문예창작학과 졸업<br>동국대 문예창작학과 졸업<br>2022 헤럴드경제 입사 <a href="https://media.naver.com/journalist/016/78358" target="_blank" rel="noopener">기자 페이지</a></p>
     </div>
-    <button class="kodama tk" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="wet"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""></span><span class="ripple l"></span><span class="ripple r"></span><img src="img/kodama-torso.png" alt=""><img class="head" src="img/kodama-head.png" alt=""><span class="drops l"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="drops r"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    <button class="kodama tk" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="wet"><img class="leg l" src="img/kodama-f-legL.png" alt=""><img class="leg r" src="img/kodama-f-legR.png" alt=""></span><span class="ripple"></span><img src="img/kodama-f-torso.png" alt=""><img class="head" src="img/kodama-f-head.png" alt=""><span class="drops"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
     <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
     <button class="heart latest" style="left:16%;top:89%" data-go="octopus-4" aria-label="최신 작품: 사우나 천사"><img src="img/heart4.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
     <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img src="img/heart1.png" alt=""></button>
