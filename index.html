@@ -240,6 +240,31 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 @keyframes rattle{0%,40%,100%{transform:rotate(0)}6%{transform:rotate(-10deg)}12%{transform:rotate(9deg)}18%{transform:rotate(-8deg)}24%{transform:rotate(7deg)}30%{transform:rotate(-4deg)}35%{transform:rotate(2deg)}}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+/* ===== 텍스트 코다마(문어 페이지 오른쪽 위 물가, 감상 기록) ===== */
+.kodama.tk{left:calc(59% - 3.5cqw);top:calc(64.7% - 8.97cqw);width:7cqw} /* 모래톱 끝에 걸터앉아 아래 물웅덩이에 발을 담금 */
+.tk .wet{position:absolute;left:0;top:0;width:100%;height:88%;overflow:hidden;pointer-events:none} /* 88% 아래(발)는 물속 */
+.kodama.tk .wet .leg{height:113.64%;animation:kick 1.3s ease-in-out infinite}
+.kodama.tk .wet .leg.r{animation-delay:-.65s}
+@keyframes kick{0%,28%,62%,100%{transform:scaleY(1) rotate(0)}44%{transform:scaleY(.4) rotate(-7deg)}} /* 무릎을 펴며 발을 물 밖으로 */
+.tk .drops{position:absolute;top:88%;width:0;height:0;pointer-events:none}
+.tk .drops.l{left:54.7%}.tk .drops.r{left:77.4%}
+.tk .drops i{position:absolute;left:0;top:0;width:max(2px,.45cqw);aspect-ratio:1;margin:-1px;border-radius:50%;background:#f6ffe0;opacity:0;
+  box-shadow:0 0 3px #fff,0 0 6px rgba(184,255,31,.95);animation:drop 1.3s linear infinite}
+.tk .drops.r i{animation-delay:-.65s}
+@keyframes drop{0%,36%{opacity:0;transform:translate(0,0) scale(.6)}40%{opacity:1;transform:translate(0,0) scale(1)}
+  56%{opacity:1;transform:translate(calc(var(--dx)*.6),var(--dy)) scale(1)}78%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.3)) scale(.5)}100%{opacity:0}}
+.tk .drops i:nth-child(1){--dx:-2.2cqw;--dy:-2.6cqw}.tk .drops i:nth-child(2){--dx:-1.2cqw;--dy:-3.6cqw}.tk .drops i:nth-child(3){--dx:-.3cqw;--dy:-4.2cqw}
+.tk .drops i:nth-child(4){--dx:.7cqw;--dy:-3.9cqw}.tk .drops i:nth-child(5){--dx:1.6cqw;--dy:-3.1cqw}.tk .drops i:nth-child(6){--dx:2.5cqw;--dy:-2.2cqw}
+.tk .ripple{position:absolute;top:88%;width:3.2cqw;height:.8cqw;margin:-.4cqw 0 0 -1.6cqw;border:1px solid rgba(255,255,255,.75);border-radius:50%;opacity:0;pointer-events:none;animation:ripple 1.3s ease-out infinite}
+.tk .ripple.l{left:54.7%}.tk .ripple.r{left:77.4%;animation-delay:-.65s}
+@keyframes ripple{0%,58%{opacity:0;transform:scale(.4)}64%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.text-pop .note-card{transform:none;width:min(100%,440px);max-width:none;max-height:100%;padding:22px} /* 화면 가운데 */
+.tk-box{background:#fff;padding:20px 22px;margin:0 0 12px;color:#262626}
+.tk-box:last-child{margin-bottom:0}
+.tk-date{margin:0 0 6px;font:12.5px/1.4 "Pretendard","Noto Sans KR",sans-serif;color:#8a8a88}
+.tk-box h3{margin:0 0 12px;font:600 16.5px/1.4 "Noto Serif KR",serif;color:#1d1d1d}
+.tk-body{white-space:pre-wrap;word-break:keep-all;font:400 14.5px/1.9 "Noto Serif KR",serif}
+.tk-empty{margin:0;font:14.5px/1.6 "Pretendard","Noto Sans KR",sans-serif;color:#1f3300;text-align:center}
 .note-pop{z-index:26;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .note-card{position:relative;width:fit-content;max-width:min(100% - 14vw,420px);max-height:calc(100% - 9svh);overflow-y:auto;overscroll-behavior:contain;padding:26px 28px;
   transform:translate(clamp(0px,14vw,70px),9svh); /* 가운데보다 오른쪽 아래 */
@@ -260,7 +285,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .pet p{margin:0;font-size:14px;color:#8a8a88;text-align:center}
 .back{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:14px;width:44px;height:44px;display:grid;place-items:center}
 .back svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head{animation:none}.cell.open .neon{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on,.doll,.heart,.door,.pizza img,.turbine .blades,.kodama .leg,.kodama .head,.tk .drops i,.tk .ripple{animation:none}.cell.open .neon{animation:none;opacity:1}}
 
 /* 9. 가로·넓은 화면: 배경 사진은 세로 비율 그대로 가운데, 양옆은 같은 사진을 좌우로 뒤집어 이어 붙이고(거울 타일) 안개빛으로 옅게 덮음
    img/*-mirror.jpg = [뒤집은 사진 | 원본] 한 쌍. 원본이 화면 한가운데 오도록 사진 폭(높이×비율)의 1.5배만큼 당김 */
@@ -318,6 +343,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
       <p class="who">박해원 시인</p>
       <p>고양예고 문예창작학과 졸업<br>동국대 문예창작학과 졸업<br>2022 헤럴드경제 입사 <a href="https://media.naver.com/journalist/016/78358" target="_blank" rel="noopener">기자 페이지</a></p>
     </div>
+    <button class="kodama tk" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="wet"><img class="leg l" src="img/kodama-legL.png" alt=""><img class="leg r" src="img/kodama-legR.png" alt=""></span><span class="ripple l"></span><span class="ripple r"></span><img src="img/kodama-torso.png" alt=""><img class="head" src="img/kodama-head.png" alt=""><span class="drops l"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="drops r"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
     <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
     <button class="heart latest" style="left:16%;top:89%" data-go="octopus-4" aria-label="최신 작품: 사우나 천사"><img src="img/heart4.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
     <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img src="img/heart1.png" alt=""></button>
@@ -713,6 +739,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   </div>
 </div>
 
+<div class="pop note-pop text-pop" id="textPop" hidden role="dialog" aria-modal="true" aria-label="텍스트 코다마">
+  <div class="note-card"><div id="tkList"></div></div>
+</div>
+
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
   <div class="pop-card">
     <button class="pop-x" id="popClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -744,6 +774,7 @@ const show=()=>{
   if(!lb.hidden)lbClose();
   if(!pop.hidden)popClose();
   if(!notePop.hidden)noteClose();
+  if(!textPop.hidden)tkClose();
   for(const k in BGM){if(k===v){if(BGM[k].paused)bgmPlay(k)}else if(!BGM[k].paused)BGM[k].pause()}
   if(v==='koala-essays'&&!essays){go('koala-jail');return}
   if(v!=='koala-jail'&&v!=='koala-essays'){cell.classList.remove('open');document.getElementById('lockPw').value='';lockMsg.textContent=''}
@@ -924,6 +955,22 @@ const noteClose=()=>{notePop.hidden=true;document.body.classList.remove('note-op
 document.getElementById('kodamaBtn').addEventListener('click',()=>{notePop.hidden=false;document.body.classList.add('note-open');notePop.querySelector('.note-card').scrollTop=0});
 notePop.addEventListener('click',noteClose); /* X 버튼 없이 어디를 눌러도 닫힘 */
 addEventListener('keydown',e=>{if(!notePop.hidden&&e.key==='Escape')noteClose()});
+
+/* ================= 텍스트 코다마(감상 기록) =================
+   새 글은 맨 위에 추가. 글 하나 = 흰 상자 하나. date·title은 비워도 됨, body의 줄바꿈은 그대로 보임. */
+const TEXTS=[
+];
+const textPop=document.getElementById('textPop'),tkList=document.getElementById('tkList');
+if(!TEXTS.length){const p=document.createElement('p');p.className='tk-empty';p.textContent='아직 남긴 기록이 없어요.';tkList.append(p)}
+for(const t of TEXTS){const a=document.createElement('article');a.className='tk-box';
+  if(t.date){const d=document.createElement('p');d.className='tk-date';d.textContent=t.date;a.append(d)}
+  if(t.title){const h=document.createElement('h3');h.textContent=t.title;a.append(h)}
+  if(t.body){const b=document.createElement('div');b.className='tk-body';b.textContent=t.body;a.append(b)}
+  tkList.append(a)}
+const tkClose=()=>{textPop.hidden=true;document.body.classList.remove('note-open')};
+document.getElementById('tkBtn').addEventListener('click',()=>{textPop.hidden=false;document.body.classList.add('note-open');textPop.querySelector('.note-card').scrollTop=0});
+textPop.addEventListener('click',e=>{if(e.target===textPop)tkClose()}); /* 글 상자 바깥을 누르면 닫힘 */
+addEventListener('keydown',e=>{if(!textPop.hidden&&e.key==='Escape')tkClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
