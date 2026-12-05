@@ -176,6 +176,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .ph-grid{list-style:none;margin:0 auto;padding:0;max-width:1100px;columns:2 150px;column-gap:8px}
 .ph-grid li{break-inside:avoid;margin-bottom:8px}
 .ph-grid li.wide{column-span:all;margin:14px 0 22px}
+.ph-grid li.side figure{display:grid;grid-template-columns:1fr 1.25fr;column-gap:14px;align-items:end} /* 세로 사진: 설명은 왼쪽, 사진은 오른쪽 */
+.ph-grid li.side figure>button{grid-column:2;grid-row:1}
+.ph-grid li.side figcaption{grid-column:1;grid-row:1;padding:0 0 2px}
+@media(min-width:760px){.ph-grid li.side figure{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto!important}}
 .ph-grid button{display:block;width:100%}
 .ph-grid img{display:block;width:100%;height:auto;background:#cfcfcc}
 .ph-grid figcaption b,.lb-slide p b{font-weight:700;color:#1e1e1d}
@@ -868,6 +872,7 @@ gbForm.addEventListener('submit',async e=>{
 /* 갤러리 사진은 최근에 올린 것이 위로: 새 사진은 배열 맨 위에 추가 */
 const PHOTOS=[
   {src:'img/photos/suncheon-2024-02-a.jpg',cap:'2024년 2월 순천 여행'},
+  {src:'img/photos/suncheon-2024-02-f.jpg',side:true,cap:'학교 선배 결혼식에 참석하러 갔던 순천, 아침에 숙소 앞 산책하다가 만난 공터의 폐건물. 순천 여행을 기점으로 나는 나의 모든 것이었던 상처가 드디어 씻겨져 나가는 분기점에 서 있으며 미래를 향한 창문이 나를 향해 열려 있다는 감각을 느꼈다.'}, /* 세로 사진 + 설명을 사진 왼쪽에 */
   {src:'img/photos/suncheon-2024-02-b.jpg',cap:'2024년 2월 순천 여행'},
   {src:'img/photos/suncheon-2024-02-c.jpg',cap:'2024년 2월 순천 여행'},
   {src:'img/photos/suncheon-2024-02-d.jpg',cap:'2024년 2월 순천 여행'},
@@ -902,12 +907,12 @@ function gallery(gridId,list){
   const grid=document.getElementById(gridId);
   if(!list.length){const li=document.createElement('li');li.className='ph-empty';li.textContent='아직 걸린 사진이 없어요.';grid.append(li);return}
   list.forEach((ph,i)=>{
-    const li=document.createElement('li'),f=document.createElement('figure');if(ph.wide)li.className='wide';const b=document.createElement('button'),im=document.createElement('img');
+    const li=document.createElement('li'),f=document.createElement('figure');if(ph.wide)li.className='wide';if(ph.side)li.className='wide side';const b=document.createElement('button'),im=document.createElement('img');
     f.style.margin='0';im.src=ph.src;im.alt=ph.cap||'';b.setAttribute('aria-label',(ph.cap||'사진')+' 크게 보기');b.append(im);f.append(b);
     if(ph.title){const t=document.createElement('p');t.className='ph-title';t.textContent=ph.title;f.append(t)}
     if(ph.cap){const c=document.createElement('figcaption');fillCap(c,ph);f.append(c)}
     if(ph.more){const m=document.createElement('button');m.className='ph-more';m.textContent='더 보기 →';m.addEventListener('click',()=>essayOpen(ph));f.append(m)}
-    im.addEventListener('load',()=>{if(im.naturalWidth>im.naturalHeight)li.classList.add('wide')},{once:true});b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
+    im.addEventListener('load',()=>{if(!ph.side&&im.naturalWidth>im.naturalHeight)li.classList.add('wide')},{once:true});b.addEventListener('click',()=>lbOpen(list,i));li.append(f);grid.append(li);
   });
 }
 gallery('phGrid',PHOTOS);gallery('phGridK',PHOTOS_K);
