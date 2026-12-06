@@ -315,6 +315,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .note-list ul{list-style:none;margin:0 0 10px;padding:0}
 .note-list ul:last-child{margin-bottom:0}
 .note-list li{white-space:pre-line}
+#noteList{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none} /* 최근 3일치만 보이고 나머지는 스크롤 */
+#noteList::-webkit-scrollbar{display:none}
 .note-open .copy{display:none}
 
 /* 동물 자리 (준비 중) */
@@ -1004,7 +1006,10 @@ const notePop=document.getElementById('notePop'),noteList=document.getElementByI
 for(const n of NOTICES){const d=document.createElement('p');d.className='note-day';d.textContent=n.date;const ul=document.createElement('ul');
   for(const t of n.items){const li=document.createElement('li');li.textContent=t;ul.append(li)}noteList.append(d,ul)}
 const noteClose=()=>{notePop.hidden=true;document.body.classList.remove('note-open')};
-document.getElementById('kodamaBtn').addEventListener('click',()=>{notePop.hidden=false;document.body.classList.add('note-open');notePop.querySelector('.note-card').scrollTop=0});
+const NOTE_SHOW=3; /* 처음에 보일 날짜 수(지금은 12월 3일까지) */
+function noteFit(){const uls=noteList.querySelectorAll('ul');noteList.style.maxHeight='';if(uls.length<=NOTE_SHOW)return;
+  const last=uls[NOTE_SHOW-1];noteList.style.maxHeight=(last.offsetTop+last.offsetHeight-noteList.offsetTop+12)+'px'} /* 다음 날짜 윗부분이 살짝 비쳐 스크롤할 수 있다는 걸 알려 줌 */
+document.getElementById('kodamaBtn').addEventListener('click',()=>{notePop.hidden=false;document.body.classList.add('note-open');notePop.querySelector('.note-card').scrollTop=0;noteList.scrollTop=0;noteFit()});
 notePop.addEventListener('click',noteClose); /* X 버튼 없이 어디를 눌러도 닫힘 */
 addEventListener('keydown',e=>{if(!notePop.hidden&&e.key==='Escape')noteClose()});
 
