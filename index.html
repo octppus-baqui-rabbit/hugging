@@ -179,7 +179,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .ph-grid li.side figure{display:grid;grid-template-columns:1fr 1.25fr;column-gap:14px;align-items:end} /* 세로 사진: 설명은 왼쪽, 사진은 오른쪽 */
 .ph-grid li.side figure>button{grid-column:2;grid-row:1}
 .ph-grid li.side figcaption{grid-column:1;grid-row:1;padding:0 0 2px}
-.ph-grid li.side.right figure{grid-template-columns:1.25fr 1fr}
+.ph-grid li.side.right figure{grid-template-columns:1.25fr 1fr;align-items:center} /* 사진을 글 높이의 가운데에 */
 .ph-grid li.side.right figure>button{grid-column:1}
 .ph-grid li.side.right figcaption{grid-column:2} /* side:'right' → 설명을 사진 오른쪽에 */
 @media(min-width:760px){.ph-grid li.side figure{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto!important}.ph-grid li.side.right figure{grid-template-columns:1fr 1fr}}
