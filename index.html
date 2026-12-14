@@ -794,6 +794,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 </div>
 
 <div class="pop note-pop text-pop" id="textPop" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <button class="snd" data-snd="bgmT" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <audio id="bgmT" src="audio/textdiary.mp3" loop preload="none"></audio>
   <div class="note-card"><h2 id="tkTitle">텍스트 일기장</h2><div id="tkList"></div></div>
 </div>
 
@@ -1067,8 +1069,11 @@ TEXTS.forEach((t,i)=>{const a=document.createElement('article');a.className='tk-
     p.append(t.label||t.title||(t.body||'').split('\n')[0].replace(/\*\*/g,''));a.append(p);
     a.addEventListener('click',()=>tkReadOpen(t));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tkReadOpen(t)}})}
   tkList.append(a)});
-const tkClose=()=>{tkReadClose();textPop.hidden=true;document.body.classList.remove('note-open')};
-document.getElementById('tkBtn').addEventListener('click',()=>{textPop.hidden=false;document.body.classList.add('note-open');textPop.querySelector('.note-card').scrollTop=0});
+/* 텍스트 일기장 배경음(audio/textdiary.mp3, 12-14 사용자 녹음): 팝업이 열리면 재생, 닫히면 멈춤. 오른쪽 위 스피커로 끄고 켬 */
+const bgmT=document.getElementById('bgmT');
+const tkClose=()=>{tkReadClose();textPop.hidden=true;document.body.classList.remove('note-open');bgmT.pause()};
+document.getElementById('tkBtn').addEventListener('click',()=>{textPop.hidden=false;document.body.classList.add('note-open');textPop.querySelector('.note-card').scrollTop=0;
+  if(bgmOn.bgmT!==false){bgmT.volume=.7;const p=bgmT.play();if(p)p.then(()=>sndUI('bgmT',true)).catch(()=>sndUI('bgmT',false))}});
 textPop.addEventListener('click',e=>{if(e.target===textPop)tkClose()}); /* 글 상자 바깥을 누르면 닫힘 */
 addEventListener('keydown',e=>{if(!textPop.hidden&&e.key==='Escape')tkClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
