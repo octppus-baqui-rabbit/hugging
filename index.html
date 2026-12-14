@@ -1073,7 +1073,7 @@ TEXTS.forEach((t,i)=>{const a=document.createElement('article');a.className='tk-
 const bgmT=document.getElementById('bgmT');
 const tkClose=()=>{tkReadClose();textPop.hidden=true;document.body.classList.remove('note-open');bgmT.pause()};
 document.getElementById('tkBtn').addEventListener('click',()=>{textPop.hidden=false;document.body.classList.add('note-open');textPop.querySelector('.note-card').scrollTop=0;
-  if(bgmOn.bgmT!==false){bgmT.volume=.7;const p=bgmT.play();if(p)p.then(()=>sndUI('bgmT',true)).catch(()=>sndUI('bgmT',false))}});
+  if(bgmOn.bgmT!==false){bgmT.volume=.5;const p=bgmT.play();if(p)p.then(()=>sndUI('bgmT',true)).catch(()=>sndUI('bgmT',false))}});
 textPop.addEventListener('click',e=>{if(e.target===textPop)tkClose()}); /* 글 상자 바깥을 누르면 닫힘 */
 addEventListener('keydown',e=>{if(!textPop.hidden&&e.key==='Escape')tkClose()});
 document.getElementById('starBtn').onclick=()=>go('title');
