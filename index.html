@@ -82,7 +82,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .bio p{margin:0;white-space:nowrap}
 .bio .who{margin-bottom:.8em;font-weight:700;font-size:1.3em;letter-spacing:-.03em}
 .heart{position:absolute;width:min(8cqw,44px);transform:translate(-50%,-50%);animation:beat 2.8s ease-in-out infinite}
-.heart .ring{position:absolute;left:50%;top:52%;width:185%;height:185%;transform:translate(-50%,-50%) rotate(-4deg);overflow:visible;fill:none;stroke:#b8ff1f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(184,255,31,.9));pointer-events:none}
+.heart .ring{position:absolute;left:50%;top:52%;width:185%;height:185%;transform:translate(-50%,-50%) rotate(-4deg);overflow:visible;fill:none;stroke:#d2fa8c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(171,243,49,.9)) drop-shadow(0 0 14px rgba(171,243,49,.5));pointer-events:none}
 .latest-note{position:absolute;left:5%;top:calc(8% + 25cqw + max(10px,2.4cqw));width:max-content;max-width:42cqw;margin:0;font:500 max(11.5px,min(2.9cqw,13.5px))/1.45 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 0 1px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45),0 0 10px rgba(0,0,0,.25)}
 .heart img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(157,241,7,.85)) drop-shadow(0 0 14px rgba(157,241,7,.45))}
 .heart::after{content:"";position:absolute;inset:-25%}
@@ -94,11 +94,12 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .read{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-52%);width:min(88cqw,560px);max-height:calc(100% - 140px);overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.95);border-radius:6px;box-shadow:0 18px 50px rgba(40,44,44,.18);padding:30px clamp(20px,6cqw,40px) 40px}
 .read header{text-align:center;margin-bottom:28px}
 .read header img{width:22px;height:auto;filter:drop-shadow(0 0 4px rgba(157,241,7,.8))}
-/* 문어 페이지 하트 색(12-17): 연두(수평 훈련)·노랑(용서)·분홍(쇼파)·하늘(평생대교)·보라(사우나 천사) */
-.heart img.hc-y{filter:drop-shadow(0 0 6px rgba(255,226,20,.85)) drop-shadow(0 0 14px rgba(255,226,20,.45))} .read header img.hc-y{filter:drop-shadow(0 0 4px rgba(255,226,20,.8))}
-.heart img.hc-p{filter:drop-shadow(0 0 6px rgba(255,111,207,.85)) drop-shadow(0 0 14px rgba(255,111,207,.45))} .read header img.hc-p{filter:drop-shadow(0 0 4px rgba(255,111,207,.8))}
-.heart img.hc-s{filter:drop-shadow(0 0 6px rgba(79,210,255,.85)) drop-shadow(0 0 14px rgba(79,210,255,.45))} .read header img.hc-s{filter:drop-shadow(0 0 4px rgba(79,210,255,.8))}
-.heart img.hc-v{filter:drop-shadow(0 0 6px rgba(176,124,255,.85)) drop-shadow(0 0 14px rgba(176,124,255,.45))} .read header img.hc-v{filter:drop-shadow(0 0 4px rgba(176,124,255,.8))}
+/* 문어 페이지 하트 색(12-17): 연두(수평 훈련)·노랑(용서)·분홍(쇼파)·하늘(평생대교)·보라(사우나 천사). 채도 낮추고 형광 빛 번짐 강하게(흰 심 + 색 번짐 두 겹) */
+.heart img.hc-g{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(175,244,52,1)) drop-shadow(0 0 16px rgba(175,244,52,.85)) drop-shadow(0 0 30px rgba(175,244,52,.5))} .read header img.hc-g{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(175,244,52,.9))}
+.heart img.hc-y{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,231,62,1)) drop-shadow(0 0 16px rgba(255,231,62,.85)) drop-shadow(0 0 30px rgba(255,231,62,.5))} .read header img.hc-y{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,231,62,.9))}
+.heart img.hc-p{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,137,216,1)) drop-shadow(0 0 16px rgba(255,137,216,.85)) drop-shadow(0 0 30px rgba(255,137,216,.5))} .read header img.hc-p{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,137,216,.9))}
+.heart img.hc-s{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(111,218,255,1)) drop-shadow(0 0 16px rgba(111,218,255,.85)) drop-shadow(0 0 30px rgba(111,218,255,.5))} .read header img.hc-s{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(111,218,255,.9))}
+.heart img.hc-v{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(190,148,255,1)) drop-shadow(0 0 16px rgba(190,148,255,.85)) drop-shadow(0 0 30px rgba(190,148,255,.5))} .read header img.hc-v{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(190,148,255,.9))}
 .read h1{margin:8px 0 4px;font:600 19px/1.3 "Noto Serif KR",serif;letter-spacing:-.01em;color:#222}
 .read header p{margin:0;font-size:13px;color:#8a8a88}
 .read .src{margin:6px 0 0;font-size:12.5px}
@@ -405,11 +406,11 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
       <p>고양예고 문예창작학과 졸업<br>동국대 문예창작학과 졸업<br>2022 헤럴드경제 입사 <a href="https://media.naver.com/journalist/016/78358" target="_blank" rel="noopener">기자 페이지</a></p>
     </div>
     <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
-    <button class="heart latest" style="left:58%;top:81%" data-go="octopus-5" aria-label="최신 작품: 수평 훈련"><img src="img/heart5.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
-    <button class="heart" style="left:16%;top:89%" data-go="octopus-4" aria-label="작품: 사우나 천사"><img class="hc-v" src="img/heart4-v.png" alt=""></button>
-    <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img class="hc-y" src="img/heart1-y.png" alt=""></button>
-    <button class="heart" style="left:44%;top:72%" data-go="octopus-3" aria-label="작품: 이름이라는 이름의, 쇼파"><img class="hc-p" src="img/heart3-p.png" alt=""></button>
-    <button class="heart" style="left:40%;top:87%" data-go="octopus-2" aria-label="작품: 평생대교"><img class="hc-s" src="img/heart2-s.png" alt=""></button>
+    <button class="heart latest" style="left:58%;top:81%" data-go="octopus-5" aria-label="최신 작품: 수평 훈련"><img class="hc-g" src="img/heart-og.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
+    <button class="heart" style="left:16%;top:89%" data-go="octopus-4" aria-label="작품: 사우나 천사"><img class="hc-v" src="img/heart-ov.png" alt=""></button>
+    <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img class="hc-y" src="img/heart-oy.png" alt=""></button>
+    <button class="heart" style="left:44%;top:72%" data-go="octopus-3" aria-label="작품: 이름이라는 이름의, 쇼파"><img class="hc-p" src="img/heart-op.png" alt=""></button>
+    <button class="heart" style="left:40%;top:87%" data-go="octopus-2" aria-label="작품: 평생대교"><img class="hc-s" src="img/heart-os.png" alt=""></button>
   </div>
 </section>
 
@@ -417,7 +418,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet dim">
     <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <article class="read">
-      <header><img class="hc-y" src="img/heart1-y.png" alt=""><h1>용서</h1></header>
+      <header><img class="hc-y" src="img/heart-oy.png" alt=""><h1>용서</h1></header>
       <div class="poem">한동안 나는 내면을 멀리 했다
 예를 들어 눈이 부시면 선글라스를 쓰는 상식을 발휘했다
 이제 다 잊자, 친구들과 다짐했다
@@ -490,7 +491,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet dim">
     <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <article class="read">
-      <header><img class="hc-s" src="img/heart2-s.png" alt=""><h1>평생대교</h1></header>
+      <header><img class="hc-s" src="img/heart-os.png" alt=""><h1>평생대교</h1></header>
       <div class="poem">지하철 창문으로 머리가 빨려들어갈 것 같은 느낌이 뭔지 아세요?
 모르죠...
 정민이가 죽은 뒤로는 그렇더군요... 아무래도 흔한 경험이 아니니 이해하기 어렵죠
@@ -582,7 +583,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet dim">
     <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <article class="read">
-      <header><img src="img/heart5.png" alt=""><h1>수평 훈련</h1></header>
+      <header><img class="hc-g" src="img/heart-og.png" alt=""><h1>수평 훈련</h1></header>
       <div class="poem">저기 똑같은 구간을 계속해서 유턴하는 바보가 있다
 저 사람은 나의 옛 모습,
 나는 도롯가 산 정상에서 내가 유턴하던 시절을 객관적으로 관찰하고 있다
@@ -627,7 +628,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet dim">
     <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <article class="read">
-      <header><img class="hc-v" src="img/heart4-v.png" alt=""><h1>사우나 천사</h1></header>
+      <header><img class="hc-v" src="img/heart-ov.png" alt=""><h1>사우나 천사</h1></header>
       <div class="poem">지난주 금요일에 이지 언니랑 강남 사우나를 갔는데 모르는 할머니가 말을 걸었다. 이불은 어디에서 빌릴 수 있냐고 했다. 이불 빌리는 곳으로 데려다 드렸다.
 가격이 2.0 이라고 써 있었다.
 이지 언니가 어머머 2만 원이네요, 하길래 참나 2천 원이야 하고 다시 내가 말씀드려서 할머니가 무사히 이불을 빌렸다.
@@ -647,7 +648,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet dim">
     <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <article class="read">
-      <header><img class="hc-p" src="img/heart3-p.png" alt=""><h1>이름이라는 이름의, 쇼파</h1><p class="src"><a href="https://www.archivenoah.com/short-story/2" target="_blank" rel="noopener">2026 웹진 아카이브 노아 게재</a></p></header>
+      <header><img class="hc-p" src="img/heart-op.png" alt=""><h1>이름이라는 이름의, 쇼파</h1><p class="src"><a href="https://www.archivenoah.com/short-story/2" target="_blank" rel="noopener">2026 웹진 아카이브 노아 게재</a></p></header>
       <div class="poem">오재식<sup>1</sup> 씨는 자살 유가족으로 불렸다. 그는 이 이름을 얻기 위해 다른 유가족의 기자회견에 울면서 들이닥쳤다. 서이초등학교 교사 사망 사건에 대한 조사 결과를 발표하는 자리였다. 그는 방송국 카메라들을 뚫고 기자들을 지나쳐 "내 딸도 같은 고통을 겪다가 죽었다"고 소리를 질렀다. 다행히 현장에서 교육감이 별도 조사를 지시하면서 네 달이 지나 그도 기자회견을 열게 됐다.
 
 드디어, 비로소, 끝내…혹은 겨우, 고작? 유가족이라는 이름을 고생스럽게 얻고서 그에게 따라붙은 부사는 뭐였을까. 그의 딸이 학부모로부터 협박과 독촉을 당했고, 이 때문에 정신과 상담을 받다 자살했다는 정황이 인정됐다. 그는 "서이초 선생님은 조화를 받는데 내 딸은 꽃 하나 받지 못했다"며 또 울었다. 그래도 그녀는 아버지 덕분에 늦게나마 피해자라는 이름을 달았다. 대서특필까진 못했지만 여러 언론이 그녀를 A씨로 지칭해 기사를 썼다.
