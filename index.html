@@ -313,6 +313,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer} /* 누르면 시 전문 팝업 */
 .tk-arch{cursor:pointer;padding:14px 22px} /* 이전 글: 한 줄만, 누르면 전문 */
 .tk-arch-line{margin:0;font:400 14px/1.6 "Noto Serif KR",serif;color:#262626;word-break:keep-all}
+/* 이전 글은 팝업 대신 같은 창 안에서 전문으로 넘어감(12-18), 뒤로 가기로 목록 복귀 */
+.tk-back{display:inline-flex;align-items:center;gap:2px;margin:-4px 0 12px -6px;padding:6px 10px 6px 2px;border:0;background:none;font:500 14px/1 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em;color:#1f3300;cursor:pointer}
+.tk-back svg{width:20px;height:20px}
+#tkBack2{margin:14px 0 -6px -6px} /* 글 끝에도 목록 버튼 */
 .tk-arch-date{font:12.5px/1.6 "Pretendard","Noto Sans KR",sans-serif;color:#8a8a88}
 .tk-read{z-index:28} /* 텍스트 일기장 위에 뜨는 전문 팝업 */
 .tk-read .pop-card{background:#fff;width:min(100%,520px);padding:30px clamp(20px,6vw,36px) 34px}
@@ -849,7 +853,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 </div>
 
 <div class="pop note-pop text-pop" id="textPop" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
-  <div class="note-card"><h2 id="tkTitle">텍스트 일기장</h2><div id="tkList"></div></div>
+  <div class="note-card"><h2 id="tkTitle">텍스트 일기장</h2><div id="tkList"></div><div id="tkPage" hidden><button type="button" class="tk-back" id="tkBack" aria-label="목록으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>목록</button><article class="tk-box" id="tkPageBox"></article><button type="button" class="tk-back" id="tkBack2" aria-label="목록으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>목록</button></div></div>
 </div>
 
 <div class="pop tk-read" id="tkRead" hidden role="dialog" aria-modal="true">
@@ -1118,18 +1122,23 @@ document.getElementById('tkReadX').onclick=tkReadClose;
 tkRead.addEventListener('click',e=>{if(e.target===tkRead)tkReadClose()});
 addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmediatePropagation();tkReadClose()}},true); /* 전문 팝업만 먼저 닫힘 */
 /* 맨 위(최신) 글만 전문을 보여 주고, 이전 글은 '날짜 - 한 줄'로 접어 둠(label, 없으면 본문 첫 줄). 누르면 전문 팝업 */
+/* 이전 글 전문: 같은 텍스트 일기장 창 안에서 페이지처럼 넘김 */
+const tkPage=document.getElementById('tkPage'),tkPageBox=document.getElementById('tkPageBox'),tkBack=document.getElementById('tkBack'),tkCard=textPop.querySelector('.note-card');let tkScroll=0;
+function tkPageOpen(t){tkScroll=tkCard.scrollTop;tkPageBox.textContent='';tkFull(t,tkPageBox);tkList.hidden=true;tkPage.hidden=false;tkCard.scrollTop=0;tkBack.focus({preventScroll:true})}
+function tkPageBack(){if(tkPage.hidden)return;tkPage.hidden=true;tkList.hidden=false;tkCard.scrollTop=tkScroll}
+tkBack.addEventListener('click',e=>{e.stopPropagation();tkPageBack()});document.getElementById('tkBack2').addEventListener('click',e=>{e.stopPropagation();tkPageBack()});
 TEXTS.forEach((t,i)=>{const a=document.createElement('article');a.className='tk-box';
   if(i===0)tkFull(t,a);
   else{a.classList.add('tk-arch');a.tabIndex=0;a.setAttribute('role','button');
     const p=document.createElement('p');p.className='tk-arch-line';
     if(t.date){const d=document.createElement('span');d.className='tk-arch-date';d.textContent=t.date+' - ';p.append(d)}
     p.append(t.label||t.title||(t.body||'').split('\n')[0].replace(/\*\*/g,''));a.append(p);
-    a.addEventListener('click',()=>tkReadOpen(t));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tkReadOpen(t)}})}
+    a.addEventListener('click',()=>tkPageOpen(t));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tkPageOpen(t)}})}
   tkList.append(a)});
-const tkClose=()=>{tkReadClose();textPop.hidden=true;document.body.classList.remove('note-open')};
+const tkClose=()=>{tkReadClose();textPop.hidden=true;tkPage.hidden=true;tkList.hidden=false;document.body.classList.remove('note-open')};
 document.getElementById('tkBtn').addEventListener('click',()=>{textPop.hidden=false;document.body.classList.add('note-open');textPop.querySelector('.note-card').scrollTop=0;});
 textPop.addEventListener('click',e=>{if(e.target===textPop)tkClose()}); /* 글 상자 바깥을 누르면 닫힘 */
-addEventListener('keydown',e=>{if(!textPop.hidden&&e.key==='Escape')tkClose()});
+addEventListener('keydown',e=>{if(!textPop.hidden&&e.key==='Escape'){if(!tkPage.hidden)tkPageBack();else tkClose()}}); /* 전문 보기 중엔 Esc가 목록으로 */
 document.getElementById('starBtn').onclick=()=>go('title');
 document.getElementById('nameBtn').onclick=()=>go('tree');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
