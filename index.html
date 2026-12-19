@@ -244,6 +244,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .es-wrap .es-img{display:block;width:100%;height:auto;margin:0 0 22px}
 .es-wrap article.es-photo{padding:clamp(14px,4vw,22px)}
 .es-wrap article.es-photo .es-img{margin:0}
+/* 한 줄에 다 담아야 하는 시 구절: 줄바꿈 없이, 화면이 좁으면 그 줄만 글씨를 살짝 줄임(12-19 '용서' 마지막 줄) */
+.fit-line{display:inline-block;white-space:nowrap;vertical-align:top;max-width:100%}
 .es-wrap .poem{white-space:pre-wrap;word-break:keep-all;font:400 14.5px/1.95 "Noto Serif KR",serif;color:#262626}
 .es-empty{text-align:center;color:#9a9a98;font:14px "Pretendard","Noto Sans KR",sans-serif;padding-top:30vh}
 
@@ -461,7 +463,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 나머지는 떠올리지 ‘않는다’
 반추, 복기, 언제부터 찍었을까, 기억, 내 마음을 알아줄까, 그 상황에선 누구라도 그렇게 했을 거야, 망상, 꿈에 진입하기 직전이었나, 이미 꿈이었나, 분석, 그때 우리한테 왜 그랬어... 다 모른다, 나는 이제 내면이 없으니
 
-너도 참 불쌍하다, 여기까진 생각해도 되겠지, 가을 끝.</div>
+<span class="fit-line">너도 참 불쌍하다, 여기까진 생각해도 되겠지, 가을 끝.</span></div>
     </article>
   </div>
 </section>
@@ -1146,6 +1148,9 @@ document.getElementById('tkReadX').onclick=tkReadClose;
 tkRead.addEventListener('click',e=>{if(e.target===tkRead)tkReadClose()});
 addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmediatePropagation();tkReadClose()}},true); /* 전문 팝업만 먼저 닫힘 */
 /* 맨 위(최신) 글만 전문을 보여 주고, 이전 글은 '날짜 - 한 줄'로 접어 둠(label, 없으면 본문 첫 줄). 누르면 전문 팝업 */
+/* .fit-line: 한 줄이 넘치면 그 줄 글씨만 줄여 한 줄에 맞춤(화면이 보일 때·크기가 바뀔 때마다) */
+(()=>{const fit=el=>{el.style.fontSize='';el.style.letterSpacing='';el.style.wordSpacing='';const box=el.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!w||el.scrollWidth<=w)return;el.style.letterSpacing='-.03em';el.style.wordSpacing='-.06em';const n=el.scrollWidth;if(n>w)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*w/n*.985)+'px'}; /* 먼저 자간·어간을 살짝 좁히고, 그래도 넘치면 글씨 크기를 줄임 */
+ const ls=[...document.querySelectorAll('.fit-line')];if(!ls.length)return;if('ResizeObserver' in window){const ro=new ResizeObserver(es=>es.forEach(e=>e.target.querySelectorAll('.fit-line').forEach(fit)));new Set(ls.map(l=>l.parentElement)).forEach(p=>ro.observe(p))}addEventListener('resize',()=>ls.forEach(fit));document.fonts&&document.fonts.ready.then(()=>ls.forEach(fit))})();
 /* 이전 글 전문: 같은 텍스트 일기장 창 안에서 페이지처럼 넘김 */
 const tkPage=document.getElementById('tkPage'),tkPageBox=document.getElementById('tkPageBox'),tkBack=document.getElementById('tkBack'),tkCard=textPop.querySelector('.note-card');let tkScroll=0;
 function tkPageOpen(t){tkScroll=tkCard.scrollTop;tkPageBox.textContent='';tkFull(t,tkPageBox);tkList.hidden=true;tkPage.hidden=false;tkCard.scrollTop=0;tkBack.focus({preventScroll:true})}
