@@ -1181,7 +1181,8 @@ if(!TEXTS.length){const p=document.createElement('p');p.className='tk-empty';p.t
 /* 텍스트 본문: **굵게**, [[말]]은 누르면 links[말]을 별도 팝업으로 */
 function tkRich(t,body){const b=document.createElement('div');b.className='tk-text';
   b.innerHTML=body.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\[\[([^\]]+?)\]\]/g,(m,k)=>'<button type="button" class="tk-link" data-k="'+k+'">'+k+'</button>');
+    .replace(/\[\[([^\]]+?)\]\]/g,(m,k)=>'<button type="button" class="tk-link" data-k="'+k+'">'+k+'</button>')
+    .replace(/&lt;/g,'&lt;\u2060').replace(/&gt;/g,'\u2060&gt;'); /* 책 제목 꺾쇠(< >)가 제목 글자와 떨어져 줄바꿈되지 않게 붙임(12-19) */
   b.querySelectorAll('.tk-link').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();const L=t.links&&t.links[x.dataset.k];if(L)tkReadOpen(L)}));return b}
 function tkFull(t,box){
   if(t.date){const d=document.createElement('p');d.className='tk-date';d.textContent=t.date;box.append(d)}
