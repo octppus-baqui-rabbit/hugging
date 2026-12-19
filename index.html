@@ -260,10 +260,10 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .kodama::after{content:"";position:absolute;inset:-15% -30%}
 @keyframes dangle{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
 /* ===== 텍스트 코다마(문어 페이지, 감상 기록) — 원래 코다마 그림(흰빛)이 머리부터 거꾸로 떨어져 작가 소개 글 뒤를 지나 바다에 '퐁당' ===== */
-.tk-fall{position:absolute;left:calc(78% - 16cqw);top:0;width:32cqw;height:calc(52.6% + 3cqw);overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 3.6cqw),rgba(0,0,0,.45) calc(100% - 2.4cqw),rgba(0,0,0,.12) calc(100% - 1.2cqw),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 3.6cqw),rgba(0,0,0,.45) calc(100% - 2.4cqw),rgba(0,0,0,.12) calc(100% - 1.2cqw),transparent)} /* 수면 아래로 들어가면 물속으로 흐려지며 사라짐 */
+.tk-fall{position:absolute;left:calc(78% - 16cqw);top:0;width:32cqw;height:calc(52.6% + 14cqw);overflow:hidden;pointer-events:none;z-index:0} /* 수면 아래 14cqw까지 열어 두고, 가리는 건 .tk-sea(사진 속 바다)가 맡음 */
 .tk-k{position:absolute;left:50%;top:-14cqw;width:7cqw;margin-left:-3.5cqw;aspect-ratio:265/488;pointer-events:auto;animation:tkfall 7s linear infinite}
 .tk-k::after{content:"";position:absolute;inset:-25% -45%} /* 누르기 쉽게 터치 영역 넓힘 */
-@keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}79.7%{top:calc(100% - 3cqw - 12.1cqw);animation-timing-function:ease-in}95%,100%{top:100%}} /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
+@keyframes tkfall{0%{top:-14cqw;animation-timing-function:cubic-bezier(.35,0,.65,1)}79.7%{top:calc(100% - 26.1cqw);animation-timing-function:ease-out}83%{top:calc(100% - 24cqw);animation-timing-function:ease-in-out}86.5%{top:calc(100% - 25.3cqw);animation-timing-function:ease-in-out}90%{top:calc(100% - 23.2cqw);animation-timing-function:ease-in}97%,100%{top:calc(100% - 11cqw)}} /* 수면에 닿아 물결에 두어 번 까딱이다 가라앉음 */ /* 천천히 떨어지다 수면에 닿으면 가라앉음 */
 .tk-body{position:absolute;inset:0;opacity:.68;animation:tksway 2.2s ease-in-out infinite alternate} /* 반투명, 머리가 아래 */
 @keyframes tksway{from{transform:translateX(-1.6cqw) rotate(174deg)}to{transform:translateX(1.6cqw) rotate(186deg)}}
 /* 몸 전체가 세로축(머리~발)을 중심으로 빙글빙글: 머리는 공처럼 늘 둥글고, 얼굴이 옆으로 돌아 사라졌다 반대편에서 나타남.
@@ -287,6 +287,45 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-facewin{position:absolute;left:9%;top:5.5%;width:82%;height:89%;border-radius:50%;overflow:hidden} /* 얼굴은 둥근 머리 안에서만 보임 */
 .tk-facewin img{left:-11%;top:-6.2%;width:122%;height:112.4%;animation:tkfaceY 2.6s linear infinite}
 @keyframes tkfaceY{0%,100%{transform:translateX(0) scaleX(1);opacity:1}12.5%{transform:translateX(26%) scaleX(.72);opacity:1}21%{transform:translateX(38%) scaleX(.36);opacity:.75}25%,75%{transform:translateX(46%) scaleX(.08);opacity:0}75.01%{transform:translateX(-46%) scaleX(.08);opacity:0}79%{transform:translateX(-38%) scaleX(.36);opacity:.75}87.5%{transform:translateX(-26%) scaleX(.72);opacity:1}}
+/* ===== 바다 덮개(12-19): 배경 사진의 바다를 그대로 잘라 코다마 위에 한 겹 더 깔고, 윗선을 출렁이며 흐르는 물결 모양으로 오려 냄.
+   얕은 물(.a)은 반쯤 비치고 깊은 물(.b)은 완전히 덮음 → 코다마가 물결선 아래로 들어가 희미해지다 사라짐.
+   배경(.sheet)은 cover + 아래 정렬이고 시트 비율이 늘 3:4 이하라, 사진 크기 = 75cqh × 100cqh, 왼쪽 위치 = 50cqw − 37.5cqh ===== */
+.tk-sea{position:absolute;left:58cqw;width:40cqw;pointer-events:none;z-index:0;background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10V20H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-image:var(--wave),linear-gradient(#000,#000);mask-image:var(--wave),linear-gradient(#000,#000);
+  -webkit-mask-repeat:repeat-x,no-repeat;mask-repeat:repeat-x,no-repeat;
+  -webkit-mask-size:var(--ww) 2cqw,100% 100%;mask-size:var(--ww) 2cqw,100% 100%}
+.tk-sea.a{--ww:8cqw;top:calc(52.6cqh - 2cqw);height:6cqw;opacity:.6;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(2cqw - 52.6cqh);animation:tkwaveA 3.2s infinite} /* 얕은 물: 반쯤 비침 */
+.tk-sea.b{--ww:11cqw;top:calc(52.6cqh + .6cqw);height:16cqw;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(-52.6cqh - .6cqw);animation:tkwaveB 4.4s infinite} /* 깊은 물: 완전히 덮음 */
+/* 물결: 옆으로 흐르면서 위아래로 출렁임(물결선 높이 ±0.5cqw) */
+@keyframes tkwaveA{
+  0%{-webkit-mask-position:0 1cqw,0 2.95cqw;mask-position:0 1cqw,0 2.95cqw;animation-timing-function:ease-in-out}
+  25%{-webkit-mask-position:2cqw .5cqw,0 2.45cqw;mask-position:2cqw .5cqw,0 2.45cqw;animation-timing-function:ease-in-out}
+  50%{-webkit-mask-position:4cqw 1cqw,0 2.95cqw;mask-position:4cqw 1cqw,0 2.95cqw;animation-timing-function:ease-in-out}
+  75%{-webkit-mask-position:6cqw 1.5cqw,0 3.45cqw;mask-position:6cqw 1.5cqw,0 3.45cqw;animation-timing-function:ease-in-out}
+  100%{-webkit-mask-position:8cqw 1cqw,0 2.95cqw;mask-position:8cqw 1cqw,0 2.95cqw}}
+@keyframes tkwaveB{
+  0%{-webkit-mask-position:11cqw 0,0 1.95cqw;mask-position:11cqw 0,0 1.95cqw;animation-timing-function:ease-in-out}
+  25%{-webkit-mask-position:8.25cqw .35cqw,0 2.3cqw;mask-position:8.25cqw .35cqw,0 2.3cqw;animation-timing-function:ease-in-out}
+  50%{-webkit-mask-position:5.5cqw 0,0 1.95cqw;mask-position:5.5cqw 0,0 1.95cqw;animation-timing-function:ease-in-out}
+  75%{-webkit-mask-position:2.75cqw -.35cqw,0 1.6cqw;mask-position:2.75cqw -.35cqw,0 1.6cqw;animation-timing-function:ease-in-out}
+  100%{-webkit-mask-position:0 0,0 1.95cqw;mask-position:0 0,0 1.95cqw}}
+/* 물결 반짝선: 코다마가 들어갈 때만 그 둘레 물결 윗선에 은빛이 번쩍이며 일렁임(얕은 물결과 같은 박자로 움직여 선이 꼭 맞음) */
+.tk-crest{position:absolute;left:66cqw;width:24cqw;top:calc(52.6cqh - 2cqw);height:6cqw;pointer-events:none;z-index:0;opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10' fill='none' stroke='%23fff' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") repeat-x;background-size:8cqw 2cqw;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.45)) blur(.5px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);
+  animation:tkcrestMove 3.2s infinite,tkcrestShow 7s linear infinite}
+@keyframes tkcrestMove{
+  0%{background-position:0 1cqw;animation-timing-function:ease-in-out}25%{background-position:2cqw .5cqw;animation-timing-function:ease-in-out}
+  50%{background-position:4cqw 1cqw;animation-timing-function:ease-in-out}75%{background-position:6cqw 1.5cqw;animation-timing-function:ease-in-out}100%{background-position:8cqw 1cqw}}
+@keyframes tkcrestShow{0%,79%{opacity:0}81.5%{opacity:.38}90%{opacity:.25}99%,100%{opacity:0}} /* 12-19 사용자 요청으로 흐리게 */
+/* 들어간 자리에 납작한 동심원 물결 세 겹(원근감 있게 가로로 길게) */
+.tk-splash b{position:absolute;left:0;top:0;width:14cqw;height:2.1cqw;margin:-1.05cqw 0 0 -7cqw;border-radius:50%;opacity:0;transform:scale(.08);
+  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 5px rgba(255,255,255,.6),inset 0 0 4px rgba(255,255,255,.4);animation:tkring 7s cubic-bezier(.2,.6,.4,1) infinite}
+.tk-splash b:nth-child(2){animation-delay:.4s;border-color:rgba(255,255,255,.75)}
+.tk-splash b:nth-child(3){animation-delay:.85s;border-color:rgba(255,255,255,.55)}
+@keyframes tkring{0%,79.6%{opacity:0;transform:scale(.08)}81%{opacity:1;transform:scale(.16)}97%{opacity:0;transform:scale(1.15)}100%{opacity:0;transform:scale(1.15)}}
 .tk-splash{position:absolute;left:78%;top:52.6%;width:0;height:0;pointer-events:none;z-index:1}
 .tk-splash i{position:absolute;left:0;top:0;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);border-radius:50%;opacity:0;
   background:radial-gradient(circle,#fff 0 32%,#c4ccd6 66%,#8a94a1 100%);box-shadow:0 0 0 .5px rgba(95,105,120,.5),0 0 3px #fff,0 0 8px rgba(230,236,245,1),0 0 14px rgba(200,210,225,.8);animation:tkdrop 7s linear infinite}
@@ -407,7 +446,8 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><span class="tk-spin"><span class="tk-arms"><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""></span><span class="tk-trunk"><img class="leg l" src="img/kodama-legL-straight.png" alt=""><img class="leg r" src="img/kodama-legR-straight.png" alt=""><img src="img/kodama-torso-stand.png" alt=""></span><span class="tk-headw"><img src="img/kodama-head-back.png" alt=""><span class="tk-facewin"><img src="img/kodama-face.png" alt=""></span></span></span></span></button></div>
-    <span class="tk-splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="tk-sea a" aria-hidden="true"></span><span class="tk-sea b" aria-hidden="true"></span><span class="tk-crest" aria-hidden="true"></span>
+    <span class="tk-splash" aria-hidden="true"><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <img class="doodle" src="img/octopus.png" alt="문어">
     <p class="latest-note">두 겹 하트는 가장 최신 글</p>
     <div class="bio">
