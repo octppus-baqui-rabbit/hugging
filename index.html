@@ -287,16 +287,21 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-facewin{position:absolute;left:9%;top:5.5%;width:82%;height:89%;border-radius:50%;overflow:hidden} /* 얼굴은 둥근 머리 안에서만 보임 */
 .tk-facewin img{left:-11%;top:-6.2%;width:122%;height:112.4%;animation:tkfaceY 2.6s linear infinite}
 @keyframes tkfaceY{0%,100%{transform:translateX(0) scaleX(1);opacity:1}12.5%{transform:translateX(26%) scaleX(.72);opacity:1}21%{transform:translateX(38%) scaleX(.36);opacity:.75}25%,75%{transform:translateX(46%) scaleX(.08);opacity:0}75.01%{transform:translateX(-46%) scaleX(.08);opacity:0}79%{transform:translateX(-38%) scaleX(.36);opacity:.75}87.5%{transform:translateX(-26%) scaleX(.72);opacity:1}}
+/* ===== 코다마가 닿는 자리만 일렁이는 바다(12-19): 들어가는 자리(가로 78%, 수면 52.6%) 둘레의 사진 속 바다를 캔버스에 다시 그리며,
+   코다마가 닿는 순간부터 납작한 동심원 물결이 퍼져 나가며 사진이 출렁이고 희미하게 반짝이다 잦아듦. 그 밖의 바다는 그대로 ===== */
+.sea-cv{position:absolute;left:58cqw;width:40cqw;top:calc(52.6cqh - 4cqw);height:21cqw;pointer-events:none;z-index:0;display:block;
+  background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(4cqw - 52.6cqh)}
+canvas.tk-sea{display:block}
 /* ===== 바다 덮개(12-19): 배경 사진의 바다를 그대로 잘라 코다마 위에 한 겹 더 깔고, 윗선을 출렁이며 흐르는 물결 모양으로 오려 냄.
    얕은 물(.a)은 반쯤 비치고 깊은 물(.b)은 완전히 덮음 → 코다마가 물결선 아래로 들어가 희미해지다 사라짐.
    배경(.sheet)은 cover + 아래 정렬이고 시트 비율이 늘 3:4 이하라, 사진 크기 = 75cqh × 100cqh, 왼쪽 위치 = 50cqw − 37.5cqh ===== */
-.tk-sea{position:absolute;left:58cqw;width:40cqw;pointer-events:none;z-index:0;background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;
+.tk-sea{position:absolute;left:71cqw;width:15cqw;pointer-events:none;z-index:0;background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10V20H0Z'/%3E%3C/svg%3E");
   -webkit-mask-image:var(--wave),linear-gradient(#000,#000);mask-image:var(--wave),linear-gradient(#000,#000);
   -webkit-mask-repeat:repeat-x,no-repeat;mask-repeat:repeat-x,no-repeat;
   -webkit-mask-size:var(--ww) 2cqw,100% 100%;mask-size:var(--ww) 2cqw,100% 100%}
-.tk-sea.a{--ww:8cqw;top:calc(52.6cqh - 2cqw);height:6cqw;opacity:.6;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(2cqw - 52.6cqh);animation:tkwaveA 3.2s infinite} /* 얕은 물: 반쯤 비침 */
-.tk-sea.b{--ww:11cqw;top:calc(52.6cqh + .6cqw);height:16cqw;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(-52.6cqh - .6cqw);animation:tkwaveB 4.4s infinite} /* 깊은 물: 완전히 덮음 */
+.tk-sea.a{--ww:8cqw;top:calc(52.6cqh - 2cqw);height:6cqw;opacity:.6;background-position:calc(50cqw - 37.5cqh - 71cqw) calc(2cqw - 52.6cqh);animation:tkwaveA 3.2s infinite} /* 얕은 물: 반쯤 비침 */
+.tk-sea.b{--ww:11cqw;top:calc(52.6cqh + .6cqw);height:16cqw;background-position:calc(50cqw - 37.5cqh - 71cqw) calc(-52.6cqh - .6cqw);animation:tkwaveB 4.4s infinite} /* 깊은 물: 완전히 덮음 */
 /* 물결: 옆으로 흐르면서 위아래로 출렁임(물결선 높이 ±0.5cqw) */
 @keyframes tkwaveA{
   0%{-webkit-mask-position:0 1cqw,0 2.95cqw;mask-position:0 1cqw,0 2.95cqw;animation-timing-function:ease-in-out}
@@ -311,7 +316,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
   75%{-webkit-mask-position:2.75cqw -.35cqw,0 1.6cqw;mask-position:2.75cqw -.35cqw,0 1.6cqw;animation-timing-function:ease-in-out}
   100%{-webkit-mask-position:0 0,0 1.95cqw;mask-position:0 0,0 1.95cqw}}
 /* 물결 반짝선: 코다마가 들어갈 때만 그 둘레 물결 윗선에 은빛이 번쩍이며 일렁임(얕은 물결과 같은 박자로 움직여 선이 꼭 맞음) */
-.tk-crest{position:absolute;left:66cqw;width:24cqw;top:calc(52.6cqh - 2cqw);height:6cqw;pointer-events:none;z-index:0;opacity:0;
+.tk-crest{position:absolute;left:71cqw;width:15cqw;top:calc(52.6cqh - 2cqw);height:6cqw;pointer-events:none;z-index:0;opacity:0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10' fill='none' stroke='%23fff' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") repeat-x;background-size:8cqw 2cqw;
   filter:drop-shadow(0 0 2px rgba(255,255,255,.45)) blur(.5px);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);
@@ -445,8 +450,9 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 <section class="view person" id="v-octopus">
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <canvas class="sea-cv" aria-hidden="true"></canvas>
     <div class="tk-fall"><button class="tk-k" id="tkBtn" aria-label="텍스트 코다마: 감상 기록"><span class="tk-body"><span class="tk-spin"><span class="tk-arms"><img class="arm l" src="img/kodama-armL.png" alt=""><img class="arm r" src="img/kodama-armR.png" alt=""></span><span class="tk-trunk"><img class="leg l" src="img/kodama-legL-straight.png" alt=""><img class="leg r" src="img/kodama-legR-straight.png" alt=""><img src="img/kodama-torso-stand.png" alt=""></span><span class="tk-headw"><img src="img/kodama-head-back.png" alt=""><span class="tk-facewin"><img src="img/kodama-face.png" alt=""></span></span></span></span></button></div>
-    <span class="tk-sea a" aria-hidden="true"></span><span class="tk-sea b" aria-hidden="true"></span><span class="tk-crest" aria-hidden="true"></span>
+    <canvas class="tk-sea a" aria-hidden="true"></canvas><canvas class="tk-sea b" aria-hidden="true"></canvas><span class="tk-crest" aria-hidden="true"></span>
     <span class="tk-splash" aria-hidden="true"><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <img class="doodle" src="img/octopus.png" alt="문어">
     <p class="latest-note">두 겹 하트는 가장 최신 글</p>
@@ -1188,6 +1194,55 @@ document.getElementById('tkReadX').onclick=tkReadClose;
 tkRead.addEventListener('click',e=>{if(e.target===tkRead)tkReadClose()});
 addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmediatePropagation();tkReadClose()}},true); /* 전문 팝업만 먼저 닫힘 */
 /* 맨 위(최신) 글만 전문을 보여 주고, 이전 글은 '날짜 - 한 줄'로 접어 둠(label, 없으면 본문 첫 줄). 누르면 전문 팝업 */
+/* ===== 코다마가 닿는 자리만 일렁이는 바다(12-19): 코다마 낙하 애니메이션(7초)에 맞춰 동심원 물결로 사진을 일렁임.
+   평소엔 캔버스를 비워 두어 CSS 배경 사진이 그대로 보이고, 물결이 퍼지는 동안 그 둘레(둥근 가장자리는 흐리게, 코다마 머리 왼쪽은 잘라 냄)만 다시 그림 ===== */
+(()=>{const sec=document.getElementById('v-octopus');if(!sec)return;const sheet=sec.querySelector('.sheet'),cv=sheet.querySelector('.sea-cv'),kk=sheet.querySelector('.tk-k');if(!cv||!cv.getContext||!kk)return;
+ const els=[cv,...sheet.querySelectorAll('canvas.tk-sea')],cts=els.map(e=>e.getContext('2d'));
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const CYC=7000,HIT=.797*CYC,FLAT=3.4; /* 코다마 머리가 수면에 닿는 순간(tkfall 79.7%), 물결 가로:세로 = 3.4:1 */
+ const PK=[[HIT,1],[.86*CYC,.45],[.92*CYC,.35]]; /* 닿을 때 큰 물결, 까딱일 때·가라앉을 때 작은 물결 */
+ const img=new Image();img.src='img/beach2.jpg';
+ let ok=false,dpr,cw,ch,cx,cy,base=null,out,rip,rctx,qs=[],last=0,raf=0,calm=true;
+ function clearAll(){els.forEach((e,i)=>cts[i].clearRect(0,0,e.width,e.height))}
+ function setup(){const r=sheet.getBoundingClientRect(),b=cv.getBoundingClientRect();if(!b.width||!img.naturalWidth)return ok=false;
+  dpr=Math.min(2,window.devicePixelRatio||1);cw=Math.round(b.width*dpr);ch=Math.round(b.height*dpr);
+  rip=document.createElement('canvas');rip.width=cw;rip.height=ch;rctx=rip.getContext('2d');
+  const H=r.height,iw=img.naturalWidth/img.naturalHeight*H,ix=(r.width-iw)/2; /* 배경: 높이에 맞춘 cover, 가운데 */
+  rctx.drawImage(img,(ix-(b.left-r.left))*dpr,-(b.top-r.top)*dpr,iw*dpr,H*dpr);
+  try{base=rctx.getImageData(0,0,cw,ch);out=rctx.createImageData(cw,ch)}catch(e){base=null} /* 픽셀을 못 읽으면(다른 출처) 일렁임 없이 그대로 */
+  cx=(r.left+r.width*.78-b.left)*dpr;cy=(r.top+r.height*.526-b.top)*dpr; /* 코다마가 들어가는 자리 */
+  qs=els.map(e=>{const q=e.getBoundingClientRect();e.width=Math.max(1,Math.round(q.width*dpr));e.height=Math.max(1,Math.round(q.height*dpr));return{x:(q.left-b.left)*dpr,y:(q.top-b.top)*dpr,w:q.width*dpr,h:q.height*dpr}});
+  clearAll();calm=true;return ok=true}
+ function blit(i,Rm){const e=els[i],c=cts[i],q=qs[i],sx=e.width/q.w,sy=e.height/q.h,px=(cx-q.x)*sx,py=(cy-q.y)*sy,R=Rm*sx,L=4.5*cw/40*sx;
+  c.globalCompositeOperation='source-over';c.clearRect(0,0,e.width,e.height);c.drawImage(rip,q.x,q.y,q.w,q.h,0,0,e.width,e.height);
+  c.globalCompositeOperation='destination-in';
+  c.save();c.translate(px,py);c.scale(1,1/FLAT);const g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'#000');g.addColorStop(.72,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-R,-R,2*R,2*R);c.restore();
+  const lg=c.createLinearGradient(px-L,0,px,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'#000');c.fillStyle=lg;c.fillRect(px-L,0,e.width,e.height); /* 머리 왼쪽은 잘라 냄 */
+  c.globalCompositeOperation='source-over'}
+ function draw(tc){ /* tc: 낙하 주기 안의 시간(ms) */
+  const pk=[];for(const[t0,a]of PK){const s=(tc-t0)/1000;if(s>0&&s<1.6)pk.push([s,a])}
+  if(!base||still||!pk.length){if(!calm){clearAll();calm=true}return}calm=false;
+  const S=base.data,D=out.data,u=dpr,v=34*u,lam=9*u,k=2*Math.PI/lam,sig=12*u,maxR=cw*.48,Lc=4.5*cw/40;let Rm=0;
+  for(const[s]of pk)Rm=Math.max(Rm,v*s+2*u+3*sig);Rm=Math.min(maxR,Rm);
+  for(let y=0;y<ch;y++){const ey=(y-cy)*FLAT;
+   for(let x=0;x<cw;x++){const ex=x-cx,r=Math.sqrt(ex*ex+ey*ey),i=(y*cw+x)*4;let dr=0,sh=0;
+    const lf=ex<0?1+ex/Lc:1;
+    if(r<Rm&&lf>0){const fade=(1-r/maxR)*lf;
+     for(const[s,a]of pk){const R=v*s+2*u,d=r-R;if(d>3*sig||d<-4.5*sig)continue;
+      const env=Math.exp(-d*d/(2*sig*sig))*Math.exp(-s*1.7)*a*fade;dr+=3.2*u*env*Math.sin(k*d);sh+=.3*env*Math.cos(k*d)}}
+    if(dr===0&&sh===0){D[i]=S[i];D[i+1]=S[i+1];D[i+2]=S[i+2];D[i+3]=255;continue}
+    const q=r>0?dr/r:0,sx=Math.min(cw-1,Math.max(0,Math.round(x+ex*q))),sy=Math.min(ch-1,Math.max(0,Math.round(y+(ey/FLAT)*q*.6))),j=(sy*cw+sx)*4,m=1+sh;
+    D[i]=S[j]*m;D[i+1]=S[j+1]*m;D[i+2]=S[j+2]*m;D[i+3]=255}}
+  rctx.putImageData(out,0,0);for(let i=0;i<els.length;i++)blit(i,Rm)}
+ function loop(t){raf=0;if(!sec.classList.contains('on')||document.hidden)return;if(!ok&&!setup())return;
+  if(t-last>=33){last=t;const a=kk.getAnimations&&kk.getAnimations()[0];draw(a&&a.currentTime!=null?a.currentTime%CYC:-1)}
+  if(base&&!still)raf=requestAnimationFrame(loop)}
+ const kick=()=>{if(!raf&&sec.classList.contains('on'))raf=requestAnimationFrame(loop)};
+ img.onload=()=>{ok=false;kick()};
+ new MutationObserver(kick).observe(sec,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',kick);
+ if('ResizeObserver' in window)new ResizeObserver(()=>{ok=false;kick()}).observe(sheet);else addEventListener('resize',()=>{ok=false;kick()});
+ kick()})();
 /* .fit-line: 한 줄이 넘치면 그 줄 글씨만 줄여 한 줄에 맞춤(화면이 보일 때·크기가 바뀔 때마다) */
 (()=>{const fit=el=>{el.style.fontSize='';el.style.letterSpacing='';el.style.wordSpacing='';const box=el.parentElement,cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!w||el.scrollWidth<=w)return;el.style.letterSpacing='-.03em';el.style.wordSpacing='-.06em';const n=el.scrollWidth;if(n>w)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*w/n*.985)+'px'}; /* 먼저 자간·어간을 살짝 좁히고, 그래도 넘치면 글씨 크기를 줄임 */
  const ls=[...document.querySelectorAll('.fit-line')];if(!ls.length)return;if('ResizeObserver' in window){const ro=new ResizeObserver(es=>es.forEach(e=>e.target.querySelectorAll('.fit-line').forEach(fit)));new Set(ls.map(l=>l.parentElement)).forEach(p=>ro.observe(p))}addEventListener('resize',()=>ls.forEach(fit));document.fonts&&document.fonts.ready.then(()=>ls.forEach(fit))})();
