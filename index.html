@@ -287,10 +287,9 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .tk-facewin{position:absolute;left:9%;top:5.5%;width:82%;height:89%;border-radius:50%;overflow:hidden} /* 얼굴은 둥근 머리 안에서만 보임 */
 .tk-facewin img{left:-11%;top:-6.2%;width:122%;height:112.4%;animation:tkfaceY 2.6s linear infinite}
 @keyframes tkfaceY{0%,100%{transform:translateX(0) scaleX(1);opacity:1}12.5%{transform:translateX(26%) scaleX(.72);opacity:1}21%{transform:translateX(38%) scaleX(.36);opacity:.75}25%,75%{transform:translateX(46%) scaleX(.08);opacity:0}75.01%{transform:translateX(-46%) scaleX(.08);opacity:0}79%{transform:translateX(-38%) scaleX(.36);opacity:.75}87.5%{transform:translateX(-26%) scaleX(.72);opacity:1}}
-/* ===== 코다마가 닿는 자리만 일렁이는 바다(12-19): 들어가는 자리(가로 78%, 수면 52.6%) 둘레의 사진 속 바다를 캔버스에 다시 그리며,
-   코다마가 닿는 순간부터 납작한 동심원 물결이 퍼져 나가며 사진이 출렁이고 희미하게 반짝이다 잦아듦. 그 밖의 바다는 그대로 ===== */
-.sea-cv{position:absolute;left:58cqw;width:40cqw;top:calc(52.6cqh - 4cqw);height:21cqw;pointer-events:none;z-index:0;display:block;
-  background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;background-position:calc(50cqw - 37.5cqh - 58cqw) calc(4cqw - 52.6cqh)}
+/* ===== 코다마가 닿는 자리만 일렁이는 바다(12-19): 머리 둘레 작은 타원(사용자가 표시한 곳) 안 사진 속 바다만 물결 무늬로 일렁임. 그 밖의 바다는 그대로 ===== */
+.sea-cv{position:absolute;left:71cqw;width:15cqw;top:calc(52.6cqh - 4.5cqw);height:21.2cqw;pointer-events:none;z-index:0;display:block;
+  background:url(img/beach2.jpg) no-repeat;background-size:75cqh 100cqh;background-position:calc(50cqw - 37.5cqh - 71cqw) calc(4.5cqw - 52.6cqh)}
 canvas.tk-sea{display:block}
 /* ===== 바다 덮개(12-19): 배경 사진의 바다를 그대로 잘라 코다마 위에 한 겹 더 깔고, 윗선을 출렁이며 흐르는 물결 모양으로 오려 냄.
    얕은 물(.a)은 반쯤 비치고 깊은 물(.b)은 완전히 덮음 → 코다마가 물결선 아래로 들어가 희미해지다 사라짐.
@@ -319,7 +318,7 @@ canvas.tk-sea{display:block}
 .tk-crest{position:absolute;left:71cqw;width:15cqw;top:calc(52.6cqh - 2cqw);height:6cqw;pointer-events:none;z-index:0;opacity:0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10' fill='none' stroke='%23fff' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") repeat-x;background-size:8cqw 2cqw;
   filter:drop-shadow(0 0 2px rgba(255,255,255,.45)) blur(.5px);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 38%,#000 70%,transparent 92%);mask-image:linear-gradient(90deg,transparent 14%,#000 38%,#000 70%,transparent 92%);
   animation:tkcrestMove 3.2s infinite,tkcrestShow 7s linear infinite}
 @keyframes tkcrestMove{
   0%{background-position:0 1cqw;animation-timing-function:ease-in-out}25%{background-position:2cqw .5cqw;animation-timing-function:ease-in-out}
@@ -347,12 +346,12 @@ canvas.tk-sea{display:block}
   95%{opacity:.95;transform:translate(calc(var(--dx)*.95),calc(var(--dy)*.45)) scale(1.15)}
   98.5%,100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*.15)) scale(.4)}}
 @keyframes tkglint{0%,79.5%{opacity:0;transform:scale(.4) rotate(0)}80.5%{opacity:1;transform:scale(1) rotate(10deg)}82.5%{opacity:0}85%{opacity:.9;transform:scale(1.1) rotate(25deg)}87%{opacity:0}90%{opacity:.8;transform:scale(.9) rotate(40deg)}92%,100%{opacity:0}}
-.tk-splash i:nth-child(1){--s:max(3.4px,1cqw);--dx:-9.5cqw;--dy:-4.4cqw;animation-delay:0s}
-.tk-splash i:nth-child(2){--s:max(2px,.5cqw);--dx:-4.3cqw;--dy:-9.2cqw;animation-delay:.12s}
-.tk-splash i:nth-child(3){--s:max(2.8px,.8cqw);--dx:-.8cqw;--dy:-5.7cqw;animation-delay:.05s}
-.tk-splash i:nth-child(4){--s:max(1.8px,.42cqw);--dx:3.1cqw;--dy:-10.4cqw;animation-delay:.2s}
-.tk-splash i:nth-child(5){--s:max(3.1px,.9cqw);--dx:7.4cqw;--dy:-5.3cqw;animation-delay:.08s}
-.tk-splash i:nth-child(6){--s:max(2.2px,.6cqw);--dx:11cqw;--dy:-2.4cqw;animation-delay:.16s}
+.tk-splash i:nth-child(1){--s:max(3.4px,1cqw);--dx:-4.6cqw;--dy:-2.2cqw;animation-delay:0s}
+.tk-splash i:nth-child(2){--s:max(2px,.5cqw);--dx:-2.2cqw;--dy:-4cqw;animation-delay:.12s}
+.tk-splash i:nth-child(3){--s:max(2.8px,.8cqw);--dx:-.4cqw;--dy:-3cqw;animation-delay:.05s}
+.tk-splash i:nth-child(4){--s:max(1.8px,.42cqw);--dx:1.8cqw;--dy:-4.4cqw;animation-delay:.2s}
+.tk-splash i:nth-child(5){--s:max(3.1px,.9cqw);--dx:3.9cqw;--dy:-2.6cqw;animation-delay:.08s}
+.tk-splash i:nth-child(6){--s:max(2.2px,.6cqw);--dx:5.4cqw;--dy:-1.2cqw;animation-delay:.16s}
 .text-pop .note-card{transform:none;width:min(100%,440px);max-width:none;max-height:100%;padding:22px} /* 화면 가운데 */
 .tk-box{background:#fff;padding:20px 22px;margin:0 0 12px;color:#262626}
 .tk-box:last-child{margin-bottom:0}
@@ -1202,44 +1201,60 @@ addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmedi
 /* ===== 코다마가 닿는 자리만 일렁이는 바다(12-19): 코다마 낙하 애니메이션(7초)에 맞춰 동심원 물결로 사진을 일렁임.
    평소엔 캔버스를 비워 두어 CSS 배경 사진이 그대로 보이고, 물결이 퍼지는 동안 그 둘레(둥근 가장자리는 흐리게, 코다마 머리 왼쪽은 잘라 냄)만 다시 그림 ===== */
 (()=>{const sec=document.getElementById('v-octopus');if(!sec)return;const sheet=sec.querySelector('.sheet'),cv=sheet.querySelector('.sea-cv'),kk=sheet.querySelector('.tk-k');if(!cv||!cv.getContext||!kk)return;
+ /* 12-19 밤: 코다마 머리가 들어가는 자리 둘레 작은 타원(가로 반경 5.8cqw, 세로 3.7cqw)에서만 사진 속 바다가 일렁임.
+    물결 높이장(파장·방향·속도가 조금씩 다른 물결 4갈래가 위아래로 퍼져 나감)을 계산해, 그 기울기만큼 사진을 굴절시키고(부드럽게 보간)
+    빛을 받는 비탈은 밝게, 가장 가파른 곳엔 은빛 반짝임을 얹음. 물결이 실제로 퍼져 나간 곳까지만 생기고, 가장자리는 서서히 잦아듦 */
  const els=[cv,...sheet.querySelectorAll('canvas.tk-sea')],cts=els.map(e=>e.getContext('2d'));
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const CYC=7000,HIT=.797*CYC,FLAT=3.4; /* 코다마 머리가 수면에 닿는 순간(tkfall 79.7%), 물결 가로:세로 = 3.4:1 */
- const PK=[[HIT,1],[.86*CYC,.45],[.92*CYC,.35]]; /* 닿을 때 큰 물결, 까딱일 때·가라앉을 때 작은 물결 */
+ const CYC=7000,HIT=.797*CYC,LIFE=2.8;
+ const PK=[[HIT,1],[.865*CYC,.42],[.92*CYC,.3]]; /* 닿을 때 큰 물결, 까딱일 때·가라앉을 때 작은 물결 */
+ /* 물결 갈래: 파장(cqw), 마루 기울기(라디안), 주기(초), 세기 */
+ const WV=[[2.5,-.2,.9,1],[1.85,.14,.76,.75],[1.4,.36,.64,.5],[1.05,-.4,.55,.3]].map(([l,a,T,A],n)=>({k:2*Math.PI/l,a,w:2*Math.PI/T,A,f:n*1.7}));
  const img=new Image();img.src='img/beach2.jpg';
- let ok=false,dpr,cw,ch,cx,cy,base=null,out,rip,rctx,qs=[],last=0,raf=0,calm=true;
+ let ok=false,dpr,cw,ch,cx,cy,U,Rx,Ry,bx0,bx1,by0,by1,base=null,out,rip,rctx,qs=[],last=0,raf=0,calm=true;
  function clearAll(){els.forEach((e,i)=>cts[i].clearRect(0,0,e.width,e.height))}
  function setup(){const r=sheet.getBoundingClientRect(),b=cv.getBoundingClientRect();if(!b.width||!img.naturalWidth)return ok=false;
   dpr=Math.min(2,window.devicePixelRatio||1);cw=Math.round(b.width*dpr);ch=Math.round(b.height*dpr);
   rip=document.createElement('canvas');rip.width=cw;rip.height=ch;rctx=rip.getContext('2d');
   const H=r.height,iw=img.naturalWidth/img.naturalHeight*H,ix=(r.width-iw)/2; /* 배경: 높이에 맞춘 cover, 가운데 */
   rctx.drawImage(img,(ix-(b.left-r.left))*dpr,-(b.top-r.top)*dpr,iw*dpr,H*dpr);
-  try{base=rctx.getImageData(0,0,cw,ch);out=rctx.createImageData(cw,ch)}catch(e){base=null} /* 픽셀을 못 읽으면(다른 출처) 일렁임 없이 그대로 */
-  cx=(r.left+r.width*.78-b.left)*dpr;cy=(r.top+r.height*.526-b.top)*dpr; /* 코다마가 들어가는 자리 */
+  try{base=rctx.getImageData(0,0,cw,ch);out=rctx.createImageData(cw,ch);out.data.set(base.data)}catch(e){base=null} /* 픽셀을 못 읽으면(다른 출처) 일렁임 없이 그대로 */
+  U=cw/15; /* 캔버스 폭 = 15cqw */
+  cx=(r.left+r.width*.78-b.left)*dpr+.8*U;cy=(r.top+r.height*.526-b.top)*dpr; /* 머리가 들어가는 자리(빨간 동그라미 가운데) */
+  Rx=5.8*U;Ry=3.7*U;
+  bx0=Math.max(1,Math.floor(cx-Rx));bx1=Math.min(cw-2,Math.ceil(cx+Rx));by0=Math.max(1,Math.floor(cy-Ry));by1=Math.min(ch-2,Math.ceil(cy+Ry));
   qs=els.map(e=>{const q=e.getBoundingClientRect();e.width=Math.max(1,Math.round(q.width*dpr));e.height=Math.max(1,Math.round(q.height*dpr));return{x:(q.left-b.left)*dpr,y:(q.top-b.top)*dpr,w:q.width*dpr,h:q.height*dpr}});
   clearAll();calm=true;return ok=true}
- function blit(i,Rm){const e=els[i],c=cts[i],q=qs[i],sx=e.width/q.w,sy=e.height/q.h,px=(cx-q.x)*sx,py=(cy-q.y)*sy,R=Rm*sx,L=4.5*cw/40*sx;
+ function blit(i){const e=els[i],c=cts[i],q=qs[i],sx=e.width/q.w,sy=e.height/q.h,px=(cx-q.x)*sx,py=(cy-q.y)*sy,R=Rx*sx;
   c.globalCompositeOperation='source-over';c.clearRect(0,0,e.width,e.height);c.drawImage(rip,q.x,q.y,q.w,q.h,0,0,e.width,e.height);
   c.globalCompositeOperation='destination-in';
-  c.save();c.translate(px,py);c.scale(1,1/FLAT);const g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'#000');g.addColorStop(.72,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-R,-R,2*R,2*R);c.restore();
-  const lg=c.createLinearGradient(px-L,0,px,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'#000');c.fillStyle=lg;c.fillRect(px-L,0,e.width,e.height); /* 머리 왼쪽은 잘라 냄 */
+  c.save();c.translate(px,py);c.scale(1,Ry/Rx);const g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-R,-R,2*R,2*R);c.restore();
   c.globalCompositeOperation='source-over'}
- function draw(tc){ /* tc: 낙하 주기 안의 시간(ms) */
-  const pk=[];for(const[t0,a]of PK){const s=(tc-t0)/1000;if(s>0&&s<2.4)pk.push([s,a])}
-  if(!base||still||!pk.length){if(!calm){clearAll();calm=true}return}calm=false;
-  /* 동심원 대신 물결 무늬: 가로로 누운 물결 마루가 앞(아래)으로 밀려오며 사진을 위아래로 출렁이게 함. 머리 둘레 타원 안에서만, 왼쪽은 잘라 냄 */
-  let E=0;for(const[s,a]of pk)E+=a*(1-Math.exp(-s/.12))*Math.exp(-s*1.1);E=Math.min(1.2,E);
-  const S=base.data,D=out.data,u=dpr,Rx=cw*.3,Ry=Rx/FLAT,Lc=4.5*cw/40,ky=2*Math.PI/(5.5*u),T=tc/1000,w=2*Math.PI*1.3,Rm=Math.min(cw*.48,Rx*2.2);
-  for(let y=0;y<ch;y++){const gy=(y-cy)/Ry,gy2=gy*gy;
-   for(let x=0;x<cw;x++){const ex=x-cx,i=(y*cw+x)*4,g=(ex/Rx)*(ex/Rx)+gy2,lf=ex<0?1+ex/Lc:1;
-    if(g>4.8||lf<=0){D[i]=S[i];D[i+1]=S[i+1];D[i+2]=S[i+2];D[i+3]=255;continue}
-    const env=E*Math.exp(-g)*lf,ph=ky*(y-cy)-w*T+1.1*Math.sin(ex/(9*u)+T*1.7),
-     dy=3.2*u*env*Math.sin(ph),dx=1.1*u*env*Math.cos(.5*ph+ex/(7*u)),
-     sx=Math.min(cw-1,Math.max(0,Math.round(x+dx))),sy=Math.min(ch-1,Math.max(0,Math.round(y+dy))),j=(sy*cw+sx)*4,m=1+.32*env*Math.cos(ph);
-    D[i]=S[j]*m;D[i+1]=S[j+1]*m;D[i+2]=S[j+2]*m;D[i+3]=255}}
-  rctx.putImageData(out,0,0);for(let i=0;i<els.length;i++)blit(i,Rm)}
+ const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+ function draw(tc){ /* tc: 낙하 주기 안의 시간(ms). 주기가 넘어가도 물결이 뚝 끊기지 않게 이어서 셈 */
+  const tt=tc>=0&&tc<3500?tc+CYC:tc,pk=[];
+  for(const[t0,a]of PK){const s=(tt-t0)/1000;if(s>0&&s<LIFE)pk.push([s,a*(1-Math.exp(-s/.09))*Math.exp(-s*1.25)*ss(LIFE,LIFE-.6,s)])}
+  if(!base||still||tc<0||!pk.length){if(!calm){clearAll();calm=true}return}calm=false;
+  const S=base.data,D=out.data,T=tt/1000,eps=.35*U,DY=1.05*U,DX=.4*U,mx=.9/U;
+  let G=0;for(const v of WV)G+=(v.A*v.k)**2;G=Math.sqrt(G)*1.15;
+  for(let y=by0;y<=by1;y++){const ey=y-cy,dyn=ey/Ry,ay=Math.sqrt(ey*ey+eps*eps),sg=ey/ay;
+   for(let x=bx0;x<=bx1;x++){const i=(y*cw+x)*4,ex=x-cx,dxn=ex/Rx,d=Math.sqrt(dxn*dxn+dyn*dyn);
+    if(d>=1){D[i]=S[i];D[i+1]=S[i+1];D[i+2]=S[i+2];continue}
+    /* 세기: 물결이 퍼져 나간 곳(앞머리 반경이 시간에 따라 커짐)까지만, 가운데서 멀수록 약하게, 동그라미 가장자리로 갈수록 잦아듦 */
+    let A=0;for(const[s,a]of pk){const R=.18+.75*s;A+=a*ss(R+.12,R-.12,d)*Math.exp(-d*d/(.3+.35*s))}
+    A*=ss(1,.7,d);
+    if(A<.004){D[i]=S[i];D[i+1]=S[i+1];D[i+2]=S[i+2];continue}
+    /* 물결 높이의 기울기(가로 gx, 세로 gy): 마루는 거의 가로로 눕고, 들어간 자리에서 위아래로 밀려 나감 */
+    let gx=0,gy=0;const mea=.55*Math.sin(ex*mx+T*1.3)+.3*Math.sin(ex*mx*2.3-T*.9);
+    for(const v of WV){const kx=v.k*Math.sin(v.a)*.45,ky=v.k*Math.cos(v.a),ph=ky*ay+kx*ex-v.w*T+v.f+mea,c=v.A*Math.cos(ph);gx+=c*kx;gy+=c*ky*sg}
+    gx/=G;gy/=G; /* -1~1 */
+    const fx=Math.min(cw-1.001,Math.max(0,x+DX*A*gx)),fy=Math.min(ch-1.001,Math.max(0,y+DY*A*gy)),x0=fx|0,y0=fy|0,wx=fx-x0,wy=fy-y0,
+     j=(y0*cw+x0)*4,j2=j+cw*4,w00=(1-wx)*(1-wy),w10=wx*(1-wy),w01=(1-wx)*wy,w11=wx*wy;
+    const sl=-gy,m=1+.34*A*sl,gl=A*Math.max(0,sl-.7)*90; /* 빛 받는 비탈은 밝게 + 가장 가파른 곳 은빛 반짝임 */
+    for(let k=0;k<3;k++){const v=(S[j+k]*w00+S[j+4+k]*w10+S[j2+k]*w01+S[j2+4+k]*w11)*m+gl;D[i+k]=v>255?255:v}}}
+  rctx.putImageData(out,0,0);for(let i=0;i<els.length;i++)blit(i)}
  function loop(t){raf=0;if(!sec.classList.contains('on')||document.hidden)return;if(!ok&&!setup())return;
-  if(t-last>=33){last=t;const a=kk.getAnimations&&kk.getAnimations()[0];draw(a&&a.currentTime!=null?a.currentTime%CYC:-1)}
+  if(t-last>=30){last=t;const a=kk.getAnimations&&kk.getAnimations()[0];draw(a&&a.currentTime!=null?a.currentTime%CYC:-1)}
   if(base&&!still)raf=requestAnimationFrame(loop)}
  const kick=()=>{if(!raf&&sec.classList.contains('on'))raf=requestAnimationFrame(loop)};
  img.onload=()=>{ok=false;kick()};
