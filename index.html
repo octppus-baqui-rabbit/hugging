@@ -317,13 +317,13 @@ canvas.tk-sea{display:block}
 /* 물결 반짝선: 코다마가 들어갈 때만 그 둘레 물결 윗선에 은빛이 번쩍이며 일렁임(얕은 물결과 같은 박자로 움직여 선이 꼭 맞음) */
 .tk-crest{position:absolute;left:71cqw;width:15cqw;top:calc(52.6cqh - 2cqw);height:6cqw;pointer-events:none;z-index:0;opacity:0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C12.5 1 37.5 1 50 10S87.5 19 100 10' fill='none' stroke='%23fff' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") repeat-x;background-size:8cqw 2cqw;
-  filter:drop-shadow(0 0 2px rgba(255,255,255,.45)) blur(.5px);
-  -webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 38%,#000 70%,transparent 92%);mask-image:linear-gradient(90deg,transparent 14%,#000 38%,#000 70%,transparent 92%);
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) blur(.3px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 26%,#000 80%,transparent 99%);mask-image:linear-gradient(90deg,transparent 2%,#000 26%,#000 80%,transparent 99%);
   animation:tkcrestMove 3.2s infinite,tkcrestShow 7s linear infinite}
 @keyframes tkcrestMove{
   0%{background-position:0 1cqw;animation-timing-function:ease-in-out}25%{background-position:2cqw .5cqw;animation-timing-function:ease-in-out}
   50%{background-position:4cqw 1cqw;animation-timing-function:ease-in-out}75%{background-position:6cqw 1.5cqw;animation-timing-function:ease-in-out}100%{background-position:8cqw 1cqw}}
-@keyframes tkcrestShow{0%,79%{opacity:0}81.5%{opacity:.38}90%{opacity:.25}99%,100%{opacity:0}} /* 12-19 사용자 요청으로 흐리게 */
+@keyframes tkcrestShow{0%,79%{opacity:0}81.5%{opacity:.72}90%{opacity:.48}99%,100%{opacity:0}} /* 12-19 밤 사용자 요청으로 더 또렷하게(.38→.72) */
 /* 들어간 자리에 납작한 동심원 물결 세 겹(원근감 있게 가로로 길게) */
 .tk-splash b{position:absolute;left:0;top:0;width:14cqw;height:2.1cqw;margin:-1.05cqw 0 0 -7cqw;border-radius:50%;opacity:0;transform:scale(.08);
   border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 5px rgba(255,255,255,.6),inset 0 0 4px rgba(255,255,255,.4);animation:tkring 7s cubic-bezier(.2,.6,.4,1) infinite}
@@ -1221,7 +1221,7 @@ addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmedi
   try{base=rctx.getImageData(0,0,cw,ch);out=rctx.createImageData(cw,ch);out.data.set(base.data)}catch(e){base=null} /* 픽셀을 못 읽으면(다른 출처) 일렁임 없이 그대로 */
   U=cw/15; /* 캔버스 폭 = 15cqw */
   cx=(r.left+r.width*.78-b.left)*dpr+.8*U;cy=(r.top+r.height*.526-b.top)*dpr; /* 머리가 들어가는 자리(빨간 동그라미 가운데) */
-  Rx=5.8*U;Ry=3.7*U;
+  Rx=7.3*U;Ry=3.7*U;
   bx0=Math.max(1,Math.floor(cx-Rx));bx1=Math.min(cw-2,Math.ceil(cx+Rx));by0=Math.max(1,Math.floor(cy-Ry));by1=Math.min(ch-2,Math.ceil(cy+Ry));
   qs=els.map(e=>{const q=e.getBoundingClientRect();e.width=Math.max(1,Math.round(q.width*dpr));e.height=Math.max(1,Math.round(q.height*dpr));return{x:(q.left-b.left)*dpr,y:(q.top-b.top)*dpr,w:q.width*dpr,h:q.height*dpr}});
   clearAll();calm=true;return ok=true}
@@ -1246,11 +1246,11 @@ addEventListener('keydown',e=>{if(!tkRead.hidden&&e.key==='Escape'){e.stopImmedi
     if(A<.004){D[i]=S[i];D[i+1]=S[i+1];D[i+2]=S[i+2];continue}
     /* 물결 높이의 기울기(가로 gx, 세로 gy): 마루는 거의 가로로 눕고, 들어간 자리에서 위아래로 밀려 나감 */
     let gx=0,gy=0;const mea=.55*Math.sin(ex*mx+T*1.3)+.3*Math.sin(ex*mx*2.3-T*.9);
-    for(const v of WV){const kx=v.k*Math.sin(v.a)*.45,ky=v.k*Math.cos(v.a),ph=ky*ay+kx*ex-v.w*T+v.f+mea,c=v.A*Math.cos(ph);gx+=c*kx;gy+=c*ky*sg}
+    for(const v of WV){const kx=v.k*Math.sin(v.a)*.28,ky=v.k*Math.cos(v.a),ph=ky*ay+kx*ex-v.w*T+v.f+mea,c=v.A*Math.cos(ph);gx+=c*kx;gy+=c*ky*sg}
     gx/=G;gy/=G; /* -1~1 */
     const fx=Math.min(cw-1.001,Math.max(0,x+DX*A*gx)),fy=Math.min(ch-1.001,Math.max(0,y+DY*A*gy)),x0=fx|0,y0=fy|0,wx=fx-x0,wy=fy-y0,
      j=(y0*cw+x0)*4,j2=j+cw*4,w00=(1-wx)*(1-wy),w10=wx*(1-wy),w01=(1-wx)*wy,w11=wx*wy;
-    const sl=-gy,m=1+.34*A*sl,gl=A*Math.max(0,sl-.7)*90; /* 빛 받는 비탈은 밝게 + 가장 가파른 곳 은빛 반짝임 */
+    const sl=-gy,m=1+.34*A*sl,gl=A*Math.max(0,sl-.62)*140; /* 빛 받는 비탈은 밝게 + 가장 가파른 곳 은빛 반짝임 */
     for(let k=0;k<3;k++){const v=(S[j+k]*w00+S[j+4+k]*w10+S[j2+k]*w01+S[j2+4+k]*w11)*m+gl;D[i+k]=v>255?255:v}}}
   rctx.putImageData(out,0,0);for(let i=0;i<els.length;i++)blit(i)}
  function loop(t){raf=0;if(!sec.classList.contains('on')||document.hidden)return;if(!ok&&!setup())return;
