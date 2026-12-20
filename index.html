@@ -99,6 +99,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .heart img.hc-y{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,231,62,1)) drop-shadow(0 0 16px rgba(255,231,62,.85)) drop-shadow(0 0 30px rgba(255,231,62,.5))} .read header img.hc-y{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,231,62,.9))}
 .heart img.hc-p{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,137,216,1)) drop-shadow(0 0 16px rgba(255,137,216,.85)) drop-shadow(0 0 30px rgba(255,137,216,.5))} .read header img.hc-p{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,137,216,.9))}
 .heart img.hc-s{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(111,218,255,1)) drop-shadow(0 0 16px rgba(111,218,255,.85)) drop-shadow(0 0 30px rgba(111,218,255,.5))} .read header img.hc-s{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(111,218,255,.9))}
+.heart img.hc-o{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,169,79,1)) drop-shadow(0 0 16px rgba(255,169,79,.85)) drop-shadow(0 0 30px rgba(255,169,79,.5))} .read header img.hc-o{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,169,79,.9))} /* 12-20 주황(무한 희망 잎사귀 장치) */
 .heart img.hc-v{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(190,148,255,1)) drop-shadow(0 0 16px rgba(190,148,255,.85)) drop-shadow(0 0 30px rgba(190,148,255,.5))} .read header img.hc-v{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(190,148,255,.9))}
 .read h1{margin:8px 0 4px;font:600 19px/1.3 "Noto Serif KR",serif;letter-spacing:-.01em;color:#222}
 .read header p{margin:0;font-size:13px;color:#8a8a88}
@@ -461,7 +462,8 @@ canvas.tk-sea{display:block}
       <p>고양예고 문예창작학과 졸업<br>동국대 문예창작학과 졸업<br>2022 헤럴드경제 입사 <a href="https://media.naver.com/journalist/016/78358" target="_blank" rel="noopener">기자 페이지</a></p>
     </div>
     <button class="chair" data-go="octopus-photos" aria-label="사진 갤러리"><img src="img/chair.png" alt=""></button>
-    <button class="heart latest" style="left:58%;top:81%" data-go="octopus-5" aria-label="최신 작품: 수평 훈련"><img class="hc-g" src="img/heart-og.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
+    <button class="heart latest" style="left:24%;top:68.5%" data-go="octopus-6" aria-label="최신 작품: 무한한, 아니 유한한, 무한 희망 잎사귀 장치"><img class="hc-o" src="img/heart-oo.png" alt=""><svg class="ring" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
+    <button class="heart" style="left:58%;top:81%" data-go="octopus-5" aria-label="작품: 수평 훈련"><img class="hc-g" src="img/heart-og.png" alt=""></button>
     <button class="heart" style="left:16%;top:89%" data-go="octopus-4" aria-label="작품: 사우나 천사"><img class="hc-v" src="img/heart-ov.png" alt=""></button>
     <button class="heart" style="left:20%;top:76%" data-go="octopus-1" aria-label="작품: 용서"><img class="hc-y" src="img/heart-oy.png" alt=""></button>
     <button class="heart" style="left:44%;top:72%" data-go="octopus-3" aria-label="작품: 이름이라는 이름의, 쇼파"><img class="hc-p" src="img/heart-op.png" alt=""></button>
@@ -631,6 +633,54 @@ canvas.tk-sea{display:block}
     </div>
     <button class="heart" style="left:20%;top:76%" data-go="elephant-1" aria-label="작품: 플로리스트의 뜰"><img src="img/heart2.png" alt=""></button>
     <button class="heart" style="left:40%;top:87%" data-go="elephant-2" aria-label="작품: 1인칭의 뜰"><img src="img/heart4.png" alt=""></button>
+  </div>
+</section>
+
+<section class="view work" id="v-octopus-6">
+  <div class="sheet dim">
+    <button class="back" data-go="octopus" aria-label="문어 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img class="hc-o" src="img/heart-oo.png" alt=""><h1>무한한, 아니 유한한,<br>무한 희망 잎사귀 장치</h1></header>
+      <div class="poem">유난히 잎이 많은 이 나무는 풍부한 무의식을 가지고 있는 것처럼 보인다
+
+나는 오랜 시간 길들인 기억 기계를 질질 끌고 와서 나무 아래에 서 있다
+이 기계는 세포만 한 칩이어도 무방하지만
+고전적인 기업 작업을 수행할 것이기 때문에 고물 장치의 모습으로 만들었다
+
+기계야, 이제부터 나사 빠진 구멍 하나를 너의 귀로 상정할 거야
+나는 기도하는 마음으로 말하고 있어
+이 나무는 나의 마음이야
+매달려 있는 잎들은 각각 내가 만난 모든 사람들의 얼굴을 의미해
+
+가장 낡은 순서대로 잎이 떨어질 것이고 그건 내가 망각하는 순서를 의미해
+떨어지는 것은 시간의 문제지만
+잎들을 아카이빙하는 것 그리고 그 방식은 우리의 영역이야
+
+방금 떨어진 잎은 4년 전에 죽은 사람의 얼굴이야
+
+기억해둬, 이건 그냥 사고 실험이야
+어떤 결과라도 받아들일 테니 지금까지 이 사람이 살아 있다면 지금 어떤 얼굴일지 구현해줘
+
+사진으로 한번에 펼쳐 보여줘
+아니, 사진보단 음성이 좋을 것 같아
+세포 단위까지 구체적으로 상상해서 네 언어로 설명해줘
+듣다가 깜빡 잠들 수밖에 없이 길게
+놓친 부분부터 무한하게 다시 재생할 수 있도록
+
+자연의 영역에서 만들어진 바람이 더 많은 잎들을 떨어트린다
+나는 인간의 영역에서
+잎들을 주워 주머니에 넣고 그것들이 바스락거리며 부서지고 섞이는 소리를 듣는다
+
+잎이 좀 떨어지더라도 나무라는 전체가 훼손될 일은 없다
+마음은 자연의 일부다,
+사라진 것처럼 느껴지더라도 그것은 산소처럼 감각하기 어려워졌을 뿐 실제로 사라진 것은 아니다
+기계를 마음 아래에 경비처럼 세워두니 이제야 마음이 편안하다
+
+주머니에서 잎들이 뭐라고 말한다
+그것은 기억이 섞이는 소리일 뿐 누군가를 잊어버린 건 아니다
+
+<button type="button" class="fn-star" data-memo="아빠를 보고 싶어서 썼다" aria-label="메모 보기">*</button></div>
+    </article>
   </div>
 </section>
 
@@ -950,7 +1000,7 @@ canvas.tk-sea{display:block}
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','octopus-5','koala-1','koala-2','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','octopus-5','octopus-6','koala-1','koala-2','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
