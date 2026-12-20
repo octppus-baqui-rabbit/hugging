@@ -93,6 +93,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .sheet.dim::after{content:"";position:absolute;inset:0;background:rgba(240,242,241,.55)}
 .read{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-52%);width:min(88cqw,560px);max-height:calc(100% - 140px);overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.95);border-radius:6px;box-shadow:0 18px 50px rgba(40,44,44,.18);padding:30px clamp(20px,6cqw,40px) 40px}
 .read header{text-align:center;margin-bottom:28px}
+.view[id^="v-octopus-"] .read header{margin-bottom:calc(28px + 14.5px*1.95)} /* 12-20 사용자 요청: 문어 작품들 제목과 본문 사이 한 줄 더(시 한 줄 높이) */
 .read header img{width:22px;height:auto;filter:drop-shadow(0 0 4px rgba(157,241,7,.8))}
 /* 문어 페이지 하트 색(12-17): 연두(수평 훈련)·노랑(용서)·분홍(쇼파)·하늘(평생대교)·보라(사우나 천사). 채도 낮추고 형광 빛 번짐 강하게(흰 심 + 색 번짐 두 겹) */
 .heart img.hc-g{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(175,244,52,1)) drop-shadow(0 0 16px rgba(175,244,52,.85)) drop-shadow(0 0 30px rgba(175,244,52,.5))} .read header img.hc-g{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(175,244,52,.9))}
