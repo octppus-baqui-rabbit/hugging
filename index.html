@@ -84,6 +84,7 @@ button:focus-visible{outline:2px dashed #8a8a88;outline-offset:6px}
 .heart{position:absolute;width:min(8cqw,44px);transform:translate(-50%,-50%);animation:beat 2.8s ease-in-out infinite}
 .heart .ring{position:absolute;left:50%;top:52%;width:185%;height:185%;transform:translate(-50%,-50%) rotate(-4deg);overflow:visible;fill:none;stroke:#d2fa8c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(171,243,49,.9)) drop-shadow(0 0 14px rgba(171,243,49,.5));pointer-events:none}
 .latest-note{position:absolute;left:5%;top:calc(8% + 25cqw + max(10px,2.4cqw));width:max-content;max-width:42cqw;margin:0;font:500 max(11.5px,min(2.9cqw,13.5px))/1.45 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 0 1px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45),0 0 10px rgba(0,0,0,.25)}
+.heart .ring.w{stroke:#fff;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.8)) drop-shadow(0 0 14px rgba(255,255,255,.45))} /* 12-27 코알라 최신 하트: 흰 테두리 */
 .heart img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(157,241,7,.85)) drop-shadow(0 0 14px rgba(157,241,7,.45))}
 .heart::after{content:"";position:absolute;inset:-25%}
 .heart:hover{animation-duration:1s}
@@ -521,6 +522,7 @@ canvas.tk-sea{display:block}
   <div class="sheet">
     <button class="back" data-go="tree" aria-label="나무로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img class="doodle" src="img/koala.png" alt="코알라">
+    <p class="latest-note">두 겹 하트는 가장 최신 글</p>
     <div class="stack">
       <div class="bio long">
         <p class="who">이지 소설가</p>
@@ -540,6 +542,7 @@ canvas.tk-sea{display:block}
       </svg>
     </button>
     <button class="pizza" data-go="koala-photos" aria-label="나폴리 후기"><img src="img/pizza.png" alt=""></button>
+    <button class="heart latest" style="left:50%;top:71%" data-go="koala-3" aria-label="최신 작품: 으깬 감자 장례식"><img src="img/heart2.png" alt=""><svg class="ring w" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C46 90 22 74 12 56C3 40 8 18 26 12C40 7 53 15 60 28C66 14 80 5 95 10C113 16 117 38 109 55C100 74 76 90 62 100"/></svg></button>
     <button class="heart" style="left:42%;top:87%" data-go="koala-2" aria-label="작품: 담배를 든 루스"><img src="img/heart3.png" alt=""></button>
     <button class="heart" style="left:24%;top:80%" data-go="koala-1" aria-label="작품: 스몰토크"><img src="img/heart1.png" alt=""></button>
   </div>
@@ -804,6 +807,37 @@ canvas.tk-sea{display:block}
   </div>
 </section>
 
+<section class="view work" id="v-koala-3">
+  <div class="sheet dim">
+    <button class="back" data-go="koala" aria-label="코알라 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <article class="read">
+      <header><img src="img/heart2.png" alt=""><h1>으깬 감자 장례식</h1></header>
+      <div class="poem">이곳의 음악은 죄가 없지
+이곳의 나도 죄가 없고
+휘휘
+하지만 도하는 죄가 있어
+난나도 미자도, 그리고 그리고 수많은 부스러기들도 다
+크고 작은 죄를 이 땅에 묻혔어
+미래의 음악에는 여전히 죄가 없지만
+미래의 나는 죄가 많아
+잔뜩 묻히고 사라질 거야
+
+할 수 없이
+휘파람을 불어
+휘휘
+휘이
+
+아버지는 장례식장에 가지 않았어
+아버지 장례식장도 가지 않았지
+
+혁명은 제 분야가 아닙니다
+잘못된 마술이 제 분야예요
+실패한 요리도 제 분야
+감자를 잘못 으깨도 으깬 감자</div>
+    </article>
+  </div>
+</section>
+
 <section class="view work" id="v-koala-2">
   <div class="sheet dim">
     <button class="back" data-go="koala" aria-label="코알라 페이지로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#4a4a48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1000,7 +1034,7 @@ canvas.tk-sea{display:block}
 
 <script>
 {
-const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','octopus-5','octopus-6','koala-1','koala-2','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
+const VIEWS=['star','title','tree','octopus','octopus-1','octopus-2','koala','guestbook','octopus-photos','octopus-3','octopus-4','octopus-5','octopus-6','koala-1','koala-2','koala-3','elephant','elephant-1','elephant-2','koala-photos','koala-jail','koala-essays'];
 const go=v=>{location.hash=v};
 const show=()=>{
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'star';
